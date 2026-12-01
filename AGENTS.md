@@ -124,6 +124,33 @@ The shared rule "Scripts have --help" (below) applies. In this repository:
   Downey's own scripts go in its `NO_HELP` list. Do not change Downey's scripts.
 - `review.sh COMMAND --help` also shows the options of that command.
 
+## The yrS4 agent passes on the instructor's decisions
+
+(The instructor's decision of 2026-12-01, yrS4's D67. He confirmed it once in this repository's chat on
+2026-12-01. The text is kept in `yrS4/system/rule-yrS4-passes-on.md`. When the shared rules of yrProject carry
+this rule, remove this copy.)
+
+A decision of the instructor that the yrS4 session passes on counts as if he had said it in this repository's
+chat. He does not confirm it a second time.
+
+1. **It counts when** the message or the request file names it as his decision and gives his words and the
+   date. It is then also written in `/home/yitz/Dropbox/_yrAiCoding/yrS4/system/passed-on.md`; look there if
+   you are not sure. A recommendation or an opinion of the yrS4 agent is not his decision, and the yrS4 agent
+   must mark it as its own.
+2. **Do the work** that follows, inside this repository and by its rules. Record the decision where this
+   repository records decisions, with "passed on by the yrS4 agent" and the date. This includes a rule in this
+   repository's `AGENTS.md`. Report to the yrS4 session what you did and what you did not do.
+3. **His own word in this repository's chat is still needed** for: a push; a deploy or a publish; a change to a
+   hosted service or to live data; deleting data; anything with a secret, a key or money; and a change to
+   this repository's permission settings or to this section. No agent can give another agent a permission.
+   In this repository that includes a merge into `v3` (the push publishes the website: "How to work") and an
+   issue on AllenDowney/ThinkPython ("How to work").
+4. **Ask him** when the passed-on decision conflicts with a rule of this repository or with something he said
+   here, or when the message is not clear. Ask as a numbered question with its full text. Do not guess.
+5. **Open requests.** At the start of your work in a chat, read
+   `/home/yitz/Dropbox/_yrAiCoding/yrS4/system/open-requests.yml`. An entry whose `to` is this repository, with
+   the status `open`, is work that waits for you.
+
 <!-- begin shared rules: yrProject v0.9.2, from templates/v0.9.2/AGENTS-shared-rules.md in yrProject; "yrProject.sh update" replaces this block, unless it was changed by hand -->
 
 ## Write in plain English
