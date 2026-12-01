@@ -336,10 +336,24 @@ Cell conventions: nbformat 4.5, a unique 8-character `id` on each cell, `executi
 
 - Each fact once, in plain English, with an example for each fact. Show the general form with UPPERCASE
   placeholders, as on the review pages (`range(START, STOP, STEP)`).
-- **The values in a list or a tuple must not look like indexes** (Prof. Rosenthal, 2026-11-25). In
-  `[1, 2, 3]`, a student cannot tell the value `2` from the index `1`. Use values such as `[100, 200, 300]`,
-  `[12, 24, 36, 48]` or strings (`['apple', 'pear', 'plum']`). This rule is for the questions of every page
-  too. (The square numbers 1 to 9 of a tic-tac-toe board are names of squares, not list values.)
+- **Values that look like indexes** (Prof. Rosenthal, 2026-11-25 and 2026-12-01). In an example or a
+  question, do not use `0, 1, 2, 3, ...` or other small integers as the values of a list, a tuple, or another
+  sequence that has indexes (for example the characters of the string `'0123'`). In `[1, 2, 3]`, a student
+  cannot tell the value `2` from the index `1`. Use values such as `[100, 200, 300]`, `[12, 24, 36, 48]` or
+  strings (`['apple', 'pear', 'plum']`). The rule matters most when the code uses an index or a slice. It is
+  for every page of the course: the text, the Concepts covered lists, the questions, the examples and the
+  Answers.
+
+  This is a general rule, not a ban on small numbers. A small number can stay when the author did not choose
+  it as a value of a sequence, or when a student cannot take it for an index:
+  - a result that the code computes (`squares(4)` gives `[1, 4, 9, 16]`; word lengths; counts; a
+    multiplication table);
+  - an index, a position or a line number that the code returns or shows on purpose (the list that the code
+    reads then has values that do not look like indexes);
+  - a position with a meaning of its own: the coordinates in a tuple (`(1, 2)` as a key of a grid), or the
+    square numbers 1 to 9 of a tic-tac-toe board;
+  - the values of a dictionary (`{'a': 1, 'b': 2}`): the code finds them by key, not by index;
+  - numbers that are separate arguments of a call, not a list (`mean(1, 2, 3)`).
 - Each code cell has all the data that it uses: it assigns each variable itself, and does not use a variable
   that an earlier cell assigns (write `text = 'the cAT in THE hat'` in each cell that uses `text`). A
   function can be defined in one cell and called in the cells right after it.
@@ -489,6 +503,7 @@ These come from Prof. Rosenthal's instructions; follow them for every page.
   the whole chapter.
 - Values in the lists are expressions with a marker (`` `-7 // 2` is <!--=-->`?` ``); sync computes them
   after the setup cell only.
+- The examples follow the rule "Values that look like indexes" (Additions pages, "Style rules").
 
 **Questions**
 
@@ -504,7 +519,9 @@ These come from Prof. Rosenthal's instructions; follow them for every page.
   or a pointer to the question that defines it); introduce any module the page uses (e.g.
   `jupyturtle`) at the top of the Questions section.
 - Only use Python taught up to this chapter, or explain the extra bit in the question.
-- The values in a list or a tuple must not look like indexes (Additions pages, "Style rules").
+- The values in a list, a tuple or another sequence with indexes do not look like indexes: no `[1, 2, 3]`
+  (Additions pages, "Style rules", "Values that look like indexes", which also lists the small numbers that
+  can stay).
 - **A question that reimplements a Python function, method or operator** (`my_count` for `count`, `my_find`
   for `find`, `my_contains` for `in`) says in the prompt what the function must do, so that a student who
   does not know the built-in can write it. Its Answers never use the built-in that the question
