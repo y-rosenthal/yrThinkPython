@@ -25,7 +25,9 @@ more-review pages (7e, 9e) are in the additions format until they are converted.
 2. Write each question in a spec file in your scratchpad, then follow the workflow of `yr/README.md`,
    "Adding a question" (number, add, sync, check, pictures, concepts, notebook check, build). Read every
    new output and value in sync's report: does the explanation still say the right thing? Never weaken the
-   check.
+   check. For each question, example and Answer that has a list, a tuple or another sequence with indexes,
+   apply the rule "Values that look like indexes" (`yr/README.md`, "Additions pages", "Style rules"): no tool
+   checks it.
 3. To revise a question, follow `yr/README.md`, "Change a question". If the page was saved from Colab, run
    `yr/tools/review.sh normalize NB` first.
 4. After changing any tool in `yr/tools/`, run `yr/tools/review.sh selftest`.

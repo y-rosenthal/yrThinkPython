@@ -20,7 +20,9 @@ and pushing to the user unless asked.
    (`python3 .claude/skills/notebook-conventions/nb_cells.py chapters/chapNN.ipynb`, then `--full`), and
    the reference examples named in `yr/README.md`.
 2. Make or edit the notebook with a small `json` script or the NotebookEdit tool (never `sed` on the JSON),
-   with the layout and the style rules of `yr/README.md`.
+   with the layout and the style rules of `yr/README.md`. For each example and each question that has a list,
+   a tuple or another sequence with indexes, apply the rule "Values that look like indexes" ("Additions
+   pages", "Style rules"): it is easy to break without noticing.
 3. Add the page to the site and verify it: `yr/README.md`, "Adding an additions page", steps 3 and 4.
 4. Report to the user what was added, what was verified, and what was not verified (for example, how the page
    looks in Colab, which needs the notebook on GitHub).

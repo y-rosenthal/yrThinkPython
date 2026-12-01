@@ -23,6 +23,7 @@ unless asked.
    never edit the template cells by hand (`yr/README.md`, "Layout of a page").
 2. For the questions, follow the `yr-review-questions` skill.
 3. For a "concepts-only" request (revise the summary of an existing page): write or revise the two Concepts
-   lists only, then run the verification of the last step.
+   lists only, then run the verification of the last step. The examples in the Concepts lists follow the rule
+   "Values that look like indexes" (`yr/README.md`, "Additions pages", "Style rules"), as the questions do.
 4. Report to the user what was added, what was verified, and anything not verified (for example, how the
    page looks in Colab, which needs the notebook on GitHub).
