@@ -17,6 +17,8 @@ yr/
                            pages of review questions have their own KIND, for example chap09_palindromes.ipynb;
                            a new one is written in the review format too)
   NAME.md                  a page of the course without code (an introduction, a note)
+  extra_NAME.ipynb         a chapter of the course in the part "Additional material", after the last chapter of
+  extra_NAME.md            the book: a topic that belongs to no chapter of Downey's book ("Chapters of the course")
   NAME_SOMETHING.md        a page of a hidden part of the book; the website shows the part only with
                            ?show=NAME in the address (none now: "A hidden part of the book")
   tiny_book.txt            a small "book" of 4 lines that 9b reads; the website serves it (html_extra_path)
@@ -37,7 +39,7 @@ yr/
 **This file is the one place for the rules of the course's pages.** The author guide (`author-guide/`, a
 Quarto book) includes it, and the Claude Code skills follow it: `yr-additions-page` (create or change an
 additions page), `yr-review-page` (create a review page or write its concept summary), `yr-review-questions`
-(add or revise review questions) and `add-page` (any other page). When a rule or a tool changes, change it
+(add or revise review questions) and `add-page` (any other page, also a chapter of the course). When a rule or a tool changes, change it
 here, and change a skill only if its steps change. Do not repeat a rule in another file: point to the
 section here.
 
@@ -154,6 +156,40 @@ About for Loops" (a first look at the debugger) and "11c. Additions: The Thonny 
 and buttons on these pages are the ones of Thonny 4.0 (checked in its source code, 2026-11-23). When a new
 version of Thonny changes them, change the three pages.
 
+## Chapters of the course: `yr/extra_NAME.ipynb` and `yr/extra_NAME.md`
+
+A topic that belongs to no chapter of Downey's book is a chapter of the course. The table of contents lists
+these chapters in the part "Additional material", after the last chapter of the book and before "End Matter"
+(Prof. Rosenthal, 2026-12-02). The chapters now:
+
+| Title on the website | File | What it is |
+|---|---|---|
+| yr-20. Exceptions: try and except | `yr/extra_exceptions.ipynb` | A chapter with code and practice questions |
+| yr-21. Machine Learning | `yr/extra_machine_learning.md` | A pointer to the book <https://y-rosenthal.github.io/yr-pre-ml/> (its source is the repository y-rosenthal/yr-pre-ml) |
+
+- **The file** is `yr/extra_NAME.ipynb` (a chapter with code) or `yr/extra_NAME.md` (a chapter without code).
+  NAME: lowercase letters, digits and `_`. Only these chapters have a name that starts with `extra_`.
+- **The title** is `# yr-NN. TOPIC` (Prof. Rosenthal, 2026-12-02), with TOPIC in title case: `yr-20.` for the
+  first chapter of the part, `yr-21.` for the second, and so on in the order of the TOC. A new chapter gets the
+  next number, at the end of the part. Do not change a number after the chapter is published. The number is
+  typed in the title: the part is not numbered in `jb/_toc.yml`, so the book's chapter numbers stay the same,
+  also when Downey adds a chapter. The number is not in the file name. The line under the title is
+  `*Additional material by Prof. Rosenthal. This chapter is not in Downey's book.*`
+- **A chapter with code** is in the format of an additions page ("Additions pages": the layout and the style
+  rules): the title cell with the line `[Run this page on Colab](...)` to the chapter's own file, the setup
+  cell, the sections, `## Practice questions` with `<details>` Answers, and `## Credits`. The build runs its code
+  cells, and the notebook stores no outputs. The chapter can use everything that the book teaches; its title
+  cell says which chapters the reader needs. Do not write it in the review format (`#### Answer` headings): the
+  build does not prepare a page with this name in that format.
+- **A chapter without code** follows "Other pages of the course". A chapter that points to another website
+  gives the address and a general sentence about the website, and no names of its pages: the other website
+  changes without this repository.
+- **Add a chapter.** Write the file. List it in `jb/_toc.yml` in the part "Additional material". For a
+  notebook, add its Colab line in `jb/index.md` under `**Additional material**`. Then verify it as an additions
+  page ("Adding an additions page", step 4, with the name of the file).
+- `check_notebooks.py` checks the name, the title and its number, the place in the TOC, the format and the Colab
+  links.
+
 ## A hidden part of the book: `yr/NAME_SOMETHING.md`
 
 A part of the book can be on the website before the students know that it exists, for example the pages of one
@@ -250,7 +286,8 @@ Reference examples: `yr/chap07_additions.ipynb` (sections, Diving deeper boxes, 
    - **Code that calls `input()`** is a code cell. In Colab, the student types the reply. The website
      cannot wait for a person, so give the replies of a pretend user in the cell's metadata:
      `"input_replies": ["mary smith"]`. The build (`jb/execute_notebooks.py`) shows each prompt with the
-     next reply after it, as if a person typed it, and `input()` returns the reply. One reply for each
+     next reply after it, as if a person typed it, and `input()` returns the reply. `run_notebooks.sh` gives
+     the cell the same replies. One reply for each
      `input()` call in the cell. Show a function that calls `input()` in one cell, and call it in
      other cells with different replies, so that the student sees that the result depends on what the user types.
      In Jupyter, edit the metadata with **Property Inspector** (the gear icon at the right).
@@ -917,7 +954,8 @@ Use the `yr-review-page` skill, or by hand:
   chapter copies. `build_book.sh` empties `jb/yr/` first: a page that was removed from `yr/` must not be
   built from an old copy (the deploy starts with no `jb/yr/`). The pages in the review format are not run by the build: the website shows the outputs that
   sync stored. Every page in the additions format is run like the chapters (`jb/execute_notebooks.py`);
-  `review_format.uses_review_format` decides which pages are in the review format.
+  `review_format.uses_review_format` decides which pages are in the review format. The chapters of the course
+  (`yr/extra_NAME.ipynb`) are in the additions format, and are run in the same way.
 - `jb/prep_notebooks.py` (`process_review`): each Answer (its text and its run cells' stored outputs,
   without their code) becomes one closed dropdown; the help note, the helper cell and the "Credits" heading
   are dropped; markers are removed (values stay); tracebacks are shortened; the concept lists become closed dropdowns;
@@ -932,7 +970,7 @@ Use the `yr-review-page` skill, or by hand:
   checks a page on the built site (one closed Answer per question, no hidden code or markers on the page),
   and compares it with another build of the page (for example, before a big change).
 - `check_notebooks.py` lints `yr/*.ipynb` (review pages: outputs only on run cells, the stamp, the markers;
-  the other pages of a chapter: no outputs) and checks that each page in `yr/` is in the TOC, in the right order and with
+  the other pages of a chapter and the chapters of the course: no outputs) and checks that each page in `yr/` is in the TOC, in the right order and with
   the right title, and that the workflow copies `yr/`. The deploy workflow runs it first, so a
   page with a problem is not published.
 

@@ -6,7 +6,10 @@ Default: every chap*.ipynb in chapters/, blank/ and solutions/ and every yr/*.ip
 consistency (every yr/ page, also a markdown page yr/NAME.md, is in the TOC and copied by the deploy workflow), a
 check that each solutions/chapNN.ipynb matches its chapter, a check of the yr/ page titles and their order in the TOC
 (any number, lettered b, c, d, ... in the order of the TOC; chapter, then additions, review, more review; titles
-"NN<letter>. Additions: TOPIC" or "NN<letter>. Review: TOPIC"), and a check that every script of the fork (.claude/skills/,
+"NN<letter>. Additions: TOPIC" or "NN<letter>. Review: TOPIC"), a check of the chapters of the course in the part
+"Additional material" (yr/extra_NAME.ipynb, yr/extra_NAME.md: a title "yr-NN. TOPIC" with the numbers one after
+the other in the order of the TOC, listed after the last chapter of the book, a notebook in the additions format with its Colab link in jb/index.md), and a check that every
+script of the fork (.claude/skills/,
 yr/, jb/) has a docstring or header comment and a -h/--help option that prints it.
 (chapters/jupyter_intro.ipynb is skipped by default: it is an older nbformat 4.4 file that
 keeps its outputs on purpose and is only shipped in the zip, not in the book.)
@@ -203,7 +206,9 @@ def check_yr_pages():
     for p in sorted((ROOT / "yr").glob("*.ipynb")):
         m = review_format.PAGE_STEM.fullmatch(p.stem)
         if not m:
-            problems.append(f"yr/{p.name}: a page of a chapter is yr/chapNN_KIND.ipynb (yr/README.md)")
+            if not review_format.EXTRA_STEM.fullmatch(p.stem):  # an extra_NAME page: check_extra_pages
+                problems.append(f"yr/{p.name}: a notebook in yr/ is a page of a chapter, yr/chapNN_KIND.ipynb, or a "
+                                "chapter of the part \"Additional material\", yr/extra_NAME.ipynb (yr/README.md)")
             continue
         nn, kind = m.group("nn"), m.group("kind")
         chapters.add(nn)
@@ -227,6 +232,51 @@ def check_yr_pages():
         if kinds != sorted(kinds, key=review_format.KIND_ORDER.index):
             problems.append(f"jb/_toc.yml: chapter {int(nn)}: list the additions page, then the review page, then the "
                             "more-review page")
+
+
+def check_extra_pages():
+    """The chapters of the course in the part "Additional material" (yr/extra_NAME.ipynb, yr/extra_NAME.md): they
+    belong to no chapter of Downey's book. The title is "# yr-NN. TOPIC"; the numbers follow one after the other in
+    the order of the TOC. The TOC lists them after the last chapter of the book. A notebook is in the additions format (the build runs it), and jb/index.md
+    has its Colab link. yr/README.md, "Chapters of the course"."""
+    toc = re.findall(r"^\s*-\s*file:\s*(\S+)", (ROOT / "jb" / "_toc.yml").read_text(), re.M)
+    book = [i for i, f in enumerate(toc) if re.fullmatch(r"chap\d\d", f)]
+    index = (ROOT / "jb" / "index.md").read_text(encoding="utf-8")
+    numbers = {}  # the place in the TOC -> (the page, the number in its title)
+    for p in sorted([*(ROOT / "yr").glob("extra_*.ipynb"), *(ROOT / "yr").glob("extra_*.md")]):
+        if not review_format.EXTRA_STEM.fullmatch(p.stem):
+            problems.append(f"yr/{p.name}: the name of a chapter of the course is extra_NAME (NAME: lowercase "
+                            "letters, digits and _)")
+            continue
+        if p.suffix == ".ipynb":
+            try:
+                nb = json.loads(p.read_text(encoding="utf-8"))
+                first = review_format.source(nb["cells"][0])
+            except (json.JSONDecodeError, IndexError, KeyError):
+                continue  # reported by check_notebook
+            if review_format.page_format(nb) == "v3":
+                problems.append(f"yr/{p.name}: a chapter of the course is in the additions format (<details> Answers), "
+                                "not the review format (\"#### Answer\" headings): the build does not prepare it")
+            if f"/blob/v3/yr/{p.name})" not in index:
+                problems.append(f"jb/index.md: no Colab link for yr/{p.name} (under \"Additional material\")")
+            if f"/blob/v3/yr/{p.name})" not in first:
+                problems.append(f"yr/{p.name}: the title cell has no Colab link to the page's own file")
+        else:
+            first = p.read_text(encoding="utf-8")
+        f = f"yr/{p.stem}"
+        m = re.fullmatch(r"# yr-(\d+)\. \S.*", first.split("\n", 1)[0])
+        if not m:
+            problems.append(f"yr/{p.name}: the title must be '# yr-NN. TOPIC' (yr/README.md, \"Chapters of the "
+                            "course\")")
+        elif f in toc:
+            numbers[toc.index(f)] = (p.name, int(m.group(1)))
+        if f in toc and book and toc.index(f) < book[-1]:
+            problems.append(f"jb/_toc.yml: list {f} in the part \"Additional material\", after {toc[book[-1]]}")
+    ordered = [numbers[i] for i in sorted(numbers)]
+    for (_, before), (name, n) in zip(ordered, ordered[1:]):
+        if n != before + 1:
+            problems.append(f"yr/{name}: the title has the number yr-{n}, but the chapter before it in the TOC is "
+                            f"yr-{before} (yr/README.md, \"Chapters of the course\")")
 
 
 # Scripts that are not run from the command line, and Downey's own scripts (kept as his: sync-upstream)
@@ -273,6 +323,7 @@ def main(argv):
         check_toc_and_links()
         check_solutions()
         check_yr_pages()
+        check_extra_pages()
         check_script_help()
     if problems:
         print(f"{len(problems)} problem(s):")

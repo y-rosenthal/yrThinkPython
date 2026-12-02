@@ -5,8 +5,10 @@ The chapters/ notebooks are committed without outputs, and Jupyter Book's own ex
 (yr/chapNN_additions.ipynb, copied to jb/yr/) and every other page of a chapter in the additions format
 (yr/chapNN_KIND.ipynb: more_review, or any new kind) are committed without outputs too, and this step runs them
 the same way. (The pages in the review format, yr/chapNN_review.ipynb and any other page written in that format
-(review_format.uses_review_format), store their own outputs: this step does not run them.) For each
-jb/chapNN.ipynb and each jb/yr/chapNN_KIND.ipynb that is not in the review format:
+(review_format.uses_review_format), store their own outputs: this step does not run them.) The chapters of the
+course in the part "Additional material" (yr/extra_NAME.ipynb) are in the additions format, and this step runs
+them too. For each jb/chapNN.ipynb, each jb/yr/chapNN_KIND.ipynb that is not in the review format, and each
+jb/yr/extra_NAME.ipynb:
 
 1. Make a scratch copy in which each '# Solution goes here' cell holds a solution: ours from
    solutions/chapNN.ipynb if there is one, otherwise Downey's from soln_overlay.json. Then the
@@ -32,7 +34,8 @@ If a notebook cannot be executed at all, it is left without outputs and a warnin
 the build goes on. Run from jb/, after copying the chapters and before prep_notebooks.py:
 
     python execute_notebooks.py [chapNN.ipynb ...]
-    (default: every chap*.ipynb in jb/ and every chap*_KIND.ipynb in jb/yr/ that is not in the review format)
+    (default: every chap*.ipynb in jb/, every chap*_KIND.ipynb in jb/yr/ that is not in the review format, and
+    every extra_*.ipynb in jb/yr/)
 """
 import copy
 import json
@@ -179,4 +182,5 @@ if __name__ == '__main__':
         sys.exit(print(__doc__))
     os.chdir(JB)
     main(sys.argv[1:] or sorted(glob('chap*.ipynb'))
-         + sorted(p for p in glob('yr/chap*_*.ipynb') if not review_format.uses_review_format(p)))
+         + sorted(p for p in glob('yr/chap*_*.ipynb') if not review_format.uses_review_format(p))
+         + sorted(glob('yr/extra_*.ipynb')))

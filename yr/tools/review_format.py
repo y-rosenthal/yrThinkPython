@@ -109,6 +109,10 @@ TITLE_CELL_PARSE = re.compile(r'^# (?P<N>\d+)[a-z]+\. (?:Prof\. Rosenthal\'s Rev
 
 
 PAGE_STEM = re.compile(r'chap(?P<nn>\d\d)_(?P<kind>[a-z0-9_]+)')
+# A chapter of the course in the part "Additional material" (yr/extra_NAME.ipynb or yr/extra_NAME.md): it belongs to
+# no chapter of Downey's book. Its title has a number of the course, "# yr-NN. TOPIC". yr/README.md, "Chapters of the
+# course".
+EXTRA_STEM = re.compile(r'extra_(?P<name>[a-z0-9_]+)')
 KIND_ORDER = ('additions', 'review', 'more_review')      # the usual kinds, in their order after the chapter
 TITLE = re.compile(r'# (?P<N>\d+)(?P<L>[a-z]+)\. (?P<label>Additions|Review): (?P<topic>\S.*)')  # "# 9b. Additions: Nested Loops"
 
