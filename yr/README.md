@@ -166,6 +166,7 @@ these chapters in the part "Additional material", after the last chapter of the 
 |---|---|---|
 | yr-20. Exceptions: try and except | `yr/extra_exceptions.ipynb` | A chapter with code and practice questions |
 | yr-21. Machine Learning | `yr/extra_machine_learning.md` | A pointer to the book <https://y-rosenthal.github.io/yr-pre-ml/> (its source is the repository y-rosenthal/yr-pre-ml) |
+| yr-22. List Comprehensions | `yr/extra_list_comprehensions.ipynb` | A chapter with code and practice questions (Chapter 18 has a short section on the topic) |
 
 - **The file** is `yr/extra_NAME.ipynb` (a chapter with code) or `yr/extra_NAME.md` (a chapter without code).
   NAME: lowercase letters, digits and `_`. Only these chapters have a name that starts with `extra_`.
