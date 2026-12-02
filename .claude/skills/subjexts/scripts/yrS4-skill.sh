@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Installed by yrProject v0.9.2 (https://github.com/y-rosenthal/yrProject): the templates and
+# Installed by yrProject v0.10.2 (https://github.com/y-rosenthal/yrProject): the templates and
 # the tool that give a project one base for AI-assisted work (rules for AI agents, skills, hooks, GitHub issues
 # for work to do later, project docs). This file belongs to the tool: do not edit it by hand, and do not change
 # it without the tool. "yrProject.sh update" replaces it with each new version (if you change it, update leaves
@@ -8,13 +8,15 @@
 # .yrProject/README.md. The yrProject version and the installed parts, with bash and git only:
 #   bash .claude/skills/yrProject/scripts/yrProject-notice.sh facts
 #
-# yrS4-skill.sh: find a subjexts skill in the yrS4 repository (the subjexts platform), so that this book repo refers
-# to the one copy of each procedure instead of carrying copies that go out of date.
+# yrS4-skill.sh: find a subjexts skill in the yrS4 repository (the subjexts platform), so that this repository
+# refers to the one copy of each procedure instead of carrying copies that go out of date.
 #
 # Usage: bash .claude/skills/subjexts/scripts/yrS4-skill.sh [-h|--help] [--cat] [--dir] [NAME]
 #
-#   NAME     The skill: apply-notes, mark-book, teach-book, plug-in-book, dev-test, release or demo-book (the "subjexts-" prefix may be
-#            left out). Prints the full path of its SKILL.md; with --cat, prints the file itself.
+#   NAME     The skill: system, apply-notes, mark-book, teach-book, plug-in-book, dev-test, release, demo-book, or
+#            another name that the list (no NAME) shows; the "subjexts-" prefix may be left out. Prints the full
+#            path of its SKILL.md; with --cat, prints the file itself. "system" is the skill for work that touches
+#            another repository of the subjexts system: who is responsible for a thing, and how to ask its agent.
 #   --dir    Print the yrS4 repository's folder and stop.
 #   (none)   List the skills that yrS4 has.
 #
@@ -36,7 +38,7 @@ find_yrs4() {
 YRS4="$(find_yrs4)"
 if [ ! -d "$YRS4/skills" ]; then
   echo "yrS4-skill: the yrS4 repository is not at $YRS4 (no skills/ folder there)." >&2
-  echo "  It holds the subjexts procedures this book refers to. Clone git@github.com:subjexts/yrS4.git and set" >&2
+  echo "  It holds the subjexts procedures this repository refers to. Clone git@github.com:subjexts/yrS4.git and set" >&2
   echo "  YRS4_DIR to its folder, or use a computer with the Dropbox tree (DROPBOX/_yrAiCoding/yrS4)." >&2
   exit 1
 fi

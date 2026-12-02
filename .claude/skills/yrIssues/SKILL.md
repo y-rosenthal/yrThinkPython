@@ -13,7 +13,7 @@ allowed-tools:
   - Bash(gh issue reopen *)
 ---
 
-<!-- Installed by yrProject v0.9.2 (https://github.com/y-rosenthal/yrProject): the templates
+<!-- Installed by yrProject v0.10.2 (https://github.com/y-rosenthal/yrProject): the templates
      and the tool that give a project one base for AI-assisted work (rules for AI agents, skills, hooks, GitHub
      issues for work to do later, project docs). This file belongs to the tool: do not edit it by hand, and do
      not change it without the tool. "yrProject.sh update" replaces it with each new version (if you change it,
@@ -73,6 +73,11 @@ When they want the list ("list issues", "what's open?", "yes"):
 2. Show it under the heading "Issues", one line per issue: `#12 [high] Short title`, highest priority first.
 3. Ask whether they want to work on any of them now. They can pick numbers or say "not now".
 
+**An issue that the user must answer** (in this list, and in any other reply: an issue of the category
+`decision`, a question about an issue, "shall I close #12?"): give the issue's number, its title, and what it
+asks of the user, in one or two sentences. Never give only the number: the user must not have to look the issue
+up. The number is the item number that the user answers with ("#12: yes"). `gh issue view <N>` gives the text.
+
 ## Adding an issue
 
 When the user asks you to remember something for later, or you find a problem you won't fix now:
@@ -107,8 +112,8 @@ When the user asks you to remember something for later, or you find a problem yo
    is a reminder that something expires or renews, opened by the yrRenewals workflow: follow
    `.claude/skills/yrRenewals/SKILL.md` for it (do the action, close the issue, fix the item's date).
 2. Do the work, following the project's other skills and rules. Verify the result.
-3. Tell the user what changed and ask whether to close the issue. Close it once they agree, or right away if they
-   asked you to finish it:
+3. Tell the user what changed and ask whether to close the issue, with its number and its title. Close it once
+   they agree, or right away if they asked you to finish it:
 
    ```bash
    gh issue close <N> --comment "Done: <one-paragraph summary of what changed and how it was verified>"

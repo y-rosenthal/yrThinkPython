@@ -31,6 +31,16 @@
             "timeout": 20
           }
         ]
+      },
+      {
+        "matcher": "startup|clear",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/skills/subjexts/scripts/yrS4-open-requests.sh\" session-start || true",
+            "timeout": 20
+          }
+        ]
       }
     ],
     "PostToolUse": [
