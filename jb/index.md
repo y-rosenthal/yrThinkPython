@@ -138,6 +138,7 @@ For the third edition, the biggest changes are:
 **Additional material**
 
 * [Click here to run yr-20. Exceptions: try and except on Colab](https://colab.research.google.com/github/y-rosenthal/yrThinkPython/blob/v3/yr/extra_exceptions.ipynb)
+* [Click here to run yr-22. List Comprehensions on Colab](https://colab.research.google.com/github/y-rosenthal/yrThinkPython/blob/v3/yr/extra_list_comprehensions.ipynb)
 
 
 ## Resources for teachers

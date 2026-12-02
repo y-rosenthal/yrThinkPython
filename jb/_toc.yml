@@ -102,6 +102,7 @@ parts:
   chapters:
     - file: yr/extra_exceptions
     - file: yr/extra_machine_learning
+    - file: yr/extra_list_comprehensions
 - caption: End Matter
   chapters:
   - file: blank
