@@ -40,7 +40,9 @@ ${CLAUDE_SKILL_DIR}/run_notebooks.sh all      # ~all 20 chapters, several minute
     an exercise function may be real.
   - A `%%expect SomeError` cell that raises exactly `SomeError` passes. A different exception
     is reported with "(%%expect SomeError declared)".
-  - `input()` is stubbed to return a non-numeric string, so the chapter 5 input cells run.
+  - `input()` is stubbed to return a non-numeric string, so the chapter 5 input cells run. A cell with
+    `input_replies` in its metadata gets those replies, as in the build (`yr/README.md`, "Code that calls
+    `input()`").
 - Chapter 4 (turtle graphics) and chapters 12-13 (Project Gutenberg downloads) need network.
 - `run_notebooks.sh solutions/chap04.ipynb` must report no errors at all: the test cells after
   the exercises exercise the solutions. (Do not pass a chapter and its solutions notebook in the

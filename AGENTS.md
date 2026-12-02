@@ -119,6 +119,9 @@ These rules are for every collaborator and every coding agent (Claude Code, Code
   chapter, lettered b, c, d, ... in the order of the TOC (`yr/chapNN_additions.ipynb`, `yr/chapNN_review.ipynb`,
   `yr/chapNN_more_review.ipynb`, other kinds), titled "NNb. Additions: TOPIC" or "NNb. Review: TOPIC", or a markdown
   page (`yr/NAME.md`).
+- A topic that belongs to no chapter of the book is a chapter of the course, in the part "Additional material"
+  after chapter 19 (Prof. Rosenthal, 2026-12-02): `yr/extra_NAME.ipynb` or `yr/extra_NAME.md`, titled
+  "yr-20. TOPIC", "yr-21. TOPIC", ... (`yr/README.md`, "Chapters of the course").
 - `yr/README.md` holds every rule for these pages: read the sections for your task before you change a page, and
   follow them. Two of its rules are easy to break and costly: question numbers stay fixed during a semester
   ("Question numbers between semesters"), and nothing that `review.sh sync` writes is typed by hand ("Adding a

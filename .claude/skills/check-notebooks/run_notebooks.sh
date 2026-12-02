@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Execute chapter notebooks top to bottom in a scratch directory and report errors.
 # Usage: run_notebooks.sh chapters/chap03.ipynb [chapters/chap04.ipynb ...]   or   run_notebooks.sh all
-# (all: every chapter and every page of a chapter in yr/ that is not a review page)
+# (all: every chapter, every page of a chapter in yr/ that is not a review page, and every chapter of the course
+# in the part "Additional material", yr/extra_NAME.ipynb)
 #
 # Cells are run with errors allowed, then the executed copy is inspected:
 #   - an error in a cell BEFORE the "## Exercises" heading fails the notebook (real bug);
@@ -13,6 +14,9 @@
 #     that ask what error a piece of code produces);
 #   - input() is replaced by a stub returning a non-numeric string (IPython startup file), so
 #     the chapter 5 input() cells and the "%%expect ValueError / int(speed)" cell behave as in the book.
+#     A cell with "input_replies" in its metadata gets those replies, one for each input() call, and a cell
+#     with "random_seed" gets that seed, as in the build (jb/execute_notebooks.py; yr/README.md, "Code that
+#     calls input()"). So a loop that asks until the reply is right ends here too.
 # download() cells fetch files from upstream GitHub into the scratch dir, never into the repo.
 # Additions, more-review and the other pages in the additions format run like chapters. The pages in the review
 # format (yr/chapNN_review.ipynb, and any other page written in that format: `yr/tools/review.sh pages` lists
@@ -26,7 +30,7 @@ source "$ROOT/.claude/skills/build-book/ensure_venv.sh"
 
 if [ $# -eq 0 ]; then echo "usage: $0 <notebook.ipynb ...|all>" >&2; exit 2; fi
 review_format_page() { python3 -c 'import sys; sys.path.insert(0, "yr/tools"); import review_format; sys.exit(0 if review_format.uses_review_format(sys.argv[1]) else 1)' "$1"; }
-if [ "$1" = "all" ]; then set -- chapters/chap[01][0-9].ipynb; for nb in yr/chap*_*.ipynb; do review_format_page "$nb" || set -- "$@" "$nb"; done; fi
+if [ "$1" = "all" ]; then set -- chapters/chap[01][0-9].ipynb; for nb in yr/chap*_*.ipynb; do review_format_page "$nb" || set -- "$@" "$nb"; done; for nb in yr/extra_*.ipynb; do [ -e "$nb" ] && set -- "$@" "$nb"; done; fi
 
 WORK="${THINKPYTHON_RUN_DIR:-${TMPDIR:-/tmp}/yrThinkPython-run}"
 mkdir -p "$WORK"
@@ -37,9 +41,15 @@ mkdir -p "$IPYTHONDIR/profile_default/startup"
 cat > "$IPYTHONDIR/profile_default/startup/00-fake-input.py" <<'PY'
 # ipykernel re-binds builtins.input to Kernel.raw_input before every cell, so patch the
 # kernel method itself rather than builtins.
+import builtins
 from ipykernel.kernelbase import Kernel
+builtins._input_replies = []  # set at the start of a cell that has "input_replies" in its metadata
 def _fake_raw_input(self, prompt=""):
     print(prompt, end="")
+    if builtins._input_replies:
+        reply = builtins._input_replies.pop(0)
+        print(reply)
+        return reply
     return "an African or a European swallow?"
 Kernel.raw_input = _fake_raw_input
 Kernel.getpass = _fake_raw_input
@@ -50,6 +60,27 @@ for nb in "$@"; do
   if [[ "$nb" == */chap[0-9][0-9]_*.ipynb ]] && review_format_page "$nb"; then echo ">> skipping $nb (review format: use yr/tools/review.sh check)"; continue; fi
   name="$(basename "$nb")"
   cp "$nb" "$WORK/$name"
+  # give the replies and the seed of a cell's metadata to the cell, in the scratch copy only: one line at the
+  # start of the cell (after a %%magic line), so that the cell numbers in the report stay the same
+  python - "$WORK/$name" <<'PY'
+import json, sys
+path = sys.argv[1]
+nb = json.load(open(path, encoding="utf-8"))
+changed = False
+for c in nb["cells"]:
+    md = c.get("metadata", {})
+    if c["cell_type"] != "code" or not (md.get("input_replies") or md.get("random_seed") is not None):
+        continue
+    src = "".join(c["source"])
+    line = "import builtins, random; builtins._input_replies = %r" % (list(md.get("input_replies") or []),)
+    if md.get("random_seed") is not None:
+        line += "; random.seed(%r)" % (md["random_seed"],)
+    head, sep, rest = src.partition("\n") if src.startswith("%%") else ("", "", src)
+    c["source"] = head + sep + line + "\n" + rest
+    changed = True
+if changed:
+    json.dump(nb, open(path, "w", encoding="utf-8"), indent=1)
+PY
   printf '>> running %s ... ' "$nb"
   if ! (cd "$WORK" && jupyter nbconvert --to notebook --execute --inplace --allow-errors \
         --ExecutePreprocessor.timeout=300 --ExecutePreprocessor.kernel_name=python3 \

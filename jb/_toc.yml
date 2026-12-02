@@ -94,6 +94,14 @@ parts:
     - file: chap17
     - file: chap18
     - file: chap19
+# The part "Additional material": chapters of the course that belong to no chapter of Downey's book
+# (yr/extra_NAME.ipynb, yr/extra_NAME.md). The part is not numbered, so the book's chapter numbers stay the same;
+# each title has its own number, "yr-20.", "yr-21.", ...
+# See yr/README.md, "Chapters of the course".
+- caption: Additional material
+  chapters:
+    - file: yr/extra_exceptions
+    - file: yr/extra_machine_learning
 - caption: End Matter
   chapters:
   - file: blank
