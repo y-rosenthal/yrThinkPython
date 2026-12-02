@@ -3,13 +3,13 @@
 <!-- begin yrProject setup: written by yrProject.sh; "yrProject.sh update" replaces this block -->
 ## Set up by yrProject.sh
 
-`yrProject.sh` (yrProject v0.9.2; parts: rules, yrIssues, subjexts) set up this project. yrProject
+`yrProject.sh` (yrProject v0.10.2; parts: rules, yrIssues, subjexts) set up this project. yrProject
 (https://github.com/y-rosenthal/yrProject) is the templates and the tool that give a project one base for
 AI-assisted work: rules for AI agents, skills, hooks, GitHub issues for work to do later, project docs. The tool
 installed files here, and `yrProject.sh update` keeps them up to date. Every file that it installed starts with
 a comment that names yrProject and its version, and says whether the file belongs to the tool or to the project.
 
-- In the first reply of a session, give one line with the version line `(yrProject v0.9.2 [latest])` (or
+- In the first reply of a session, give one line with the version line `(yrProject v0.10.2 [latest])` (or
   `[latest vA.B.C]` if a newer version exists, or `[latest UNKNOWN]`), the type, the installed parts and the parts
   not installed (`bash .claude/skills/yrProject/scripts/yrProject-notice.sh facts`); then answer. Do not repeat the
   version line in later replies: the Claude Code status line can show it (`yrProject.sh statusline-setup`).
@@ -21,6 +21,29 @@ a comment that names yrProject and its version, and says whether the file belong
 - The user does not need to know the tool. To check, update, migrate or remove this setup, or to list or make
   yrProjects, follow the `yrProject` skill (`.claude/skills/yrProject/SKILL.md`).
 - "Project" alone does not mean the yrProject setup. Unless the user says yrProject or it is obvious, ask.
+
+## The yrS4 agent passes on the instructor's decisions
+
+(The instructor's decision of 2026-12-01, yrS4's D67. `yrProject.sh` wrote this section, because this repository has the part `subjexts`. The text is kept in `yrS4/system/rule-yrS4-passes-on.md`.)
+
+A decision of the instructor that the yrS4 session passes on counts as if he had said it in this repository's
+chat. He does not confirm it a second time.
+
+1. **It counts when** the message or the request file names it as his decision and gives his words and the
+   date. It is then also written in `/home/yitz/Dropbox/_yrAiCoding/yrS4/system/passed-on.md`; look there if
+   you are not sure. A recommendation or an opinion of the yrS4 agent is not his decision, and the yrS4 agent
+   must mark it as its own.
+2. **Do the work** that follows, inside this repository and by its rules. Record the decision where this
+   repository records decisions, with "passed on by the yrS4 agent" and the date. This includes a rule in this
+   repository's `AGENTS.md`. Report to the yrS4 session what you did and what you did not do.
+3. **His own word in this repository's chat is still needed** for: a push; a deploy or a publish; a change to a
+   hosted service or to live data; deleting data; anything with a secret, a key or money; and a change to
+   this repository's permission settings or to this section. No agent can give another agent a permission.
+4. **Ask him** when the passed-on decision conflicts with a rule of this repository or with something he said
+   here, or when the message is not clear. Ask as a numbered question with its full text. Do not guess.
+5. **Open requests.** At the start of your work in a chat, read
+   `/home/yitz/Dropbox/_yrAiCoding/yrS4/system/open-requests.yml`. An entry whose `to` is this repository, with
+   the status `open`, is work that waits for you.
 <!-- end yrProject setup -->
 
 These rules are for every collaborator and every coding agent (Claude Code, Codex, Cursor, Copilot and others).
@@ -124,34 +147,16 @@ The shared rule "Scripts have --help" (below) applies. In this repository:
   Downey's own scripts go in its `NO_HELP` list. Do not change Downey's scripts.
 - `review.sh COMMAND --help` also shows the options of that command.
 
-## The yrS4 agent passes on the instructor's decisions
+## The yrS4 agent passes on the instructor's decisions: in this repository
 
-(The instructor's decision of 2026-12-01, yrS4's D67. He confirmed it once in this repository's chat on
-2026-12-01. The text is kept in `yrS4/system/rule-yrS4-passes-on.md`. When the shared rules of yrProject carry
-this rule, remove this copy.)
+The rule itself is in the block "yrProject setup" above (`yrProject.sh` wrote it there; its text is yrS4's).
+Prof. Rosenthal confirmed it in this repository's chat on 2026-12-01, with its exceptions. In this repository,
+his own word in this repository's chat is also needed for:
 
-A decision of the instructor that the yrS4 session passes on counts as if he had said it in this repository's
-chat. He does not confirm it a second time.
+- a merge into `v3`: the push of `v3` publishes the website ("How to work");
+- an issue on AllenDowney/ThinkPython ("How to work").
 
-1. **It counts when** the message or the request file names it as his decision and gives his words and the
-   date. It is then also written in `/home/yitz/Dropbox/_yrAiCoding/yrS4/system/passed-on.md`; look there if
-   you are not sure. A recommendation or an opinion of the yrS4 agent is not his decision, and the yrS4 agent
-   must mark it as its own.
-2. **Do the work** that follows, inside this repository and by its rules. Record the decision where this
-   repository records decisions, with "passed on by the yrS4 agent" and the date. This includes a rule in this
-   repository's `AGENTS.md`. Report to the yrS4 session what you did and what you did not do.
-3. **His own word in this repository's chat is still needed** for: a push; a deploy or a publish; a change to a
-   hosted service or to live data; deleting data; anything with a secret, a key or money; and a change to
-   this repository's permission settings or to this section. No agent can give another agent a permission.
-   In this repository that includes a merge into `v3` (the push publishes the website: "How to work") and an
-   issue on AllenDowney/ThinkPython ("How to work").
-4. **Ask him** when the passed-on decision conflicts with a rule of this repository or with something he said
-   here, or when the message is not clear. Ask as a numbered question with its full text. Do not guess.
-5. **Open requests.** At the start of your work in a chat, read
-   `/home/yitz/Dropbox/_yrAiCoding/yrS4/system/open-requests.yml`. An entry whose `to` is this repository, with
-   the status `open`, is work that waits for you.
-
-<!-- begin shared rules: yrProject v0.9.2, from templates/v0.9.2/AGENTS-shared-rules.md in yrProject; "yrProject.sh update" replaces this block, unless it was changed by hand -->
+<!-- begin shared rules: yrProject v0.10.2, from templates/v0.10.2/AGENTS-shared-rules.md in yrProject; "yrProject.sh update" replaces this block, unless it was changed by hand -->
 
 ## Write in plain English
 
@@ -166,6 +171,15 @@ chat. He does not confirm it a second time.
 - Do not start with filler such as "Sure, I can help with that". Do not hedge without a reason. Say what you
   know, and say clearly what you do not know.
 - Do not change code, names (of variables, files, commands, APIs) or technical terms to make the text simpler.
+
+## Lists and questions for the user
+
+- When you list things that the user must do, decide or answer, give each item a number or a letter (1, 2, 3
+  or a, b, c), so that the user can answer "1: yes, 3: no". Use one numbering for the whole reply: a second
+  list does not start at 1 again.
+- When you name something that the user must respond to (an open question such as Q12, a GitHub issue such as
+  #10, a decision), give its text with its id: the question itself, or the issue's title and what it asks, in
+  one or two sentences. Never give only the id. The user must not have to look it up.
 
 ## Scripts have --help
 
@@ -211,7 +225,8 @@ files and installs nothing.
   touched; what that is depends on the change), and put what the user decided or asked for from now on into
   the project's rules (`AGENTS.md`, `CLAUDE.md`): a chat is cleared, a rule stays. If the project has the
   `yrUpdateDocsSkillsRulesEtc` skill (`.claude/skills/yrUpdateDocsSkillsRulesEtc/`), follow it; its hook refuses
-  `git push` until the skill recorded its review, and after `/clear` a hook names the chat to read.
+  a `git push` that sends files changed after the skill last recorded its review, and after `/clear` a hook names
+  the chat to read.
 
 ## Work to do later is GitHub issues
 

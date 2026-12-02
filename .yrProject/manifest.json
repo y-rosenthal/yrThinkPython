@@ -2,7 +2,7 @@
   "schemaVersion": 3,
   "createdAt": "2026-10-12T15:54:40Z",
   "projectType": null,
-  "version": "v0.9.2",
+  "version": "v0.10.2",
   "parts": [
     "rules",
     "subjexts",
@@ -13,29 +13,32 @@
     "PROJECT_NAME": "yrThinkPython",
     "PROJECT_TITLE": "yrThinkPython",
     "PROJECT_DESCRIPTION": "TODO: one sentence that says what this project is for.",
-    "PROJECT_TYPE": "work",
+    "PROJECT_TYPE": "jupyter-book",
     "CREATED_DATE": "2026-10-12",
     "SUBJEXTS_PACKAGE": "y-rosenthal/thinkpython",
-    "TEMPLATE_VERSION": "v0.9.2"
+    "GITHUB_REPO": "y-rosenthal/yrThinkPython",
+    "SITE_URL": "https://y-rosenthal.github.io/yrThinkPython/",
+    "TEMPLATE_VERSION": "v0.10.2"
   },
   "files": {
-    ".claude/skills/subjexts/SKILL.md": "8369fdb1925c343809bb8aa6266df6eab7521a4ba35162973ff57ac483082e9d",
-    ".claude/skills/subjexts/scripts/yrS4-skill.sh": "ee5e7ec63357f9c2c6984eefe72b6d3880c98c945abad10b665f66e8d7de2853",
-    ".claude/skills/yrIssues/SKILL.md": "1eaad13338f6591c8c4c2de89243b29c68a238e400df7764aeb705ca016a262f",
-    ".claude/skills/yrIssues/scripts/yrIssues.sh": "f99b1c96d7dc2ffacf7d70fb9ca4246222d5ba023cc3ef9fc4c12dabe71bfeb6",
-    ".claude/skills/yrProject/SKILL.md": "192b40ed7fe6df6bd05c6543f02a6bc69957164acbaee6159dccedc3f24502f4",
-    ".claude/skills/yrProject/scripts/yrProject-notice.sh": "8868c1fe9451b330ff2a2586bdc9b208d1769b0296399c0dfea80b3cca6eb83d",
-    ".claude/skills/yrUpdateDocsSkillsRulesEtc/SKILL.md": "9dfd37298ea3aec1ebd2880bc956d31d38cccc2377ce7e38a15c7206b42c92e6",
-    ".claude/skills/yrUpdateDocsSkillsRulesEtc/scripts/yrUpdateDocsSkillsRulesEtc.sh": "b9c2934a72ce82c85b266bb26dbcb7a70c88f052f0f21c58e3c75fb896b3b1d3",
-    "README.md": "9f811afac70028d6450e9ff3a91c1e39d466c6b82ed25ff0bf1aef3be68638e9",
+    ".claude/skills/subjexts/SKILL.md": "697ee2b5792c823f4988f6e7774901f7d5e0806c54fcb480d07aebfb2149109c",
+    ".claude/skills/subjexts/scripts/yrS4-open-requests.sh": "80bec64cac7be67a1e7b9af300b0e8ea8e7a7bef1ba4ca24a9f97e9333dc1d09",
+    ".claude/skills/subjexts/scripts/yrS4-skill.sh": "b05ef20892ec2639c7d7e7bffb78b2d55d53e079f1fdb4e5dde1feb006015096",
+    ".claude/skills/yrIssues/SKILL.md": "36e09927a44b97d4384046daf41643befbe381a9b5a6d881651f014cbd8d2a3a",
+    ".claude/skills/yrIssues/scripts/yrIssues.sh": "f0ee7d2e2a0cbebd4f8c1091d14367f9f3df078bb1f2e524e22169d3978526d9",
+    ".claude/skills/yrProject/SKILL.md": "0928b336da7650ada48c4ea263e7747b0a23df755e9e907cc531b3f76cdeed66",
+    ".claude/skills/yrProject/scripts/yrProject-notice.sh": "b31d20fed5f7d0dd061f6cc5e0836396e2042f889f970b7ca77b46d60bbfc128",
+    ".claude/skills/yrUpdateDocsSkillsRulesEtc/SKILL.md": "7691699c75e3f3cb4a1f8901590cdb5dab5160460e5190fd8f63c27651848801",
+    ".claude/skills/yrUpdateDocsSkillsRulesEtc/scripts/yrUpdateDocsSkillsRulesEtc.sh": "4108e5132faedebefcf251d074b151e0383038bb6dfe50a7bff79245d1c4eb2f",
+    "README.md": "a49c97f1fe4c2d9e578d65280a8bb73dc08cda767f6b7522e3b9497c57759ebe",
     "_yrIssues/config.sh": "e88eb0025fa0d0bbba90468331b8fca23b6c5ce2faccb8c5a42015018f9077f0",
-    "jb/subjexts-labels.md": "608f07175b87f09f2e6d744d06e0e87fa27d01aeecc7a7aafa2fa5ec682eb37b"
+    "jb/subjexts-labels.md": "9acb830220586db4176aa8f2a4e3ac7aa7528c257c2b559c87fa7438213aaec9"
   },
-  "updatedAt": "2026-11-04T23:56:17Z",
+  "updatedAt": "2026-12-02T07:52:11Z",
   "tool": {
     "name": "yrProject",
-    "version": "0.9.2",
-    "templatesCommit": "c4f34ae"
+    "version": "0.10.2",
+    "templatesCommit": "888d8b7"
   },
   "history": [
     {
@@ -209,13 +212,23 @@
         "subjexts",
         "yrIssues"
       ]
+    },
+    {
+      "date": "2026-12-02",
+      "command": "update",
+      "version": "v0.10.2",
+      "parts": [
+        "rules",
+        "subjexts",
+        "yrIssues"
+      ]
     }
   ],
-  "about": "Written by yrProject v0.9.2 (https://github.com/y-rosenthal/yrProject), the record of this project's yrProject setup. Do not edit: \"yrProject.sh update\" writes it again.",
+  "about": "Written by yrProject v0.10.2 (https://github.com/y-rosenthal/yrProject), the record of this project's yrProject setup. Do not edit: \"yrProject.sh update\" writes it again.",
   "blocks": {
-    ".gitignore: yrProject": "40326c5323739c6dee3595b6c9281fc27b9e57ad1ee47628d0f5323e3d35499c",
-    "AGENTS.md: setup": "e38e767563bb3da43edd44e59278f853f1d3c3ca7854c633609c55eedae56197",
-    "AGENTS.md: shared rules": "58146f33b00cd4b0c69e9fa16a6beab91e98d5d3d2d3e8cec741dd82d79e8a23",
-    "README.md: setup": "048c4c2d2d1a73775a9d7d1f3cee67fa45af3f151b081e0016bd13552fbe88ad"
+    ".gitignore: yrProject": "12c09e91e29229d728f6355dd8329bec7c4d59d96656a91229e7cb5bc62e26cd",
+    "AGENTS.md: setup": "948480816afbe07b6d3b5ddd84f4ac7a34fcd086e72b653792b5440e4175243b",
+    "AGENTS.md: shared rules": "4953dcd840d37cbd44edd3c60cd9147b56825f2b53acd52514196e32be523472",
+    "README.md: setup": "a4d65c5fa5b76bc08cfd47ae54de1d08b9660bd16cdb024d267cd729f0234a95"
   }
 }

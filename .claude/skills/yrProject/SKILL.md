@@ -15,10 +15,11 @@ allowed-tools:
   - Bash(yrProject.sh list)
   - Bash(yrProject.sh statusline-setup --dry-run)
   - Bash(yrProject.sh --help)
+  - Bash(yrProject.sh --version)
   - Bash(bash ${CLAUDE_SKILL_DIR}/scripts/yrProject-notice.sh *)
 ---
 
-<!-- Installed by yrProject v0.9.2 (https://github.com/y-rosenthal/yrProject): the templates
+<!-- Installed by yrProject v0.10.2 (https://github.com/y-rosenthal/yrProject): the templates
      and the tool that give a project one base for AI-assisted work (rules for AI agents, skills, hooks, GitHub
      issues for work to do later, project docs). This file belongs to the tool: do not edit it by hand, and do
      not change it without the tool. "yrProject.sh update" replaces it with each new version (if you change it,
@@ -142,8 +143,11 @@ version, and an update to that version brings it.
 
 Other options, only when the user asks for them: `--with-docs` (also add the project-docs book in `docs/`),
 `--with-yrRenewals` (also add the yrRenewals part: reminders for the things that expire or renew, as issues
-opened by a daily GitHub workflow), `--no-yrIssues` (no issues skill), `--version VER` (a version other than the
-newest).
+opened by a daily GitHub workflow), `--with-yrBookBuildCheckPublish` (also add the book tools to a book: the
+`yrJupyterBookBuildCheckPublish` skill in a Jupyter Book, or the `yrQuartoBookBuildCheckPublish` skill, its
+settings and the shared include files in a Quarto book; the dry run shows which of the book's own files it adopts
+and which it leaves alone), `--github-repo OWNER/NAME` (the GitHub repository, for a Jupyter Book's Colab
+badges), `--no-yrIssues` (no issues skill), `--version VER` (a version other than the newest).
 
 ## Remove yrProject from this project ("remove yrProject", "I don't want yrProject here any more")
 
@@ -193,9 +197,11 @@ unchanged), so a version that is still being edited never reaches a project.
 ## A new yrProject ("make a new yrProject")
 
 1. Ask for what you need: the folder (for example `~/Dropbox/_yrAiCoding/NAME`), the title, one sentence that says
-   what it is for, the type (`work`, or `book` for a Quarto book), and whether to make a private GitHub repository.
-2. Run `yrProject.sh new PATH --title "..." --description "..." [--type book] [--github] --dry-run`, and tell the
-   user what it would make.
+   what it is for, the type (`work`; `book` for a Quarto book; `jupyter-book` for a Jupyter Book whose notebooks
+   open in Colab, with `--github-repo OWNER/NAME`), and whether to make a private GitHub repository.
+2. Run `yrProject.sh new PATH --title "..." --description "..." [--type book|jupyter-book] [--github] --dry-run`,
+   and tell the user what it would make. If the folder holds files already (for example a plan), add
+   `--allow-existing-files`: `new` leaves them alone and does not commit them.
 3. After the user agrees, run the same command with `-y` in place of `--dry-run`.
 4. Tell the user how to open it: start Claude Code in the new folder.
 

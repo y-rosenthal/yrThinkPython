@@ -1,11 +1,11 @@
 ---
 name: yrUpdateDocsSkillsRulesEtc
-description: Bring this project's docs, skills, rules and whatever else the changes touched into line with what was done and decided in this chat, as a careful developer does before handing work over (the yrUpdateDocsSkillsRulesEtc skill of yrProject). Use when the user says "update the docs", "update the docs and skills", "I'm done" or "let's push", before the user clears or leaves the chat, and when a git push was refused with "files changed since the docs, skills and rules were last updated".
+description: Bring this project's docs, skills, rules and whatever else the changes touched into line with what was done and decided in this chat, as a careful developer does before handing work over (the yrUpdateDocsSkillsRulesEtc skill of yrProject). Use when the user says "update the docs", "update the docs and skills", "I'm done" or "let's push", before the user clears or leaves the chat, and when a git push was refused because a file in it "changed after the docs, skills and rules were last updated".
 allowed-tools:
   - Bash(bash ${CLAUDE_SKILL_DIR}/scripts/yrUpdateDocsSkillsRulesEtc.sh *)
 ---
 
-<!-- Installed by yrProject v0.9.2 (https://github.com/y-rosenthal/yrProject): the templates
+<!-- Installed by yrProject v0.10.2 (https://github.com/y-rosenthal/yrProject): the templates
      and the tool that give a project one base for AI-assisted work (rules for AI agents, skills, hooks, GitHub
      issues for work to do later, project docs). This file belongs to the tool: do not edit it by hand, and do
      not change it without the tool. "yrProject.sh update" replaces it with each new version (if you change it,
@@ -35,9 +35,12 @@ was done and decided in this chat: the docs, the skills, the rules, and whatever
    for later goes in an issue (the yrIssues skill), not in a document.
 3. Tell the user in a few lines what you updated, and what you looked at and left alone.
 4. Record the review, last of all, after every edit: `bash ${CLAUDE_SKILL_DIR}/scripts/yrUpdateDocsSkillsRulesEtc.sh done`
-   (it touches the marker file `docs-reviewed` in `.git/`). The push hook lets a push through only when no file
-   changed after that. If there was nothing to update, say so and record it anyway. Do not record a review that
-   you did not do, unless the user says to skip it.
+   (it touches the marker file `docs-reviewed` in `.git/`). The push hook lets a push through when no file that
+   the push sends (the files of its commits that no remote has yet) changed after that. A push that sends no new
+   commit (deleting a branch, a tag of a pushed commit) always goes through, and so do the paths that the
+   project lists in `.yrUpdateDocsSkillsRulesEtc-ignore` (the syntax of `.gitignore`). If there was nothing to
+   update, say so and record it anyway. Do not record a review that you did not do, unless the user says to skip
+   it.
 5. Commit and push only if the user asks. Commit without `-q`: the commit line with its hash stays in this chat,
    which is how the next session finds this one after `/clear` (below).
 
