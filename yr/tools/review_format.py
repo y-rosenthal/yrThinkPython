@@ -1007,16 +1007,52 @@ def stamp_problems(nb):
 
 # ---------------------------------------------------------------- the website (used by jb/prep_notebooks.py)
 
-def strip_markers(md):
-    """Markdown for the website: block markers and region delimiters removed (their lines too), value markers
-    removed (the values stay)."""
-    md = re.sub(r'<!--=.*?-->', '', md)
-    out = []
+RESULT_CLASS = 'yr-result'      # jb/_static/yr.css draws a result with a label, so that it does not look like code
+TEXT_FENCE = re.compile(r'(?P<ticks>`{3,})text')
+
+
+def result_blocks(md):
+    """Markdown for the website in which every ```text block (a result: review.sh sync wrote it, or
+    render_outputs made it from a stored output) is a code-block with the class RESULT_CLASS. Use it only on
+    text that has no ```text block typed by a person: review.sh check rule 7 refuses those in a question."""
+    out, inside = [], None
     for line in md.split('\n'):
-        if REGION_BEGIN.match(line) or re.fullmatch(r'<!-- end generated: [\w-]+ -->', line) or BLOCK_MARKER.match(line):
+        m = TEXT_FENCE.fullmatch(line) if inside is None else None
+        if m:
+            inside = m.group('ticks')
+            out += [f'{inside}{{code-block}} text', f':class: {RESULT_CLASS}', '']
             continue
+        if inside is not None and line == inside:
+            inside = None
         out.append(line)
     return '\n'.join(out)
+
+
+def strip_markers(md, results=False):
+    """Markdown for the website: block markers and region delimiters removed (their lines too), value markers
+    removed (the values stay). With results=True, the ```text block of each generated region (a result that sync
+    wrote) gets the class RESULT_CLASS (result_blocks)."""
+    md = re.sub(r'<!--=.*?-->', '', md)
+    out, region = [], []
+    for line in md.split('\n'):
+        if REGION_BEGIN.match(line):
+            region = []
+            out.append(region)       # the lines of the region, changed as one piece below
+            continue
+        if re.fullmatch(r'<!-- end generated: [\w-]+ -->', line):
+            region = None
+            continue
+        if BLOCK_MARKER.match(line):
+            continue
+        (region if isinstance(region, list) and out and out[-1] is region else out).append(line)
+    lines = []
+    for item in out:
+        if isinstance(item, list):
+            text = '\n'.join(item)
+            lines += (result_blocks(text) if results else text).split('\n') if item else []
+        else:
+            lines.append(item)
+    return '\n'.join(lines)
 
 
 def site_traceback(text):

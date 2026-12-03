@@ -194,9 +194,10 @@ def answer_dropdown(cells):
     parts = []
     for c in cells:
         if c['cell_type'] == 'markdown':
-            parts.append(review_format.strip_markers(c['source']).strip('\n'))
+            parts.append(review_format.strip_markers(c['source'], results=True).strip('\n'))
         elif review_format.parse_run_cell(c['source']):
-            parts.append(review_format.render_outputs(c.get('outputs', [])))
+            # the output of a run cell: text blocks with the class of a result (yr.css)
+            parts.append(review_format.result_blocks(review_format.render_outputs(c.get('outputs', []))))
     body = '\n\n'.join(p for p in parts if p.strip())
     cell = nbf.v4.new_markdown_cell(f':::{{admonition}} Answer\n:class: dropdown\n\n{body}\n:::\n')
     raw_pictures(cell)
@@ -218,7 +219,7 @@ def process_review_v3(ntbk, path):
         if (c['cell_type'] == 'code' and c['source'].strip() == YOUR_CODE) or review_format.is_helper_cell(c):
             continue
         if c['cell_type'] == 'markdown':
-            c['source'] = review_format.strip_markers(c['source'])
+            c['source'] = review_format.strip_markers(c['source'], results=True)
             if c['source'].startswith(review_format.CREDITS_HEADING):
                 c['source'] = c['source'][len(review_format.CREDITS_HEADING):].lstrip('\n')
             raw_pictures(c)
