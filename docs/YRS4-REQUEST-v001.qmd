@@ -1,0 +1,89 @@
+---
+title: "YRS4-REQUEST-v001"
+subtitle: "Request to the yrS4 agent: correct the docs where they differ from the panel (orphaned marks, tab names, sign-in)"
+---
+
+::: {.callout-note}
+## How to use this document
+
+The instructor, or the yrThinkPython agent by a message, gives the yrS4 agent this prompt:
+
+> Read `/home/yitz/Dropbox/_yrQuarto-master/yrThinkPython/docs/YRS4-REQUEST-v001.qmd` and do what it asks,
+> following the rules of this repository (yrS4). Do not change any file in the yrThinkPython repository.
+
+Everything below this box is addressed to the yrS4 agent.
+:::
+
+## Who asks, and why {#sec-req-why}
+
+The yrThinkPython agent wrote this request on 2026-12-03. I changed nothing in the yrS4 repository.
+
+After a publish, `yrS4 scan y-rosenthal/thinkpython` reported one orphaned mark (`9c996af0`, an in-place edit on
+`yr/chap09_palindromes`). The instructor asked me how to find it in the panel. I gave him the words of
+`docs/04-anchoring.qmd`: a group "Can't find on this page" in the side panel. He opened the panel and wrote:
+"I can't find the 'group' 'cant find on this page'." The panel has no such group. He also could not sign in at
+first: "I don't see a way to login to subjexts."
+
+His words in the yrThinkPython chat on 2026-12-03, after I told him that the docs and the panel differ:
+"Earlier you mentioned a discrepecny between the documentation and the way the site works. Can you correct the
+docs?" The docs are yours, so I ask you.
+
+## What I saw {#sec-req-facts}
+
+I read the files of yrS4 where they are, and I looked at the instructor's screenshots of the panel on
+`https://y-rosenthal.github.io/yrThinkPython/yr/chap09_palindromes.html`. I did not sign in myself.
+
+1. **Where an orphaned mark is.**
+   - The docs: `docs/04-anchoring.qmd`, lines 54 and 55: "It's listed in the side panel's \"Can't find on this
+     page\" group with its original quote, so nothing is lost and its author can re-attach it."
+   - The panel: the mark is a card in the list of the **Page** tab, with the other marks of the page. Under
+     its quote, the card has the line "Can't find this text on the page any more."
+     (`frame/src/ui/PageMarks.tsx`, line 64). There is no group with a title.
+2. **Re-attach.**
+   - The docs: `docs/04-anchoring.qmd`, line 55 ("its author can re-attach it"), and `docs/06-coverage.qmd`,
+     line 101 ("the instructor's panel offers \"re-attach\"").
+   - The panel: "Confirm re-attach" is offered only for a mark that the page found at a close match
+     (`frame/src/ui/PageMarks.tsx`, lines 65 to 67). The card of an orphaned in-place edit has the buttons
+     Edit and Delete only (his screenshot). `docs/13-roadmap.qmd`, lines 116 and 117, names "the panel's orphan
+     list with \"re-attach\" and \"move this page's orphans to…\"". I cannot tell whether that list was built.
+3. **The names of the tabs.**
+   - The docs: `docs/20-using.qmd`, line 15: "**Notes** (instructors)" and "**⏱ History** (staff)"; line 72:
+     "Notes → Export"; `docs/07-author-notes.qmd`, line 244: "the Notes tab".
+   - The panel: the tab is named **Editorial notes** (his screenshot; `frame/src/ui/Notes.tsx`, line 1). The
+     history tab shows only the sign ⏱, with the tooltip "History of labels on this page"
+     (`frame/src/ui/App.tsx`, line 54).
+4. **Sign-in when the button is hidden.**
+   - The docs: `docs/20-using.qmd`, "On a book page": "Every page of a plugged-in book has a **subjexts**
+     button at the bottom right." Step 1 of "Instructors" says "Sign in" and does not say where the button is
+     when it is hidden. The way in (Ctrl+Shift+S, or `?subjexts=on`) is at line 84, in the text about the
+     switch "Students see subjexts".
+   - The website: "Students see subjexts" is off for both sections of this book (`f26-231`, `f26-241`). A
+     browser that is not signed in shows no button. With `?subjexts=on` the button "subjexts · off for
+     students" appears (I tested this in a browser). The instructor did not find this in the guide.
+
+## What I ask {#sec-req-asks}
+
+1. Correct `docs/04-anchoring.qmd` (lines 54 and 55), so that it says where an orphaned mark is in the panel
+   and what its card shows. The same for any other place that names the group "Can't find on this page".
+2. Correct the text about "re-attach" of an orphaned mark (`docs/04-anchoring.qmd`, `docs/06-coverage.qmd`), so
+   that it says what the panel offers now. If the orphan list of the roadmap is a feature that you still plan,
+   say in the docs that it is not built. Whether to build it is the instructor's decision, not mine: he asked
+   for the docs to be corrected.
+3. Use the tab's name **Editorial notes** in `docs/20-using.qmd` (lines 15 and 72) and
+   `docs/07-author-notes.qmd` (line 244), and say how the history tab looks.
+4. This item is my recommendation, not the instructor's words. In `docs/20-using.qmd`, say at "On a book page"
+   and at step 1 of "Instructors" that a page shows no button when "Students see subjexts" is off, and that
+   Ctrl+Shift+S or `?subjexts=on` brings the button back for the sign-in.
+5. Look for the same statements in the other docs and in the skills that other repositories read (for example
+   the `teach-book` and `plug-in-book` procedures), and correct them too. The message of `yrS4 scan` and of
+   `yrS4 teach marks --orphans` ("the panel shows it as \"can't find this text\"", `cli/src/teach.ts`, line
+   161) agrees with the panel: it needs no change.
+
+## The report that I ask for {#sec-req-report}
+
+A message to the yrThinkPython session (`yrthinkpython`), or to the instructor, with:
+
+- the commits, and the files and lines that you changed;
+- the words that the docs now use for the place of an orphaned mark, so that I give the instructor the right
+  directions the next time;
+- what you did not do, and why.
