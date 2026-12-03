@@ -192,9 +192,12 @@ def static_checks(nb, path, problems, renumbered=False):
             if c['cell_type'] != 'markdown':
                 continue
             for tok in md_tokens(source(c)):
-                if tok.kind == 'fence' and not rf.is_python(tok) and tok.name == '`':
+                # a ```text block is a result, and only sync writes results; a fenced block with no language (the
+                # lines of a file, a menu) is the author's text and is allowed (Prof. Rosenthal, 2026-12-03)
+                if tok.kind == 'fence' and tok.name == '`' and tok.info.split()[:1] == ['text']:
                     problems.append(f'7: {t}: cell {i} has a ```{tok.info} block outside a generated region (outputs '
-                                    f'are written by sync: remove it, sync writes the output after the ```python block)')
+                                    f'are written by sync: remove it, sync writes the output after the ```python block; '
+                                    f'for text that is not an output, use a fenced block with no language)')
                 if tok.kind == 'text' and rf.IMG_TAG.search('\n'.join(tok.lines)):
                     problems.append(f'7: {t}: cell {i} has a turtle picture outside a generated region')
                 if tok.kind == 'text' and re.search(r'\bTODO\b', '\n'.join(tok.lines)):
