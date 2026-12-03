@@ -827,7 +827,9 @@ Check gives each problem its rule number.
 4. Run blocks (`~~~python`) only before the Answer; with two or more, `**Part a**`, `**Part b**`, ...
 5. Code cells before the Answer: definition cells (define or assign only) and `# Your code here`.
 6. Code cells in an Answer: only run cells.
-7. In a question, a ```` ```text ```` block or a picture appears only inside a generated region.
+7. In a question, a ```` ```text ```` block or a picture appears only inside a generated region. To show text
+   that is not a result (for example the lines of a file that a question reads), use an indented code block
+   (four spaces before each line, as in Question 4 of `yr/chap09_palindromes.ipynb`), not a fenced block.
 8. Every error a run cell shows is named by `<!--=error-->` in its part's text or the summary; the
    text of a part names no other error.
 9. Stored outputs only on run cells, as sync wrote them (the stamp matches).
@@ -960,7 +962,10 @@ Use the `yr-review-page` skill, or by hand:
 - `jb/prep_notebooks.py` (`process_review`): each Answer (its text and its run cells' stored outputs,
   without their code) becomes one closed dropdown; the help note, the helper cell and the "Credits" heading
   are dropped; markers are removed (values stay); tracebacks are shortened; the concept lists become closed dropdowns;
-  `# Your code here` cells are dropped. `process_additions`: each `<details>` cell (an Answer, a Diving deeper
+  `# Your code here` cells are dropped. Each result (the ```` ```text ```` block that sync wrote for an example, and
+  the output of a run cell in an Answer) gets the class `yr-result` (`review_format.result_blocks`), and
+  `jb/_static/yr.css` draws it with the label "Result" and without the gray of a code box, so that a result does not
+  look like code. `process_additions`: each `<details>` cell (an Answer, a Diving deeper
   dive) becomes a closed dropdown, and `# Your code here` cells are dropped. The notebooks in `yr/` are never
   modified by the build.
 - `jb/_static/yr.js` adds buttons to the title of each dropdown on these pages (Answers, concept lists,

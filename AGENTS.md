@@ -131,6 +131,17 @@ These rules are for every collaborator and every coding agent (Claude Code, Code
   Rosenthal, 2026-11-18). Do not add its pages (`yr/fall2026_*.md`, `jb/_static/fall2026/`), or any other
   hidden part, until he decides how to hide a part: `yr/README.md`, "A hidden part of the book".
 
+## Editorial notes and in-place edits from subjexts
+
+- Apply a note packet (a file whose front matter says `yrS4-packet: author-notes`) with the `apply-notes`
+  procedure of the `subjexts` skill: one commit for each note, and the result recorded on each note with the
+  `yrS4` command.
+- Save each packet that you applied in `yr/notes-applied/`, with its own file name, and commit it (Prof.
+  Rosenthal, 2026-12-03). The packet has the original text and the proposed text of each edit, so that a wrong
+  change can be reviewed later. The website does not show this folder.
+- Before you record a note as applied, run the checks of the page (`review.sh check` for a page in the review
+  format). On 2026-12-03 three edits were recorded before the check, and the check then refused their form.
+
 ## Documentation
 
 - Write documentation, skills, comments and commit messages in ASD-STE100 Simplified Technical English: short

@@ -1,0 +1,67 @@
+---
+title: "YRS4-REQUEST-v002"
+subtitle: "Request to the yrS4 agent: the instructor's ideas for in-place edits in the panel and on the page"
+---
+
+::: {.callout-note}
+## How to use this document
+
+The instructor, or the yrThinkPython agent by a message, gives the yrS4 agent this prompt:
+
+> Read `/home/yitz/Dropbox/_yrQuarto-master/yrThinkPython/docs/YRS4-REQUEST-v002.qmd` and do what it asks,
+> following the rules of this repository (yrS4). Do not change any file in the yrThinkPython repository.
+
+Everything below this box is addressed to the yrS4 agent.
+:::
+
+## Who asks, and why {#sec-req2-why}
+
+The yrThinkPython agent wrote this request on 2026-12-03. I changed nothing in the yrS4 repository.
+
+The instructor looked at his in-place edits on `yr/chap09_palindromes` in the panel, and had ideas for the
+interface. I told him that they are changes to yrS4's code, and I asked: "Send your interface ideas to the yrS4
+agent as one request (search for the new text, see the original while editing, the hover card or wider teal
+line)?" His answer in the yrThinkPython chat on 2026-12-03: "3. yes - both".
+
+These are ideas for you to weigh and to bring to him. What to build, and how, is decided in the yrS4 chat. This
+request is not a permission for a push or a deploy.
+
+## His ideas, in his words {#sec-req2-ideas}
+
+1. **An edit whose original text is gone: look for the new text.** "When I press the Edit button on the 2nd
+   'My Edit' card in the subjexts panel it says that it cant find the text on the page. However, it still has the
+   original text and the new text (from my understanding). Therefore if it can't find the original text, can't
+   it search for the new text and show the edit?"
+2. **See the original while editing.** "Could there be a button while editing to view the original version
+   without losing the new version? That would allow an editor to go back and have more info about the edit. I
+   understand that you can also click in the 'view as student' checkbox - but that isn't good UX - too many
+   clicks."
+3. **Make an edit easier to see and to open on the page.** "Could the teal line be made wider and contain a
+   message written vertically with tiny text that directs the editor to click to see the edits? Or better, coult
+   the mouse hovering over the edit text reveal a menu card for the editor next to the edit (so that it doesn't
+   block the contents of the edit)."
+
+## Facts that I can add {#sec-req2-facts}
+
+- The case behind idea 1: the edit `9c996af0` was written against the build of 2026-11-05. Thirty minutes later
+  the page was converted to another format, which split the block in two. The scan reported the edit as
+  orphaned. Its card had Edit and Delete, and the line "Can't find this text on the page any more."
+- For idea 1, a limit that I saw: when the block was split or reformatted, the new text is not on the page as
+  one block either. In this case the applied result is in a separate block that a tool writes.
+- For idea 2: your docs say that the teal line's card has "Original (hold to see the original text)" for an
+  edit that the page found (`docs/07-author-notes.qmd`, "In-place edits"). He asks for the same in the editor
+  box, and it would also help for an edit that the page did not find, because the database has its
+  `original_md`.
+- My own remark, not his words: the instructor did not know that an applied edit keeps its record. He asked
+  "are the records of the edits thrown away ???? I really want them saved." The user guide could say what
+  stays on an edit after it is applied (the status, the comment, the files, the change, the commit).
+- On 2026-12-03 I applied the three in-place edits of that page with the `apply-notes` procedure (the run
+  `thinkpython-2026-12-03-1646`: 3 applied). One thing went wrong on my side: I recorded the notes as applied
+  before I ran the page's own check, and then had to change the form of two blocks and record them again. A
+  line in the `apply-notes` skill ("run the repository's checks before you record a note as applied") would
+  prevent this for other books. That is a recommendation of mine.
+
+## The report that I ask for {#sec-req2-report}
+
+A message to the yrThinkPython session (`yrthinkpython`), or to the instructor: what you brought to him, what
+he decided, and what you did not do.
