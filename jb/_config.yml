@@ -58,6 +58,12 @@ sphinx:
     - sphinxext.opengraph
   config:
     html_baseurl: https://y-rosenthal.github.io/yrThinkPython/
+    # No search button in a band at the top of the page: the search is at the top of the left menu only (Prof.
+    # Rosenthal, 2026-12-03). sphinx-book-theme 1.3.0 sets navbar_persistent to nothing in its theme.conf, but
+    # pydata-sphinx-theme 0.17.1 reads only the option that is set here, and without it adds the search button
+    # in a band of its own.
+    html_theme_options:
+      navbar_persistent: []
     sitemap_url_scheme: "{link}"
     # The pages of a hidden part would be listed here too (yr/README.md, "A hidden part of the book"): none now.
     sitemap_excludes: [genindex.html, search.html]
