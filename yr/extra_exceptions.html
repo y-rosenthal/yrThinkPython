@@ -1,0 +1,1877 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="yr-20. Exceptions: try and except" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://y-rosenthal.github.io/yrThinkPython/yr/extra_exceptions.html" />
+<meta property="og:site_name" content="Think Python, 3rd edition" />
+<meta property="og:description" content="Additional material by Prof. Rosenthal. This chapter is not in Downey’s book. Chapter 2 of Think Python says what an exception is, and the book shows many error messages. But the book does not teac..." />
+<meta property="og:image" content="https://raw.githubusercontent.com/AllenDowney/ThinkPython/v3/think_python_3e.jpg" />
+<meta property="og:image:alt" content="Cover of Think Python, 3rd edition, by Allen B. Downey" />
+
+    <title>yr-20. Exceptions: try and except &#8212; Think Python</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/yr.css?v=a1bdbca2" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'yr/extra_exceptions';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script data-package="y-rosenthal/thinkpython" defer="defer" src="https://subjexts.github.io/overlay/v1/yrS4.js"></script>
+    <script src="../_static/yr.js?v=0d09bd84"></script>
+    <link rel="canonical" href="https://y-rosenthal.github.io/yrThinkPython/yr/extra_exceptions.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="yr-21. Machine Learning" href="extra_machine_learning.html" />
+    <link rel="prev" title="19. Final thoughts" href="../chap19.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Think Python</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../index.html">
+                    Think Python, 3rd edition
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Table of contents by label</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../subjexts-labels.html">Table of contents by label</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Front Matter</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../chap00.html">Preface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="prof_r_intro.html">A Note From Prof. Rosenthal</a></li>
+<li class="toctree-l1"><a class="reference internal" href="prof_r_thonny.html">Another Note From Prof. Rosenthal: Using Thonny</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Chapters</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../chap01.html">1. Programming as a way of thinking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chap02.html">2. Variables and Statements</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="chap02_review.html">2b. Review: Variables and Statements</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../chap03.html">3. Functions</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="chap03_additions.html">3b. Additions: The Three Forms of range</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chap03_additions_for.html">3c. Additions: More About for Loops</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chap03_review.html">3d. Review: Functions</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../chap04.html">4. Functions and Interfaces</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="chap04_review.html">4b. Review: Functions and Interfaces</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../chap05.html">5. Conditionals and Recursion</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="chap05_review.html">5b. Review: Conditionals and Recursion</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../chap06.html">6. Return Values</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="chap06_review.html">6b. Review: Return Values</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../chap07.html">7. Iteration and Search</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="chap07_additions_data.html">7b. Additions: How a Computer Stores Data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chap07_additions.html">7c. Additions: File Paths and for Loops</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chap07_review.html">7d. Review: Iteration and Search</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chap07_more_review.html">7e. Review: Loops with Decisions</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../chap08.html">8. Strings and Regular Expressions</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="chap08_additions.html">8b. Additions: String Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chap08_review.html">8c. Review: Strings and Regular Expressions</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../chap09.html">9. Lists</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="chap09_additions_iterables.html">9b. Additions: Iterables, and Changing a List in a Loop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chap09_additions.html">9c. Additions: Nested Loops</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chap09_review.html">9d. Review: Lists</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chap09_more_review.html">9e. Review: Sentences, Nested Loops and Tables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chap09_palindromes.html">9f. Review: Palindromes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chap09_practice.html">9g. Review: Practice Programs</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../chap10.html">10. Dictionaries</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="chap10_additions.html">10b. Additions: More About Dictionaries</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chap10_review.html">10c. Review: Dictionaries</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../chap11.html">11. Tuples</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="chap11_additions.html">11b. Additions: While Loops</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chap11_additions_debugger.html">11c. Additions: The Thonny Debugger</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chap11_additions_tuples.html">11d. Additions: Tuples Are Immutable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chap11_review.html">11e. Review: Tuples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chap11_tictactoe.html">11f. Review: A Tic-Tac-Toe Game</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chap11_othello.html">11g. Review: An Othello Game</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../chap12.html">12. Text Analysis and Generation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chap13.html">13. Files and Databases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chap14.html">14. Classes and Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chap15.html">15. Classes and Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chap16.html">16. Classes and Objects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chap17.html">17. Inheritance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chap18.html">18. Python Extras</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chap19.html">19. Final thoughts</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Additional material</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">yr-20. Exceptions: try and except</a></li>
+<li class="toctree-l1"><a class="reference internal" href="extra_machine_learning.html">yr-21. Machine Learning</a></li>
+<li class="toctree-l1"><a class="reference internal" href="extra_list_comprehensions.html">yr-22. List Comprehensions</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">End Matter</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../blank.html">Blank Notebooks</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/y-rosenthal/yrThinkPython" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/yr/extra_exceptions.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>yr-20. Exceptions: try and except</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-is-an-exception">What is an exception?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-try-statement">The try statement</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#which-lines-run">Which lines run?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an-except-clause-handles-only-the-exception-that-it-names">An except clause handles only the exception that it names</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#more-than-one-except-clause">More than one except clause</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-message-of-the-exception-as">The message of the exception: <code class="docutils literal notranslate"><span class="pre">as</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exceptions-and-functions">Exceptions and functions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-raise-statement">The raise statement</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ask-the-user-again">Ask the user again</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#files-that-do-not-exist">Files that do not exist</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-else-clause-and-the-finally-clause">The else clause and the finally clause</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#do-not-catch-too-much">Do not catch too much</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#check-first-or-try">Check first, or try?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#practice-questions">Practice questions</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-1-very-easy-what-is-displayed">Question 1 (very easy): what is displayed?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-2-easy-which-exception">Question 2 (easy): which exception?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-3-easy-what-is-displayed">Question 3 (easy): what is displayed?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-4-easy-does-the-handler-run">Question 4 (easy): does the handler run?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-5-medium-what-is-displayed">Question 5 (medium): what is displayed?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-6-medium-write-a-function">Question 6 (medium): write a function</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-7-medium-what-is-displayed">Question 7 (medium): what is displayed?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-8-medium-find-the-error">Question 8 (medium): find the error</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-9-medium-write-a-function">Question 9 (medium): write a function</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-10-hard-what-is-displayed">Question 10 (hard): what is displayed?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-11-hard-write-a-function">Question 11 (hard): write a function</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#credits">Credits</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="yr-20-exceptions-try-and-except">
+<h1>yr-20. Exceptions: try and except<a class="headerlink" href="#yr-20-exceptions-try-and-except" title="Link to this heading">#</a></h1>
+<p><em>Additional material by Prof. Rosenthal. This chapter is not in Downey’s book.</em>
+<a class="reference external" href="https://y-rosenthal.github.io/yrThinkPython/chap02.html">Chapter 2</a> of <em>Think Python</em> says what an exception
+is, and the book shows many error messages. But the book does not teach how a program handles an error and
+goes on. This chapter teaches it: the <code class="docutils literal notranslate"><span class="pre">try</span></code> statement with its <code class="docutils literal notranslate"><span class="pre">except</span></code>, <code class="docutils literal notranslate"><span class="pre">else</span></code> and <code class="docutils literal notranslate"><span class="pre">finally</span></code> clauses, and the
+<code class="docutils literal notranslate"><span class="pre">raise</span></code> statement.</p>
+<p>The chapter uses functions, strings, lists and dictionaries (Chapters 1 to 10). One section uses a <code class="docutils literal notranslate"><span class="pre">while</span></code>
+loop (“11b. Additions: While Loops”), and two examples use files (Chapters 7 and 13).
+The practice questions at the end have answers: try each question first, then open its <strong>Answer</strong>.</p>
+<p><a class="reference external" href="https://colab.research.google.com/github/y-rosenthal/yrThinkPython/blob/v3/yr/extra_exceptions.ipynb">Run this page on Colab</a></p>
+<p>Run the setup cell below first. It downloads <code class="docutils literal notranslate"><span class="pre">thinkpython.py</span></code>, which lets this page show the errors of some
+examples without stopping the page.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">os.path</span><span class="w"> </span><span class="kn">import</span> <span class="n">basename</span><span class="p">,</span> <span class="n">exists</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">download</span><span class="p">(</span><span class="n">url</span><span class="p">):</span>
+    <span class="n">filename</span> <span class="o">=</span> <span class="n">basename</span><span class="p">(</span><span class="n">url</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">exists</span><span class="p">(</span><span class="n">filename</span><span class="p">):</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">urllib.request</span><span class="w"> </span><span class="kn">import</span> <span class="n">urlretrieve</span>
+
+        <span class="n">local</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">urlretrieve</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">filename</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Downloaded "</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">local</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">filename</span>
+
+<span class="n">download</span><span class="p">(</span><span class="s1">'https://github.com/AllenDowney/ThinkPython/raw/v3/thinkpython.py'</span><span class="p">);</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">thinkpython</span>
+</pre></div>
+</div>
+</div>
+</div>
+<section id="what-is-an-exception">
+<h2>What is an exception?<a class="headerlink" href="#what-is-an-exception" title="Link to this heading">#</a></h2>
+<p>Some errors happen while a program runs. The code is correct Python, but Python cannot do what one statement
+says. For example, <code class="docutils literal notranslate"><span class="pre">int</span></code> cannot change the string <code class="docutils literal notranslate"><span class="pre">'twenty'</span></code> to a whole number. When this happens, Python
+<strong>raises an exception</strong>: it stops the program and displays an error message.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">age</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="s1">'twenty'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Next year you will be'</span><span class="p">,</span> <span class="n">age</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="ne">ValueError</span>: invalid literal for int() with base 10: 'twenty'
+</pre></div>
+</div>
+</div>
+</div>
+<p>The message has two parts. <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> is the name of the exception: it says what kind of error happened. The
+text after the colon gives the details. The <code class="docutils literal notranslate"><span class="pre">print</span></code> line did not run: the program stopped at the line that
+raised the exception.</p>
+<p>In this notebook, the message is one line. In Thonny, and in Colab without the setup cell, the message is
+longer. It is called a <strong>traceback</strong> (Chapter 3): it also shows the line that raised the exception and the
+function calls that led to it. The last line of a traceback is the line that you see here.</p>
+<p>Python has many kinds of exceptions. You have seen most of these in the book:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Exception</p></th>
+<th class="head"><p>When Python raises it</p></th>
+<th class="head"><p>Example</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ValueError</span></code></p></td>
+<td><p>A value has the right type, but the function cannot use it.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int('twenty')</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TypeError</span></code></p></td>
+<td><p>A value has the wrong type for an operator or a function.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'abc'</span> <span class="pre">+</span> <span class="pre">5</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ZeroDivisionError</span></code></p></td>
+<td><p>The code divides by zero.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">100</span> <span class="pre">/</span> <span class="pre">0</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">IndexError</span></code></p></td>
+<td><p>An index is past the end of a list, a string or a tuple.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">['apple',</span> <span class="pre">'pear'][5]</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">KeyError</span></code></p></td>
+<td><p>A key is not in a dictionary.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{'apple':</span> <span class="pre">3}['plum']</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">NameError</span></code></p></td>
+<td><p>A name has no value (often a spelling mistake).</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">print(totl)</span></code> when only <code class="docutils literal notranslate"><span class="pre">total</span></code> has a value</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">AttributeError</span></code></p></td>
+<td><p>A value does not have the method that the code calls.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'abc'.append('d')</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">FileNotFoundError</span></code></p></td>
+<td><p>The code opens a file to read it, and the file does not exist.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">open('no_such_file.txt')</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>An exception is not always a mistake of the programmer. A user can type <code class="docutils literal notranslate"><span class="pre">twenty</span></code> when the program asks for
+a number. A file that the program needs can be missing. A good program does not stop when these things happen:
+it does something sensible, and goes on. The <code class="docutils literal notranslate"><span class="pre">try</span></code> statement makes this possible.</p>
+<p>A syntax error (Chapter 2) is different. Python finds a syntax error before the program starts to run, so no
+statement of the program can handle it.</p>
+</section>
+<section id="the-try-statement">
+<h2>The try statement<a class="headerlink" href="#the-try-statement" title="Link to this heading">#</a></h2>
+<p>The general form of the simplest <code class="docutils literal notranslate"><span class="pre">try</span></code> statement is:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">try</span><span class="p">:</span>
+    <span class="n">TRY_BODY</span>
+<span class="k">except</span> <span class="n">ERROR_NAME</span><span class="p">:</span>
+    <span class="n">HANDLER</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">TRY_BODY</span></code> and <code class="docutils literal notranslate"><span class="pre">HANDLER</span></code> are indented blocks of one or more statements. <code class="docutils literal notranslate"><span class="pre">ERROR_NAME</span></code> is the name of an
+exception, such as <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>. The line <code class="docutils literal notranslate"><span class="pre">except</span> <span class="pre">ERROR_NAME:</span></code> and its block are called an <strong>except clause</strong>.
+Python runs the statement like this:</p>
+<ol class="arabic simple">
+<li><p>Python runs <code class="docutils literal notranslate"><span class="pre">TRY_BODY</span></code>.</p></li>
+<li><p>If no statement in <code class="docutils literal notranslate"><span class="pre">TRY_BODY</span></code> raises an exception, Python skips <code class="docutils literal notranslate"><span class="pre">HANDLER</span></code>.</p></li>
+<li><p>If a statement in <code class="docutils literal notranslate"><span class="pre">TRY_BODY</span></code> raises the exception <code class="docutils literal notranslate"><span class="pre">ERROR_NAME</span></code>, Python skips the rest of <code class="docutils literal notranslate"><span class="pre">TRY_BODY</span></code> and
+runs <code class="docutils literal notranslate"><span class="pre">HANDLER</span></code>.</p></li>
+<li><p>In both cases, the program goes on with the code after the <code class="docutils literal notranslate"><span class="pre">try</span></code> statement.</p></li>
+</ol>
+<p>We say that the program <strong>catches</strong> the exception, or <strong>handles</strong> it. The program does not stop, and Python
+displays no error message.</p>
+<p>Other languages (Java, JavaScript, C++) have the same statement with the word <code class="docutils literal notranslate"><span class="pre">catch</span></code> where Python has
+<code class="docutils literal notranslate"><span class="pre">except</span></code>. That is why people often say “try/catch”, also for Python.</p>
+<p>In this example, <code class="docutils literal notranslate"><span class="pre">int</span></code> raises a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>, and the handler runs:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">text</span> <span class="o">=</span> <span class="s1">'twenty'</span>
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">age</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'Next year you will be'</span><span class="p">,</span> <span class="n">age</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+<span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'That is not a whole number:'</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'The program goes on.'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>That is not a whole number: twenty
+The program goes on.
+</pre></div>
+</div>
+</div>
+</div>
+<p>Here is the same code with a string that <code class="docutils literal notranslate"><span class="pre">int</span></code> can change to a whole number. Nothing raises an exception, so
+Python skips the handler:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">text</span> <span class="o">=</span> <span class="s1">'20'</span>
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">age</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'Next year you will be'</span><span class="p">,</span> <span class="n">age</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+<span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'That is not a whole number:'</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'The program goes on.'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Next year you will be 21
+The program goes on.
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="which-lines-run">
+<h2>Which lines run?<a class="headerlink" href="#which-lines-run" title="Link to this heading">#</a></h2>
+<p>When a statement in the body of the <code class="docutils literal notranslate"><span class="pre">try</span></code> raises an exception, the lines of the body after that statement do
+not run. Python does not come back to them after the handler. This function displays a letter at each step, so
+that you can follow the flow of execution:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">show_flow</span><span class="p">(</span><span class="n">text</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'A: before the try statement'</span><span class="p">)</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'B: the start of the try body'</span><span class="p">)</span>
+        <span class="n">number</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'C: the end of the try body, number is'</span><span class="p">,</span> <span class="n">number</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'D: the handler'</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'E: after the try statement'</span><span class="p">)</span>
+
+<span class="n">show_flow</span><span class="p">(</span><span class="s1">'42'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>A: before the try statement
+B: the start of the try body
+C: the end of the try body, number is 42
+E: after the try statement
+</pre></div>
+</div>
+</div>
+</div>
+<p>With <code class="docutils literal notranslate"><span class="pre">'42'</span></code> there is no exception: the whole body runs (B and C), and the handler (D) does not. With
+<code class="docutils literal notranslate"><span class="pre">'forty-two'</span></code>, the call of <code class="docutils literal notranslate"><span class="pre">int</span></code> raises a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>. Line C is skipped, and the handler runs:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">show_flow</span><span class="p">(</span><span class="s1">'forty-two'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>A: before the try statement
+B: the start of the try body
+D: the handler
+E: after the try statement
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="an-except-clause-handles-only-the-exception-that-it-names">
+<h2>An except clause handles only the exception that it names<a class="headerlink" href="#an-except-clause-handles-only-the-exception-that-it-names" title="Link to this heading">#</a></h2>
+<p>The handler runs only if the exception has the name in the <code class="docutils literal notranslate"><span class="pre">except</span></code> line. In the next cell, the clause names
+<code class="docutils literal notranslate"><span class="pre">ValueError</span></code>, but the code raises a <code class="docutils literal notranslate"><span class="pre">ZeroDivisionError</span></code>. No clause handles it, so the program stops with an
+error message, as it does without a <code class="docutils literal notranslate"><span class="pre">try</span></code> statement:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">try</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="mi">100</span> <span class="o">/</span> <span class="mi">0</span><span class="p">)</span>
+<span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'That is not a number.'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="ne">ZeroDivisionError</span>: division by zero
+</pre></div>
+</div>
+</div>
+</div>
+<p>This is what you want. Each handler is written for one problem. A handler for “the user did not type a number”
+must not run for a different problem that it knows nothing about.</p>
+</section>
+<section id="more-than-one-except-clause">
+<h2>More than one except clause<a class="headerlink" href="#more-than-one-except-clause" title="Link to this heading">#</a></h2>
+<p>A <code class="docutils literal notranslate"><span class="pre">try</span></code> statement can have several <code class="docutils literal notranslate"><span class="pre">except</span></code> clauses, one for each exception that the code expects. When the
+body raises an exception, Python checks the clauses from top to bottom, and runs the handler of the first
+clause that names the exception. It runs one handler at most.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">divide_text</span><span class="p">(</span><span class="n">top_text</span><span class="p">,</span> <span class="n">bottom_text</span><span class="p">):</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">top</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">top_text</span><span class="p">)</span>
+        <span class="n">bottom</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">bottom_text</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">top</span> <span class="o">/</span> <span class="n">bottom</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'Both values must be whole numbers.'</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">ZeroDivisionError</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'The second number must not be zero.'</span><span class="p">)</span>
+
+<span class="n">divide_text</span><span class="p">(</span><span class="s1">'100'</span><span class="p">,</span> <span class="s1">'8'</span><span class="p">)</span>
+<span class="n">divide_text</span><span class="p">(</span><span class="s1">'100'</span><span class="p">,</span> <span class="s1">'eight'</span><span class="p">)</span>
+<span class="n">divide_text</span><span class="p">(</span><span class="s1">'100'</span><span class="p">,</span> <span class="s1">'0'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>12.5
+Both values must be whole numbers.
+The second number must not be zero.
+</pre></div>
+</div>
+</div>
+</div>
+<p>One clause can also name several exceptions, when the same handler fits them all. Write the names in
+parentheses, with commas between them:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">except</span> <span class="p">(</span><span class="n">ERROR_NAME_1</span><span class="p">,</span> <span class="n">ERROR_NAME_2</span><span class="p">):</span>
+    <span class="n">HANDLER</span>
+</pre></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">divide_text</span><span class="p">(</span><span class="n">top_text</span><span class="p">,</span> <span class="n">bottom_text</span><span class="p">):</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">top_text</span><span class="p">)</span> <span class="o">/</span> <span class="nb">int</span><span class="p">(</span><span class="n">bottom_text</span><span class="p">))</span>
+    <span class="k">except</span> <span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="ne">ZeroDivisionError</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'Cannot divide'</span><span class="p">,</span> <span class="n">top_text</span><span class="p">,</span> <span class="s1">'by'</span><span class="p">,</span> <span class="n">bottom_text</span><span class="p">)</span>
+
+<span class="n">divide_text</span><span class="p">(</span><span class="s1">'100'</span><span class="p">,</span> <span class="s1">'8'</span><span class="p">)</span>
+<span class="n">divide_text</span><span class="p">(</span><span class="s1">'100'</span><span class="p">,</span> <span class="s1">'eight'</span><span class="p">)</span>
+<span class="n">divide_text</span><span class="p">(</span><span class="s1">'100'</span><span class="p">,</span> <span class="s1">'0'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>12.5
+Cannot divide 100 by eight
+Cannot divide 100 by 0
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="the-message-of-the-exception-as">
+<h2>The message of the exception: <code class="docutils literal notranslate"><span class="pre">as</span></code><a class="headerlink" href="#the-message-of-the-exception-as" title="Link to this heading">#</a></h2>
+<p>An exception has a message: the text after the colon in the error message. To use the message in the handler,
+give the exception a name with <code class="docutils literal notranslate"><span class="pre">as</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">except</span> <span class="n">ERROR_NAME</span> <span class="k">as</span> <span class="n">VARIABLE</span><span class="p">:</span>
+    <span class="n">HANDLER</span>
+</pre></div>
+</div>
+<p>In the handler, <code class="docutils literal notranslate"><span class="pre">VARIABLE</span></code> refers to the exception, and <code class="docutils literal notranslate"><span class="pre">print(VARIABLE)</span></code> displays its message. Programmers
+often call the variable <code class="docutils literal notranslate"><span class="pre">e</span></code>, <code class="docutils literal notranslate"><span class="pre">err</span></code> or <code class="docutils literal notranslate"><span class="pre">error</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">try</span><span class="p">:</span>
+    <span class="n">number</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="s1">'3.5'</span><span class="p">)</span>
+<span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'Something went wrong:'</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Something went wrong: invalid literal for int() with base 10: '3.5'
+</pre></div>
+</div>
+</div>
+</div>
+<p>The message is useful when one clause handles errors with different causes: it tells the user which one
+happened.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">show_reciprocal</span><span class="p">(</span><span class="n">text</span><span class="p">):</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="nb">float</span><span class="p">(</span><span class="n">text</span><span class="p">))</span>
+    <span class="k">except</span> <span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="ne">ZeroDivisionError</span><span class="p">)</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'No result:'</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
+
+<span class="n">show_reciprocal</span><span class="p">(</span><span class="s1">'4'</span><span class="p">)</span>
+<span class="n">show_reciprocal</span><span class="p">(</span><span class="s1">'four'</span><span class="p">)</span>
+<span class="n">show_reciprocal</span><span class="p">(</span><span class="s1">'0'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>0.25
+No result: could not convert string to float: 'four'
+No result: float division by zero
+</pre></div>
+</div>
+</div>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Diving deeper: the exception is a value</p>
+<p>The variable after <code class="docutils literal notranslate"><span class="pre">as</span></code> refers to a value, like every variable. The type of that value is the kind of the
+exception. This code displays the name of the type and the message:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">try</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">([</span><span class="s1">'apple'</span><span class="p">,</span> <span class="s1">'pear'</span><span class="p">][</span><span class="mi">5</span><span class="p">])</span>
+<span class="k">except</span> <span class="ne">IndexError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">e</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>It displays:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>IndexError
+list index out of range
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">str(e)</span></code> gives the message as a string, so that you can put it in a longer string:
+<code class="docutils literal notranslate"><span class="pre">'Error:</span> <span class="pre">'</span> <span class="pre">+</span> <span class="pre">str(e)</span></code>.</p>
+</div>
+</section>
+<section id="exceptions-and-functions">
+<h2>Exceptions and functions<a class="headerlink" href="#exceptions-and-functions" title="Link to this heading">#</a></h2>
+<p>The statement that raises an exception is often in a function, and that function often has no <code class="docutils literal notranslate"><span class="pre">try</span></code> statement.
+Then the function stops at once, and the exception goes to the line that called the function. If that line is
+in the body of a <code class="docutils literal notranslate"><span class="pre">try</span></code> statement with a clause for the exception, the handler runs there.</p>
+<p>In this example, <code class="docutils literal notranslate"><span class="pre">average</span></code> divides by zero when the list is empty. <code class="docutils literal notranslate"><span class="pre">average</span></code> has no <code class="docutils literal notranslate"><span class="pre">try</span></code> statement. The
+exception goes to <code class="docutils literal notranslate"><span class="pre">report</span></code>, which called <code class="docutils literal notranslate"><span class="pre">average</span></code> from the body of a <code class="docutils literal notranslate"><span class="pre">try</span></code> statement:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">average</span><span class="p">(</span><span class="n">numbers</span><span class="p">):</span>
+    <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">numbers</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">numbers</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">report</span><span class="p">(</span><span class="n">numbers</span><span class="p">):</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'The average is'</span><span class="p">,</span> <span class="n">average</span><span class="p">(</span><span class="n">numbers</span><span class="p">))</span>
+    <span class="k">except</span> <span class="ne">ZeroDivisionError</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'There are no numbers, so there is no average.'</span><span class="p">)</span>
+
+<span class="n">report</span><span class="p">([</span><span class="mi">70</span><span class="p">,</span> <span class="mi">85</span><span class="p">,</span> <span class="mi">100</span><span class="p">])</span>
+<span class="n">report</span><span class="p">([])</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>The average is 85.0
+There are no numbers, so there is no average.
+</pre></div>
+</div>
+</div>
+</div>
+<p>In general, Python goes back from call to call (the frames of a stack diagram, Chapter 3) until it finds a
+<code class="docutils literal notranslate"><span class="pre">try</span></code> statement with a clause for the exception. If it finds none, the program stops, and the traceback lists
+those calls.</p>
+<p>This is useful: the function that finds a problem is often not the function that knows what to do about it.
+<code class="docutils literal notranslate"><span class="pre">average</span></code> only computes. <code class="docutils literal notranslate"><span class="pre">report</span></code> talks to the user, so <code class="docutils literal notranslate"><span class="pre">report</span></code> decides what to display.</p>
+</section>
+<section id="the-raise-statement">
+<h2>The raise statement<a class="headerlink" href="#the-raise-statement" title="Link to this heading">#</a></h2>
+<p>Your own code can raise an exception too. The general form is:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">raise</span> <span class="n">ERROR_NAME</span><span class="p">(</span><span class="n">MESSAGE</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">ERROR_NAME</span></code> is the kind of exception, and <code class="docutils literal notranslate"><span class="pre">MESSAGE</span></code> is a string that says what is wrong. Use <code class="docutils literal notranslate"><span class="pre">raise</span></code> when a
+function gets a value that it cannot work with. Choose the name that fits: <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> for a value that is not
+allowed, <code class="docutils literal notranslate"><span class="pre">TypeError</span></code> for a value of the wrong type.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">raise</span></code> statement ends the function at once, as <code class="docutils literal notranslate"><span class="pre">return</span></code> does. But the function returns no value: the
+exception goes to the caller.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">circle_area</span><span class="p">(</span><span class="n">radius</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">radius</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'the radius must not be negative'</span><span class="p">)</span>
+    <span class="k">return</span> <span class="mf">3.14159</span> <span class="o">*</span> <span class="n">radius</span> <span class="o">**</span> <span class="mi">2</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">circle_area</span><span class="p">(</span><span class="mi">10</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>314.159
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">circle_area</span><span class="p">(</span><span class="o">-</span><span class="mi">10</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="ne">ValueError</span>: the radius must not be negative
+</pre></div>
+</div>
+</div>
+</div>
+<p>The caller can handle the exception in the same way as an exception that Python raises:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">try</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">circle_area</span><span class="p">(</span><span class="o">-</span><span class="mi">10</span><span class="p">))</span>
+<span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'Cannot compute the area:'</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Cannot compute the area: the radius must not be negative
+</pre></div>
+</div>
+</div>
+</div>
+<p>Why not display a message in <code class="docutils literal notranslate"><span class="pre">circle_area</span></code> and return a special value such as <code class="docutils literal notranslate"><span class="pre">None</span></code> or <code class="docutils literal notranslate"><span class="pre">-1</span></code>?</p>
+<ul class="simple">
+<li><p>The function does not know what its caller wants to do: display a message, ask the user again, or use
+another value. An exception leaves the decision to the caller.</p></li>
+<li><p>A special value is easy to miss. If the caller does not check for <code class="docutils literal notranslate"><span class="pre">-1</span></code>, the program goes on and computes
+with a wrong number. An exception that nobody handles stops the program at the line with the problem, and
+the message says what is wrong.</p></li>
+</ul>
+</section>
+<section id="ask-the-user-again">
+<h2>Ask the user again<a class="headerlink" href="#ask-the-user-again" title="Link to this heading">#</a></h2>
+<p>A common use of <code class="docutils literal notranslate"><span class="pre">try</span></code> is to check what the user types. <code class="docutils literal notranslate"><span class="pre">input</span></code> (Chapter 5) returns a string, and <code class="docutils literal notranslate"><span class="pre">int</span></code> raises a
+<code class="docutils literal notranslate"><span class="pre">ValueError</span></code> when the string is not a whole number. This function asks until the user types a whole number.
+It uses a <code class="docutils literal notranslate"><span class="pre">while</span></code> loop (“11b. Additions: While Loops”):</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">ask_for_int</span><span class="p">(</span><span class="n">prompt</span><span class="p">):</span>
+    <span class="n">done</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="k">while</span> <span class="ow">not</span> <span class="n">done</span><span class="p">:</span>
+        <span class="n">reply</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="n">prompt</span><span class="p">)</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">number</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">reply</span><span class="p">)</span>
+            <span class="n">done</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="n">reply</span><span class="p">,</span> <span class="s1">'is not a whole number. Try again.'</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">number</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>When <code class="docutils literal notranslate"><span class="pre">int(reply)</span></code> raises the exception, Python skips the line <code class="docutils literal notranslate"><span class="pre">done</span> <span class="pre">=</span> <span class="pre">True</span></code>. So <code class="docutils literal notranslate"><span class="pre">done</span></code> stays <code class="docutils literal notranslate"><span class="pre">False</span></code>, and the
+loop asks again. When <code class="docutils literal notranslate"><span class="pre">int(reply)</span></code> works, <code class="docutils literal notranslate"><span class="pre">done</span></code> becomes <code class="docutils literal notranslate"><span class="pre">True</span></code>, and the loop ends.</p>
+<p>In the next cell, the user types <code class="docutils literal notranslate"><span class="pre">ten</span></code>, then <code class="docutils literal notranslate"><span class="pre">10.5</span></code>, then <code class="docutils literal notranslate"><span class="pre">10</span></code>. In Colab, type your own replies.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">age</span> <span class="o">=</span> <span class="n">ask_for_int</span><span class="p">(</span><span class="s1">'How old are you? '</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Next year you will be'</span><span class="p">,</span> <span class="n">age</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>How old are you? ten
+ten is not a whole number. Try again.
+How old are you? 10.5
+10.5 is not a whole number. Try again.
+How old are you? 10
+Next year you will be 11
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="files-that-do-not-exist">
+<h2>Files that do not exist<a class="headerlink" href="#files-that-do-not-exist" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">open</span></code> raises a <code class="docutils literal notranslate"><span class="pre">FileNotFoundError</span></code> when the program opens a file to read it and the file does not exist. The
+program cannot prevent this: the user can give a wrong name, or delete the file. So a program that reads a file
+often handles this exception:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">filename</span> <span class="o">=</span> <span class="s1">'no_such_file.txt'</span>
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">text</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="s1">'has'</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">text</span><span class="p">),</span> <span class="s1">'characters'</span><span class="p">)</span>
+<span class="k">except</span> <span class="ne">FileNotFoundError</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'There is no file called'</span><span class="p">,</span> <span class="n">filename</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>There is no file called no_such_file.txt
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="the-else-clause-and-the-finally-clause">
+<h2>The else clause and the finally clause<a class="headerlink" href="#the-else-clause-and-the-finally-clause" title="Link to this heading">#</a></h2>
+<p>A <code class="docutils literal notranslate"><span class="pre">try</span></code> statement can have two more clauses, after the <code class="docutils literal notranslate"><span class="pre">except</span></code> clauses:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">try</span><span class="p">:</span>
+    <span class="n">TRY_BODY</span>
+<span class="k">except</span> <span class="n">ERROR_NAME</span><span class="p">:</span>
+    <span class="n">HANDLER</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="n">ELSE_BODY</span>
+<span class="k">finally</span><span class="p">:</span>
+    <span class="n">FINALLY_BODY</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ELSE_BODY</span></code> runs only if <code class="docutils literal notranslate"><span class="pre">TRY_BODY</span></code> raised no exception.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">FINALLY_BODY</span></code> always runs, as the last step of the <code class="docutils literal notranslate"><span class="pre">try</span></code> statement: after <code class="docutils literal notranslate"><span class="pre">TRY_BODY</span></code> and <code class="docutils literal notranslate"><span class="pre">ELSE_BODY</span></code> when
+there was no exception, and after <code class="docutils literal notranslate"><span class="pre">HANDLER</span></code> when there was one.</p></li>
+</ul>
+<p>Both clauses are optional. A <code class="docutils literal notranslate"><span class="pre">try</span></code> statement must have at least one <code class="docutils literal notranslate"><span class="pre">except</span></code> clause or a <code class="docutils literal notranslate"><span class="pre">finally</span></code> clause.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">show_clauses</span><span class="p">(</span><span class="n">text</span><span class="p">):</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">number</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'except: that is not a whole number'</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'else: the number is'</span><span class="p">,</span> <span class="n">number</span><span class="p">)</span>
+    <span class="k">finally</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'finally: this line always runs'</span><span class="p">)</span>
+
+<span class="n">show_clauses</span><span class="p">(</span><span class="s1">'25'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>else: the number is 25
+finally: this line always runs
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">show_clauses</span><span class="p">(</span><span class="s1">'twenty-five'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>except: that is not a whole number
+finally: this line always runs
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>Why <code class="docutils literal notranslate"><span class="pre">else</span></code>?</strong> You can also put the lines of <code class="docutils literal notranslate"><span class="pre">ELSE_BODY</span></code> at the end of <code class="docutils literal notranslate"><span class="pre">TRY_BODY</span></code>. But then the handler also
+catches an exception that those lines raise, and that can hide a mistake. Keep <code class="docutils literal notranslate"><span class="pre">TRY_BODY</span></code> small: only the
+lines that can raise the exception that you expect. Put the lines that use the result in <code class="docutils literal notranslate"><span class="pre">ELSE_BODY</span></code>.</p>
+<p><strong>Why <code class="docutils literal notranslate"><span class="pre">finally</span></code>?</strong> Some work must be done even when something goes wrong. For example, a program that opens a
+file to write must close it (Chapter 13). <code class="docutils literal notranslate"><span class="pre">FINALLY_BODY</span></code> runs even when no clause handles the exception, and
+even when <code class="docutils literal notranslate"><span class="pre">TRY_BODY</span></code> ends with <code class="docutils literal notranslate"><span class="pre">return</span></code>.</p>
+<p>In the next cell, <code class="docutils literal notranslate"><span class="pre">write</span></code> raises a <code class="docutils literal notranslate"><span class="pre">TypeError</span></code>, because <code class="docutils literal notranslate"><span class="pre">write</span></code> takes a string and <code class="docutils literal notranslate"><span class="pre">100</span></code> is an integer. The
+file is closed anyway:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">writer</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s1">'notes.txt'</span><span class="p">,</span> <span class="s1">'w'</span><span class="p">)</span>
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">writer</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">'The first line</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span>
+    <span class="n">writer</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span>
+<span class="k">except</span> <span class="ne">TypeError</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'write takes a string.'</span><span class="p">)</span>
+<span class="k">finally</span><span class="p">:</span>
+    <span class="n">writer</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'The file is closed.'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>write takes a string.
+The file is closed.
+</pre></div>
+</div>
+</div>
+</div>
+<p>In this function, the body of the <code class="docutils literal notranslate"><span class="pre">try</span></code> ends with <code class="docutils literal notranslate"><span class="pre">return</span></code>. Python runs <code class="docutils literal notranslate"><span class="pre">FINALLY_BODY</span></code> before the function
+returns:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">half</span><span class="p">(</span><span class="n">number</span><span class="p">):</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">number</span> <span class="o">/</span> <span class="mi">2</span>
+    <span class="k">finally</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'half is done'</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">half</span><span class="p">(</span><span class="mi">50</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>half is done
+25.0
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="do-not-catch-too-much">
+<h2>Do not catch too much<a class="headerlink" href="#do-not-catch-too-much" title="Link to this heading">#</a></h2>
+<p>An <code class="docutils literal notranslate"><span class="pre">except</span></code> clause can leave out the name:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">except</span><span class="p">:</span>
+    <span class="n">HANDLER</span>
+</pre></div>
+</div>
+<p>This clause handles every exception. Avoid it. It also catches the exceptions that come from your own
+mistakes, and then you never see their error messages. Look at this function. It should return <code class="docutils literal notranslate"><span class="pre">0</span></code> for an
+empty list, and the average of the numbers otherwise:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">average</span><span class="p">(</span><span class="n">numbers</span><span class="p">):</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">total</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">numbers</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">totl</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">numbers</span><span class="p">)</span>
+    <span class="k">except</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mi">0</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">average</span><span class="p">([</span><span class="mi">70</span><span class="p">,</span> <span class="mi">85</span><span class="p">,</span> <span class="mi">100</span><span class="p">]))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>0
+</pre></div>
+</div>
+</div>
+</div>
+<p>The result is wrong, and Python displays no error message. The mistake is the name <code class="docutils literal notranslate"><span class="pre">totl</span></code> in place of <code class="docutils literal notranslate"><span class="pre">total</span></code>.
+It raises a <code class="docutils literal notranslate"><span class="pre">NameError</span></code>, and the clause without a name catches it. The same function with the right name in
+the clause shows the mistake at the first test:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">average</span><span class="p">(</span><span class="n">numbers</span><span class="p">):</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">total</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">numbers</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">totl</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">numbers</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">ZeroDivisionError</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mi">0</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">average</span><span class="p">([</span><span class="mi">70</span><span class="p">,</span> <span class="mi">85</span><span class="p">,</span> <span class="mi">100</span><span class="p">]))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="ne">NameError</span>: name 'totl' is not defined
+</pre></div>
+</div>
+</div>
+</div>
+<p>Three rules follow from this:</p>
+<ol class="arabic simple">
+<li><p>Name the exception that you expect. Do not write <code class="docutils literal notranslate"><span class="pre">except:</span></code> without a name.</p></li>
+<li><p>Keep the body of the <code class="docutils literal notranslate"><span class="pre">try</span></code> small, so that you know which line can raise the exception.</p></li>
+<li><p>In the handler, do something useful: display a message, use another value, or ask again. A handler that
+hides the problem makes a mistake hard to find.</p></li>
+</ol>
+<details>
+<summary>Diving deeper: except Exception</summary>
+<p>You will see <code class="docutils literal notranslate"><span class="pre">except</span> <span class="pre">Exception:</span></code> in other people’s code. <code class="docutils literal notranslate"><span class="pre">Exception</span></code> is the parent class of almost all
+exceptions (Chapter 17 teaches parent classes), so this clause catches almost every exception, as <code class="docutils literal notranslate"><span class="pre">except:</span></code>
+does. The same warning applies.</p>
+<p>It has one good use: at the top of a program that must not stop, such as a program that many people use at
+the same time. There, the handler reports the problem, and the program goes on with the next piece of work:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">try</span><span class="p">:</span>
+    <span class="n">do_one_job</span><span class="p">()</span>
+<span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'This job failed:'</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
+</pre></div>
+</div>
+</details></section>
+<section id="check-first-or-try">
+<h2>Check first, or try?<a class="headerlink" href="#check-first-or-try" title="Link to this heading">#</a></h2>
+<p>There are two ways to deal with something that can go wrong. You can check with an <code class="docutils literal notranslate"><span class="pre">if</span></code> statement before you
+do it:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">prices</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'apple'</span><span class="p">:</span> <span class="mf">0.50</span><span class="p">,</span> <span class="s1">'pear'</span><span class="p">:</span> <span class="mf">0.75</span><span class="p">}</span>
+<span class="n">item</span> <span class="o">=</span> <span class="s1">'plum'</span>
+<span class="k">if</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">prices</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">prices</span><span class="p">[</span><span class="n">item</span><span class="p">])</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'There is no price for'</span><span class="p">,</span> <span class="n">item</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>There is no price for plum
+</pre></div>
+</div>
+</div>
+</div>
+<p>Or you can do it in a <code class="docutils literal notranslate"><span class="pre">try</span></code> statement, and handle the exception:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">prices</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'apple'</span><span class="p">:</span> <span class="mf">0.50</span><span class="p">,</span> <span class="s1">'pear'</span><span class="p">:</span> <span class="mf">0.75</span><span class="p">}</span>
+<span class="n">item</span> <span class="o">=</span> <span class="s1">'plum'</span>
+<span class="k">try</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">prices</span><span class="p">[</span><span class="n">item</span><span class="p">])</span>
+<span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'There is no price for'</span><span class="p">,</span> <span class="n">item</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>There is no price for plum
+</pre></div>
+</div>
+</div>
+</div>
+<p>Both are correct. Use <code class="docutils literal notranslate"><span class="pre">if</span></code> when the check is simple, as here. Use <code class="docutils literal notranslate"><span class="pre">try</span></code> when the check is hard to write
+correctly. For example, which strings can <code class="docutils literal notranslate"><span class="pre">int</span></code> change to a whole number? The string method <code class="docutils literal notranslate"><span class="pre">isdigit</span></code> returns
+<code class="docutils literal notranslate"><span class="pre">True</span></code> if every character is a digit, but <code class="docutils literal notranslate"><span class="pre">int</span></code> accepts more strings than that:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s1">'-12'</span><span class="o">.</span><span class="n">isdigit</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="s1">'-12'</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">' 12 '</span><span class="o">.</span><span class="n">isdigit</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="s1">' 12 '</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>False
+-12
+False
+12
+</pre></div>
+</div>
+</div>
+</div>
+<p>An <code class="docutils literal notranslate"><span class="pre">if</span></code> statement with <code class="docutils literal notranslate"><span class="pre">isdigit</span></code> refuses <code class="docutils literal notranslate"><span class="pre">'-12'</span></code>, which is a correct number. The simplest correct check is to
+call <code class="docutils literal notranslate"><span class="pre">int</span></code> in a <code class="docutils literal notranslate"><span class="pre">try</span></code> statement, as <code class="docutils literal notranslate"><span class="pre">ask_for_int</span></code> does.</p>
+<details>
+<summary>Diving deeper: your own kind of exception</summary>
+<p>A program can define its own kinds of exceptions. This needs classes (Chapters 14 to 17). A new kind of
+exception is a class whose parent is <code class="docutils literal notranslate"><span class="pre">Exception</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">NotEnoughMoneyError</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The account does not have enough money for a withdrawal."""</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">withdraw</span><span class="p">(</span><span class="n">balance</span><span class="p">,</span> <span class="n">amount</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">amount</span> <span class="o">&gt;</span> <span class="n">balance</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">NotEnoughMoneyError</span><span class="p">(</span><span class="s1">'the balance is only '</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">balance</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">balance</span> <span class="o">-</span> <span class="n">amount</span>
+
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">balance</span> <span class="o">=</span> <span class="n">withdraw</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">250</span><span class="p">)</span>
+<span class="k">except</span> <span class="n">NotEnoughMoneyError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'Cannot withdraw:'</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>It displays <code class="docutils literal notranslate"><span class="pre">Cannot</span> <span class="pre">withdraw:</span> <span class="pre">the</span> <span class="pre">balance</span> <span class="pre">is</span> <span class="pre">only</span> <span class="pre">100</span></code>. A handler can then catch this one problem by its own
+name, and leave every other <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> alone.</p>
+</details></section>
+<section id="practice-questions">
+<h2>Practice questions<a class="headerlink" href="#practice-questions" title="Link to this heading">#</a></h2>
+<section id="question-1-very-easy-what-is-displayed">
+<h3>Question 1 (very easy): what is displayed?<a class="headerlink" href="#question-1-very-easy-what-is-displayed" title="Link to this heading">#</a></h3>
+<p>Predict what this code displays. Then run the cell to check (on the website, click <strong>Show code cell output</strong>).</p>
+<div class="cell tag_hide-output docutils container">
+<div class="cell_input above-output-prompt docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">try</span><span class="p">:</span>
+    <span class="n">number</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="s1">'7x'</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'The number is'</span><span class="p">,</span> <span class="n">number</span><span class="p">)</span>
+<span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'Not a number'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Done'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<details class="admonition hide below-input">
+<summary aria-label="Toggle hidden content">
+<p class="collapsed admonition-title">Show code cell output</p>
+<p class="expanded admonition-title">Hide code cell output</p>
+</summary>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Not a number
+Done
+</pre></div>
+</div>
+</div>
+</details>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Not a number
+Done
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">int('7x')</span></code> raises a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>. Python skips the rest of the body of the <code class="docutils literal notranslate"><span class="pre">try</span></code> (the first <code class="docutils literal notranslate"><span class="pre">print</span></code>), runs the
+handler, and then goes on with the line after the <code class="docutils literal notranslate"><span class="pre">try</span></code> statement.</p>
+</div>
+</section>
+<section id="question-2-easy-which-exception">
+<h3>Question 2 (easy): which exception?<a class="headerlink" href="#question-2-easy-which-exception" title="Link to this heading">#</a></h3>
+<p>Each of these lines raises an exception. Name the exception of each line.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="s1">'3.5'</span><span class="p">))</span>                      <span class="c1"># Part a</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Total: '</span> <span class="o">+</span> <span class="mi">25</span><span class="p">)</span>                  <span class="c1"># Part b</span>
+<span class="nb">print</span><span class="p">({</span><span class="s1">'apple'</span><span class="p">:</span> <span class="mi">3</span><span class="p">}[</span><span class="s1">'pear'</span><span class="p">])</span>            <span class="c1"># Part c</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'pear'</span><span class="p">[</span><span class="mi">10</span><span class="p">])</span>                      <span class="c1"># Part d</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span>                          <span class="c1"># Part e</span>
+<span class="nb">print</span><span class="p">(</span><span class="mi">60</span> <span class="o">%</span> <span class="mi">0</span><span class="p">)</span>                          <span class="c1"># Part f</span>
+</pre></div>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer</p>
+<ul class="simple">
+<li><p><strong>Part a:</strong> <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>. The argument is a string, which is the right type, but <code class="docutils literal notranslate"><span class="pre">int</span></code> cannot use the value
+<code class="docutils literal notranslate"><span class="pre">'3.5'</span></code>. (<code class="docutils literal notranslate"><span class="pre">float('3.5')</span></code> works.)</p></li>
+<li><p><strong>Part b:</strong> <code class="docutils literal notranslate"><span class="pre">TypeError</span></code>. <code class="docutils literal notranslate"><span class="pre">+</span></code> cannot add a string and an integer.</p></li>
+<li><p><strong>Part c:</strong> <code class="docutils literal notranslate"><span class="pre">KeyError</span></code>. The dictionary has no key <code class="docutils literal notranslate"><span class="pre">'pear'</span></code>.</p></li>
+<li><p><strong>Part d:</strong> <code class="docutils literal notranslate"><span class="pre">IndexError</span></code>. The string has 4 characters, so it has no index <code class="docutils literal notranslate"><span class="pre">10</span></code>.</p></li>
+<li><p><strong>Part e:</strong> <code class="docutils literal notranslate"><span class="pre">TypeError</span></code>. An integer has no length: <code class="docutils literal notranslate"><span class="pre">len</span></code> needs a string, a list or another value with
+elements.</p></li>
+<li><p><strong>Part f:</strong> <code class="docutils literal notranslate"><span class="pre">ZeroDivisionError</span></code>. The <code class="docutils literal notranslate"><span class="pre">%</span></code> operator divides too.</p></li>
+</ul>
+</div>
+</section>
+<section id="question-3-easy-what-is-displayed">
+<h3>Question 3 (easy): what is displayed?<a class="headerlink" href="#question-3-easy-what-is-displayed" title="Link to this heading">#</a></h3>
+<p>Predict what this code displays. Then run the cell to check (on the website, click <strong>Show code cell output</strong>).</p>
+<div class="cell tag_hide-output docutils container">
+<div class="cell_input above-output-prompt docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">words</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'apple'</span><span class="p">,</span> <span class="s1">'pear'</span><span class="p">,</span> <span class="s1">'plum'</span><span class="p">]</span>
+<span class="k">try</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">words</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">words</span><span class="p">[</span><span class="mi">3</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">words</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+<span class="k">except</span> <span class="ne">IndexError</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'No such word'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">words</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<details class="admonition hide below-input">
+<summary aria-label="Toggle hidden content">
+<p class="collapsed admonition-title">Show code cell output</p>
+<p class="expanded admonition-title">Hide code cell output</p>
+</summary>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>apple
+No such word
+3
+</pre></div>
+</div>
+</div>
+</details>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>apple
+No such word
+3
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">words[0]</span></code> works. <code class="docutils literal notranslate"><span class="pre">words[3]</span></code> raises an <code class="docutils literal notranslate"><span class="pre">IndexError</span></code>: the list has the indexes 0, 1 and 2. Python skips the rest
+of the body, so <code class="docutils literal notranslate"><span class="pre">words[1]</span></code> is never displayed. After the handler, the program goes on.</p>
+</div>
+</section>
+<section id="question-4-easy-does-the-handler-run">
+<h3>Question 4 (easy): does the handler run?<a class="headerlink" href="#question-4-easy-does-the-handler-run" title="Link to this heading">#</a></h3>
+<p>What does this code display? Does the handler run? Is <code class="docutils literal notranslate"><span class="pre">Done</span></code> displayed?</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ages</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'Dana'</span><span class="p">:</span> <span class="mi">31</span><span class="p">,</span> <span class="s1">'Lee'</span><span class="p">:</span> <span class="mi">25</span><span class="p">}</span>
+<span class="k">try</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">ages</span><span class="p">[</span><span class="s1">'Dana'</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">ages</span><span class="p">[</span><span class="s1">'Sam'</span><span class="p">])</span>
+<span class="k">except</span> <span class="ne">IndexError</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'No such person'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Done'</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer</p>
+<p>The code displays <code class="docutils literal notranslate"><span class="pre">31</span></code>, and then it stops with the error message <code class="docutils literal notranslate"><span class="pre">KeyError:</span> <span class="pre">'Sam'</span></code>.</p>
+<p>A dictionary raises a <code class="docutils literal notranslate"><span class="pre">KeyError</span></code> for a key that it does not have, not an <code class="docutils literal notranslate"><span class="pre">IndexError</span></code>. The clause names
+<code class="docutils literal notranslate"><span class="pre">IndexError</span></code>, so the handler does not run. No clause handles the exception, so the program stops, and <code class="docutils literal notranslate"><span class="pre">Done</span></code> is
+not displayed. To fix the code, write <code class="docutils literal notranslate"><span class="pre">except</span> <span class="pre">KeyError:</span></code>.</p>
+</div>
+</section>
+<section id="question-5-medium-what-is-displayed">
+<h3>Question 5 (medium): what is displayed?<a class="headerlink" href="#question-5-medium-what-is-displayed" title="Link to this heading">#</a></h3>
+<p>Predict what this code displays. Then run the cell to check (on the website, click <strong>Show code cell output</strong>).</p>
+<div class="cell tag_hide-output docutils container">
+<div class="cell_input above-output-prompt docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">text</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">'40'</span><span class="p">,</span> <span class="s1">'ten'</span><span class="p">,</span> <span class="s1">'0'</span><span class="p">,</span> <span class="s1">'60'</span><span class="p">]:</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="mi">120</span> <span class="o">/</span> <span class="nb">int</span><span class="p">(</span><span class="n">text</span><span class="p">))</span>
+    <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="s1">'is not a number'</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">ZeroDivisionError</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'cannot divide by zero'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<details class="admonition hide below-input">
+<summary aria-label="Toggle hidden content">
+<p class="collapsed admonition-title">Show code cell output</p>
+<p class="expanded admonition-title">Hide code cell output</p>
+</summary>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>3.0
+ten is not a number
+cannot divide by zero
+2.0
+</pre></div>
+</div>
+</div>
+</details>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>3.0
+ten is not a number
+cannot divide by zero
+2.0
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">try</span></code> statement is in the body of the loop, so each string gets its own try. An exception for one string
+does not end the loop. <code class="docutils literal notranslate"><span class="pre">int('ten')</span></code> raises a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>. <code class="docutils literal notranslate"><span class="pre">int('0')</span></code> works, but <code class="docutils literal notranslate"><span class="pre">120</span> <span class="pre">/</span> <span class="pre">0</span></code> raises a
+<code class="docutils literal notranslate"><span class="pre">ZeroDivisionError</span></code>. The <code class="docutils literal notranslate"><span class="pre">/</span></code> operator always gives a float, so the results are <code class="docutils literal notranslate"><span class="pre">3.0</span></code> and <code class="docutils literal notranslate"><span class="pre">2.0</span></code>.</p>
+</div>
+</section>
+<section id="question-6-medium-write-a-function">
+<h3>Question 6 (medium): write a function<a class="headerlink" href="#question-6-medium-write-a-function" title="Link to this heading">#</a></h3>
+<p>Write a function called <code class="docutils literal notranslate"><span class="pre">to_int</span></code> that takes a string <code class="docutils literal notranslate"><span class="pre">text</span></code> and a whole number <code class="docutils literal notranslate"><span class="pre">default</span></code>. It returns <code class="docutils literal notranslate"><span class="pre">text</span></code>
+changed to a whole number. If <code class="docutils literal notranslate"><span class="pre">text</span></code> is not a whole number, it returns <code class="docutils literal notranslate"><span class="pre">default</span></code>. The function displays
+nothing.</p>
+<p>For example, <code class="docutils literal notranslate"><span class="pre">to_int('42',</span> <span class="pre">0)</span></code> returns <code class="docutils literal notranslate"><span class="pre">42</span></code>, <code class="docutils literal notranslate"><span class="pre">to_int('forty-two',</span> <span class="pre">0)</span></code> returns <code class="docutils literal notranslate"><span class="pre">0</span></code>, and <code class="docutils literal notranslate"><span class="pre">to_int('',</span> <span class="pre">-1)</span></code>
+returns <code class="docutils literal notranslate"><span class="pre">-1</span></code>.</p>
+<p>Start from this header (replace <code class="docutils literal notranslate"><span class="pre">...</span></code> with the body):</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">to_int</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">default</span><span class="p">):</span>
+    <span class="o">...</span>
+</pre></div>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">to_int</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">default</span><span class="p">):</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">default</span>
+</pre></div>
+</div>
+<p>If <code class="docutils literal notranslate"><span class="pre">int(text)</span></code> works, the function returns its result at once. If it raises a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>, the <code class="docutils literal notranslate"><span class="pre">return</span></code> in
+the body does not happen, and the handler returns <code class="docutils literal notranslate"><span class="pre">default</span></code>.</p>
+</div>
+</section>
+<section id="question-7-medium-what-is-displayed">
+<h3>Question 7 (medium): what is displayed?<a class="headerlink" href="#question-7-medium-what-is-displayed" title="Link to this heading">#</a></h3>
+<p>Predict what this code displays. Then run the cell to check (on the website, click <strong>Show code cell output</strong>).</p>
+<div class="cell tag_hide-output docutils container">
+<div class="cell_input above-output-prompt docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">check</span><span class="p">(</span><span class="n">text</span><span class="p">):</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">number</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'A'</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'B'</span><span class="p">,</span> <span class="n">number</span> <span class="o">*</span> <span class="mi">2</span><span class="p">)</span>
+    <span class="k">finally</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'C'</span><span class="p">)</span>
+
+<span class="n">check</span><span class="p">(</span><span class="s1">'21'</span><span class="p">)</span>
+<span class="n">check</span><span class="p">(</span><span class="s1">'x'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<details class="admonition hide below-input">
+<summary aria-label="Toggle hidden content">
+<p class="collapsed admonition-title">Show code cell output</p>
+<p class="expanded admonition-title">Hide code cell output</p>
+</summary>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>B 42
+C
+A
+C
+</pre></div>
+</div>
+</div>
+</details>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>B 42
+C
+A
+C
+</pre></div>
+</div>
+<p>For <code class="docutils literal notranslate"><span class="pre">'21'</span></code>, the body raises no exception, so the <code class="docutils literal notranslate"><span class="pre">else</span></code> clause runs, and then the <code class="docutils literal notranslate"><span class="pre">finally</span></code> clause. For <code class="docutils literal notranslate"><span class="pre">'x'</span></code>,
+the handler runs, and then the <code class="docutils literal notranslate"><span class="pre">finally</span></code> clause. The <code class="docutils literal notranslate"><span class="pre">finally</span></code> clause runs in both calls.</p>
+</div>
+</section>
+<section id="question-8-medium-find-the-error">
+<h3>Question 8 (medium): find the error<a class="headerlink" href="#question-8-medium-find-the-error" title="Link to this heading">#</a></h3>
+<p>This function should return the number of words in a sentence that have more than <code class="docutils literal notranslate"><span class="pre">n</span></code> letters. For a value
+that is not a string, it should return <code class="docutils literal notranslate"><span class="pre">0</span></code>. But it returns <code class="docutils literal notranslate"><span class="pre">0</span></code> for every argument, for example for
+<code class="docutils literal notranslate"><span class="pre">count_long_words('the</span> <span class="pre">quick</span> <span class="pre">brown</span> <span class="pre">fox',</span> <span class="pre">3)</span></code>, which should return <code class="docutils literal notranslate"><span class="pre">2</span></code>. Explain why, and fix it.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">count_long_words</span><span class="p">(</span><span class="n">sentence</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">count</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">for</span> <span class="n">word</span> <span class="ow">in</span> <span class="n">sentence</span><span class="o">.</span><span class="n">split</span><span class="p">():</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">word</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">n</span><span class="p">:</span>
+                <span class="n">count</span> <span class="o">=</span> <span class="n">cuont</span> <span class="o">+</span> <span class="mi">1</span>
+        <span class="k">return</span> <span class="n">count</span>
+    <span class="k">except</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mi">0</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">count_long_words</span><span class="p">(</span><span class="s1">'the quick brown fox'</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>0
+</pre></div>
+</div>
+</div>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer</p>
+<p>The line <code class="docutils literal notranslate"><span class="pre">count</span> <span class="pre">=</span> <span class="pre">cuont</span> <span class="pre">+</span> <span class="pre">1</span></code> has a spelling mistake: <code class="docutils literal notranslate"><span class="pre">cuont</span></code>. It raises a <code class="docutils literal notranslate"><span class="pre">NameError</span></code>. The clause <code class="docutils literal notranslate"><span class="pre">except:</span></code> has
+no name, so it catches every exception, also this one, and the function returns <code class="docutils literal notranslate"><span class="pre">0</span></code>. Python displays no error
+message, so the mistake is hard to see.</p>
+<p>There are two things to fix: the spelling, and the clause. A value that is not a string, such as <code class="docutils literal notranslate"><span class="pre">42</span></code>, has no
+method <code class="docutils literal notranslate"><span class="pre">split</span></code>, so the exception to expect is <code class="docutils literal notranslate"><span class="pre">AttributeError</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">count_long_words</span><span class="p">(</span><span class="n">sentence</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">count</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">for</span> <span class="n">word</span> <span class="ow">in</span> <span class="n">sentence</span><span class="o">.</span><span class="n">split</span><span class="p">():</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">word</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">n</span><span class="p">:</span>
+                <span class="n">count</span> <span class="o">=</span> <span class="n">count</span> <span class="o">+</span> <span class="mi">1</span>
+        <span class="k">return</span> <span class="n">count</span>
+    <span class="k">except</span> <span class="ne">AttributeError</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mi">0</span>
+</pre></div>
+</div>
+<p>Now <code class="docutils literal notranslate"><span class="pre">count_long_words('the</span> <span class="pre">quick</span> <span class="pre">brown</span> <span class="pre">fox',</span> <span class="pre">3)</span></code> returns <code class="docutils literal notranslate"><span class="pre">2</span></code>, and <code class="docutils literal notranslate"><span class="pre">count_long_words(42,</span> <span class="pre">3)</span></code> returns <code class="docutils literal notranslate"><span class="pre">0</span></code>. With
+<code class="docutils literal notranslate"><span class="pre">except</span> <span class="pre">AttributeError:</span></code>, Python would have shown the <code class="docutils literal notranslate"><span class="pre">NameError</span></code> at the first test.</p>
+</div>
+</section>
+<section id="question-9-medium-write-a-function">
+<h3>Question 9 (medium): write a function<a class="headerlink" href="#question-9-medium-write-a-function" title="Link to this heading">#</a></h3>
+<p>Write a function called <code class="docutils literal notranslate"><span class="pre">withdraw</span></code> that takes two numbers, <code class="docutils literal notranslate"><span class="pre">balance</span></code> and <code class="docutils literal notranslate"><span class="pre">amount</span></code>, and returns the new balance:
+<code class="docutils literal notranslate"><span class="pre">balance</span></code> minus <code class="docutils literal notranslate"><span class="pre">amount</span></code>. The function raises a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> in two cases:</p>
+<ul class="simple">
+<li><p>if <code class="docutils literal notranslate"><span class="pre">amount</span></code> is negative, with the message <code class="docutils literal notranslate"><span class="pre">'the</span> <span class="pre">amount</span> <span class="pre">must</span> <span class="pre">not</span> <span class="pre">be</span> <span class="pre">negative'</span></code>;</p></li>
+<li><p>if <code class="docutils literal notranslate"><span class="pre">amount</span></code> is greater than <code class="docutils literal notranslate"><span class="pre">balance</span></code>, with the message <code class="docutils literal notranslate"><span class="pre">'not</span> <span class="pre">enough</span> <span class="pre">money'</span></code>.</p></li>
+</ul>
+<p>For example, <code class="docutils literal notranslate"><span class="pre">withdraw(100,</span> <span class="pre">30)</span></code> returns <code class="docutils literal notranslate"><span class="pre">70</span></code>, and <code class="docutils literal notranslate"><span class="pre">withdraw(100,</span> <span class="pre">100)</span></code> returns <code class="docutils literal notranslate"><span class="pre">0</span></code>. The call
+<code class="docutils literal notranslate"><span class="pre">withdraw(100,</span> <span class="pre">250)</span></code> raises a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> with the message <code class="docutils literal notranslate"><span class="pre">not</span> <span class="pre">enough</span> <span class="pre">money</span></code>, and <code class="docutils literal notranslate"><span class="pre">withdraw(100,</span> <span class="pre">-5)</span></code> raises
+a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> with the message <code class="docutils literal notranslate"><span class="pre">the</span> <span class="pre">amount</span> <span class="pre">must</span> <span class="pre">not</span> <span class="pre">be</span> <span class="pre">negative</span></code>.</p>
+<p>Start from this header (replace <code class="docutils literal notranslate"><span class="pre">...</span></code> with the body):</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">withdraw</span><span class="p">(</span><span class="n">balance</span><span class="p">,</span> <span class="n">amount</span><span class="p">):</span>
+    <span class="o">...</span>
+</pre></div>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">withdraw</span><span class="p">(</span><span class="n">balance</span><span class="p">,</span> <span class="n">amount</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">amount</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'the amount must not be negative'</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">amount</span> <span class="o">&gt;</span> <span class="n">balance</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'not enough money'</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">balance</span> <span class="o">-</span> <span class="n">amount</span>
+</pre></div>
+</div>
+<p>A <code class="docutils literal notranslate"><span class="pre">raise</span></code> statement ends the function, so the code needs no <code class="docutils literal notranslate"><span class="pre">else</span></code>. To test the two error cases, call the
+function in a <code class="docutils literal notranslate"><span class="pre">try</span></code> statement:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">try</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">withdraw</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">250</span><span class="p">))</span>
+<span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'Error:'</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>This displays <code class="docutils literal notranslate"><span class="pre">Error:</span> <span class="pre">not</span> <span class="pre">enough</span> <span class="pre">money</span></code>.</p>
+</div>
+</section>
+<section id="question-10-hard-what-is-displayed">
+<h3>Question 10 (hard): what is displayed?<a class="headerlink" href="#question-10-hard-what-is-displayed" title="Link to this heading">#</a></h3>
+<p>Predict what this code displays. Then run the cell to check (on the website, click <strong>Show code cell output</strong>).</p>
+<div class="cell tag_hide-output docutils container">
+<div class="cell_input above-output-prompt docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">first_letter</span><span class="p">(</span><span class="n">word</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'first_letter starts'</span><span class="p">)</span>
+    <span class="n">letter</span> <span class="o">=</span> <span class="n">word</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'first_letter ends'</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">letter</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">initials</span><span class="p">(</span><span class="n">words</span><span class="p">):</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="s1">''</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">word</span> <span class="ow">in</span> <span class="n">words</span><span class="p">:</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="n">result</span> <span class="o">+</span> <span class="n">first_letter</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">IndexError</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'found an empty string'</span><span class="p">)</span>
+    <span class="k">finally</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'initials is done'</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">result</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">initials</span><span class="p">([</span><span class="s1">'North'</span><span class="p">,</span> <span class="s1">''</span><span class="p">,</span> <span class="s1">'West'</span><span class="p">]))</span>
+</pre></div>
+</div>
+</div>
+<details class="admonition hide below-input">
+<summary aria-label="Toggle hidden content">
+<p class="collapsed admonition-title">Show code cell output</p>
+<p class="expanded admonition-title">Hide code cell output</p>
+</summary>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>first_letter starts
+first_letter ends
+first_letter starts
+found an empty string
+initials is done
+N
+</pre></div>
+</div>
+</div>
+</details>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>first_letter starts
+first_letter ends
+first_letter starts
+found an empty string
+initials is done
+N
+</pre></div>
+</div>
+<p>The first call of <code class="docutils literal notranslate"><span class="pre">first_letter</span></code> works, and <code class="docutils literal notranslate"><span class="pre">result</span></code> becomes <code class="docutils literal notranslate"><span class="pre">'N'</span></code>. In the second call, <code class="docutils literal notranslate"><span class="pre">word</span></code> is the empty
+string, so <code class="docutils literal notranslate"><span class="pre">word[0]</span></code> raises an <code class="docutils literal notranslate"><span class="pre">IndexError</span></code>. <code class="docutils literal notranslate"><span class="pre">first_letter</span></code> has no <code class="docutils literal notranslate"><span class="pre">try</span></code> statement: it stops at once, without
+its second <code class="docutils literal notranslate"><span class="pre">print</span></code>, and the exception goes to <code class="docutils literal notranslate"><span class="pre">initials</span></code>. There, the call is in the body of a <code class="docutils literal notranslate"><span class="pre">try</span></code> statement,
+so the handler runs.</p>
+<p>The whole <code class="docutils literal notranslate"><span class="pre">for</span></code> loop is in the body of the <code class="docutils literal notranslate"><span class="pre">try</span></code>, so the exception also ends the loop: <code class="docutils literal notranslate"><span class="pre">'West'</span></code> is never
+used. Then the <code class="docutils literal notranslate"><span class="pre">finally</span></code> clause runs, and the function returns the <code class="docutils literal notranslate"><span class="pre">'N'</span></code> that it had so far.</p>
+</div>
+</section>
+<section id="question-11-hard-write-a-function">
+<h3>Question 11 (hard): write a function<a class="headerlink" href="#question-11-hard-write-a-function" title="Link to this heading">#</a></h3>
+<p>Write a function called <code class="docutils literal notranslate"><span class="pre">add_up</span></code> that takes a list of strings and returns the total of the strings that are
+numbers. The numbers can have a decimal point. The function skips each string that is not a number, and
+displays the line <code class="docutils literal notranslate"><span class="pre">skipped:</span> </code> with that string. The loop must go on after a string that is not a number.</p>
+<p>For example, <code class="docutils literal notranslate"><span class="pre">add_up(['12.5',</span> <span class="pre">'abc',</span> <span class="pre">'30',</span> <span class="pre">'7.5'])</span></code> displays <code class="docutils literal notranslate"><span class="pre">skipped:</span> <span class="pre">abc</span></code> and returns <code class="docutils literal notranslate"><span class="pre">50.0</span></code>.
+<code class="docutils literal notranslate"><span class="pre">add_up(['x',</span> <span class="pre">'y'])</span></code> displays <code class="docutils literal notranslate"><span class="pre">skipped:</span> <span class="pre">x</span></code> and <code class="docutils literal notranslate"><span class="pre">skipped:</span> <span class="pre">y</span></code>, and returns <code class="docutils literal notranslate"><span class="pre">0</span></code>. <code class="docutils literal notranslate"><span class="pre">add_up([])</span></code> returns <code class="docutils literal notranslate"><span class="pre">0</span></code>.</p>
+<p>Start from this header (replace <code class="docutils literal notranslate"><span class="pre">...</span></code> with the body):</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">add_up</span><span class="p">(</span><span class="n">strings</span><span class="p">):</span>
+    <span class="o">...</span>
+</pre></div>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">add_up</span><span class="p">(</span><span class="n">strings</span><span class="p">):</span>
+    <span class="n">total</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">for</span> <span class="n">text</span> <span class="ow">in</span> <span class="n">strings</span><span class="p">:</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">total</span> <span class="o">=</span> <span class="n">total</span> <span class="o">+</span> <span class="nb">float</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s1">'skipped:'</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">total</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">try</span></code> statement is in the body of the loop. So an exception ends only the work on one string, and the loop
+goes on with the next string. If the whole loop were in the body of the <code class="docutils literal notranslate"><span class="pre">try</span></code>, the first string that is not a
+number would end the loop (as in Question 10).</p>
+<p>When <code class="docutils literal notranslate"><span class="pre">float(text)</span></code> raises the exception, Python does not finish the assignment, so <code class="docutils literal notranslate"><span class="pre">total</span></code> keeps its value.</p>
+</div>
+</section>
+</section>
+<section id="credits">
+<h2>Credits<a class="headerlink" href="#credits" title="Link to this heading">#</a></h2>
+<p><em>Additional material by Prof. Y. Rosenthal, for</em> <a class="reference external" href="https://allendowney.github.io/ThinkPython/index.html">Think Python: 3rd Edition</a> <em>by Allen B. Downey.</em>
+<em>Text license:</em> <a class="reference external" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International</a></p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./yr"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../chap19.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><span class="section-number">19. </span>Final thoughts</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="extra_machine_learning.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">yr-21. Machine Learning</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-is-an-exception">What is an exception?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-try-statement">The try statement</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#which-lines-run">Which lines run?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an-except-clause-handles-only-the-exception-that-it-names">An except clause handles only the exception that it names</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#more-than-one-except-clause">More than one except clause</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-message-of-the-exception-as">The message of the exception: <code class="docutils literal notranslate"><span class="pre">as</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exceptions-and-functions">Exceptions and functions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-raise-statement">The raise statement</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ask-the-user-again">Ask the user again</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#files-that-do-not-exist">Files that do not exist</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-else-clause-and-the-finally-clause">The else clause and the finally clause</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#do-not-catch-too-much">Do not catch too much</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#check-first-or-try">Check first, or try?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#practice-questions">Practice questions</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-1-very-easy-what-is-displayed">Question 1 (very easy): what is displayed?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-2-easy-which-exception">Question 2 (easy): which exception?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-3-easy-what-is-displayed">Question 3 (easy): what is displayed?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-4-easy-does-the-handler-run">Question 4 (easy): does the handler run?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-5-medium-what-is-displayed">Question 5 (medium): what is displayed?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-6-medium-write-a-function">Question 6 (medium): write a function</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-7-medium-what-is-displayed">Question 7 (medium): what is displayed?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-8-medium-find-the-error">Question 8 (medium): find the error</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-9-medium-write-a-function">Question 9 (medium): write a function</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-10-hard-what-is-displayed">Question 10 (hard): what is displayed?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-11-hard-write-a-function">Question 11 (hard): write a function</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#credits">Credits</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Allen B. Downey
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  <div style="text-align: left;">
+  <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+    <img alt="Creative Commons License" style="border-width:0"
+         src="https://i.creativecommons.org/l/by-nc-sa/4.0/88x31.png" />
+  </a>
+  <br />
+  This work is licensed under a
+  <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+    Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License
+  </a>.
+</div>
+
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
