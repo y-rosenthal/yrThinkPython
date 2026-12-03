@@ -827,9 +827,10 @@ Check gives each problem its rule number.
 4. Run blocks (`~~~python`) only before the Answer; with two or more, `**Part a**`, `**Part b**`, ...
 5. Code cells before the Answer: definition cells (define or assign only) and `# Your code here`.
 6. Code cells in an Answer: only run cells.
-7. In a question, a ```` ```text ```` block or a picture appears only inside a generated region. To show text
-   that is not a result (for example the lines of a file that a question reads), use an indented code block
-   (four spaces before each line, as in Question 4 of `yr/chap09_palindromes.ipynb`), not a fenced block.
+7. In a question, a ```` ```text ```` block or a picture appears only inside a generated region: a
+   ```` ```text ```` block is a result, and only sync writes results. To show text that is not a result (for
+   example the lines of a file that a question reads), use a fenced block with no language (```` ``` ````), as in
+   Question 4 of `yr/chap09_palindromes.ipynb` (Prof. Rosenthal, 2026-12-03). Never type a result in such a block.
 8. Every error a run cell shows is named by `<!--=error-->` in its part's text or the summary; the
    text of a part names no other error.
 9. Stored outputs only on run cells, as sync wrote them (the stamp matches).

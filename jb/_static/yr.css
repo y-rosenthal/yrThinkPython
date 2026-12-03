@@ -209,26 +209,35 @@ div.yr-turtle-answer {
 
 /* The result of code on a review page (the output of an example, or of a run cell in an Answer): the build gives
    its block the class yr-result (jb/prep_notebooks.py; review_format.result_blocks). A code box is gray with a
-   line around it. A result has no gray: it has the label "Result", a thick line at the left, and the page's own
-   background, and it sits close under the code that gave it. (Prof. Rosenthal, 2026-12-03: a result must not
-   look like code.) */
+   line around it. A result has no gray: it has a thick line at the left and the page's own background, it sits
+   close under the code that gave it, and it starts with the label "Result". The label is a small tag (bold,
+   italic, white on the site's primary color), so that nobody reads it as a part of the output.
+   (Prof. Rosenthal, 2026-12-03: a result must not look like code; the label must not look like output; no indent.) */
 div.yr-result {
   margin-top: -0.6em;
-  margin-left: 1.5em;
   border-left: 4px solid var(--pst-color-primary, #0a7d91);
 }
 div.yr-result::before {
   content: "Result";
   display: block;
-  padding: 0.15em 0.8em 0;
-  font-size: 0.72em;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--pst-color-text-muted, #666);
+  width: fit-content;        /* a small tag, not a bar across the page */
+  margin: 0.2em 0 0 0.6em;
+  padding: 0 0.6em;
+  border-radius: 0.3em;
+  font-family: var(--pst-font-family-base, sans-serif);
+  font-size: 0.65em;
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: 0.04em;
+  color: #fff;
+  background: var(--pst-color-primary, #0a7d91);
+}
+div.yr-result,
+div.yr-result .highlight {
+  background: transparent !important;   /* also in the dark color mode */
 }
 div.yr-result pre {
-  background: transparent;
+  background: transparent !important;
   border: none;
   box-shadow: none;
   padding-top: 0.2em;
