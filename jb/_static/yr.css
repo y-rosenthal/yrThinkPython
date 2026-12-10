@@ -208,29 +208,36 @@ div.yr-turtle-answer {
 }
 
 /* The result of code on a review page (the output of an example, or of a run cell in an Answer): the build gives
-   its block the class yr-result (jb/prep_notebooks.py; review_format.result_blocks). A code box is gray with a
-   line around it. A result has no gray: it has a thick line at the left and the page's own background, it sits
-   close under the code that gave it, and it starts with the label "Result". The label is a small tag (bold,
-   italic, white on the site's primary color), so that nobody reads it as a part of the output.
-   (Prof. Rosenthal, 2026-12-03: a result must not look like code; the label must not look like output; no indent.) */
+   its block the class yr-result (jb/prep_notebooks.py; review_format.result_blocks). A code box is light gray
+   with a line around it. A result has the page's own background, a thick gray line at the left, and a gray band
+   at the top with the small word "result" in its center. The grays are darker than the gray of a code box, so
+   that the band is not taken for code, and the word is in the text font, so that it is not taken for output.
+   The result is not indented, and it sits close under the code that gave it.
+   (Prof. Rosenthal, 2026-12-03.) */
 div.yr-result {
+  --yr-result-bar: #8f96a1;
+  --yr-result-band: #d3d7dd;
+  --yr-result-word: #4b5563;
   margin-top: -0.6em;
-  border-left: 4px solid var(--pst-color-primary, #0a7d91);
+  border-left: 4px solid var(--yr-result-bar);
+}
+html[data-theme="dark"] div.yr-result {
+  --yr-result-bar: #7b8492;
+  --yr-result-band: #4a505a;
+  --yr-result-word: #d5d9df;
 }
 div.yr-result::before {
-  content: "Result";
+  content: "result";
   display: block;
-  width: fit-content;        /* a small tag, not a bar across the page */
-  margin: 0.2em 0 0 0.6em;
-  padding: 0 0.6em;
-  border-radius: 0.3em;
+  text-align: center;
+  padding: 0.05em 0;
   font-family: var(--pst-font-family-base, sans-serif);
-  font-size: 0.65em;
+  font-size: 0.6em;
   font-weight: 700;
   font-style: italic;
-  letter-spacing: 0.04em;
-  color: #fff;
-  background: var(--pst-color-primary, #0a7d91);
+  letter-spacing: 0.05em;
+  color: var(--yr-result-word);
+  background: var(--yr-result-band);
 }
 div.yr-result,
 div.yr-result .highlight {
