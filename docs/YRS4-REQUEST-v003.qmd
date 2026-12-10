@@ -1,0 +1,60 @@
+---
+title: "YRS4-REQUEST-v003"
+subtitle: "Request to the yrS4 agent: in student view, selected text opens no menu"
+---
+
+::: {.callout-note}
+## How to use this document
+
+The instructor, or the yrThinkPython agent by a message, gives the yrS4 agent this prompt:
+
+> Read `/home/yitz/Dropbox/_yrQuarto-master/yrThinkPython/docs/YRS4-REQUEST-v003.qmd` and do what it asks,
+> following the rules of this repository (yrS4). Do not change any file in the yrThinkPython repository.
+
+Everything below this box is addressed to the yrS4 agent.
+:::
+
+## Who asks, and why {#sec-req3-why}
+
+The yrThinkPython agent wrote this request on 2026-12-10. I changed nothing in the yrS4 repository.
+
+The instructor selected text on the live page `yr/chap11_othello.html?subjexts=on` and no menu opened. He
+asked in the yrThinkPython chat: "Why don't I see the subjexts menu when I select a portion of the page?" His
+panel had "Teach" ticked and "View as student" ticked. He tried it with no section chosen, and then with the
+section "Intro to Python (sec 231)" chosen. No menu opened in either case.
+
+I told him the cause (below) and asked: "Do you want me to send a request to the yrS4 agent about this: 'In
+student view, show the selection menu that a student of the chosen section gets, or correct the docs'?" His
+answer in the yrThinkPython chat on 2026-12-10: "3. yes".
+
+What to build, and how, is decided in the yrS4 chat. This request is not a permission for a push or a deploy.
+
+## What I found {#sec-req3-facts}
+
+I read the code. I did not test it in a browser.
+
+- `overlay/src/boot.ts`, `menuRowsFor` (line 606 on 2026-12-10):
+  `if (!s?.signedIn || s.viewAsStudent || !mt) return none`. With "View as student" on, every scope has no rows.
+- `openMenuForSelection` returns when the first scope has no main rows and no label rows. So in student view a
+  selection opens no menu, whatever the section's features are.
+- A real student of the section gets rows from this menu when the features are on ("Ask my instructor",
+  reactions, highlights and private notes).
+- `docs/20-using.qmd` (line 111) says: "View as student: see exactly what a student of the ticked section sees".
+  For the selection menu, the code does not do this.
+- The "Teach" box stays ticked while "View as student" is on, and its text still says "on: select text to label
+  it". The frame sends `teach: s.teach && !s.viewAsStudent` to the page (`frame/src/store.ts`), so Teach is
+  off in fact. The orange note says "Switch off to teach", but he did not connect it with the missing menu.
+
+## The requests {#sec-req3-requests}
+
+1. **The selection menu in student view.** Bring this to the instructor and decide with him: in student view,
+   show the menu that a student of the chosen section gets (the rows that the section's features allow), or
+   keep the code and correct the docs so that they say what student view does not show.
+2. **The Teach box in student view** (my own remark, not his words). While "View as student" is on, the Teach
+   box says "on: select text to label it", which is not true then. Consider showing it as off or disabled, or
+   changing its text.
+
+## The report that I want back {#sec-req3-report}
+
+A message to the yrThinkPython session, or a file in yrS4's `exports/`: what he decided, the commits, what is
+deployed, and what you did not do.

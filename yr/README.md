@@ -965,7 +965,7 @@ Use the `yr-review-page` skill, or by hand:
   are dropped; markers are removed (values stay); tracebacks are shortened; the concept lists become closed dropdowns;
   `# Your code here` cells are dropped. Each result (the ```` ```text ```` block that sync wrote for an example, and
   the output of a run cell in an Answer) gets the class `yr-result` (`review_format.result_blocks`), and
-  `jb/_static/yr.css` draws it with the label "Result" and without the gray of a code box, so that a result does not
+  `jb/_static/yr.css` draws it with a gray band that holds the word "result", and without the gray of a code box, so that a result does not
   look like code. `process_additions`: each `<details>` cell (an Answer, a Diving deeper
   dive) becomes a closed dropdown, and `# Your code here` cells are dropped. The notebooks in `yr/` are never
   modified by the build.
