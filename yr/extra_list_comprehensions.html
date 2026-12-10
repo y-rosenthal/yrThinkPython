@@ -1,0 +1,1520 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="yr-22. List Comprehensions" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://y-rosenthal.github.io/yrThinkPython/yr/extra_list_comprehensions.html" />
+<meta property="og:site_name" content="Think Python, 3rd edition" />
+<meta property="og:description" content="Additional material by Prof. Rosenthal. This chapter is not in Downey’s book. Chapter 18 of Think Python has a short section on list comprehensions. This chapter teaches them one step at a time, wi..." />
+<meta property="og:image" content="https://raw.githubusercontent.com/AllenDowney/ThinkPython/v3/think_python_3e.jpg" />
+<meta property="og:image:alt" content="Cover of Think Python, 3rd edition, by Allen B. Downey" />
+
+    <title>yr-22. List Comprehensions &#8212; Think Python</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/yr.css?v=f36b48f3" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'yr/extra_list_comprehensions';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script data-package="y-rosenthal/thinkpython" defer="defer" src="https://subjexts.github.io/overlay/v1/yrS4.js"></script>
+    <script src="../_static/yr.js?v=0d09bd84"></script>
+    <link rel="canonical" href="https://y-rosenthal.github.io/yrThinkPython/yr/extra_list_comprehensions.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Blank Notebooks" href="../blank.html" />
+    <link rel="prev" title="yr-21. Machine Learning" href="extra_machine_learning.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Think Python</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../index.html">
+                    Think Python, 3rd edition
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Table of contents by label</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../subjexts-labels.html">Table of contents by label</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Front Matter</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../chap00.html">Preface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="prof_r_intro.html">A Note From Prof. Rosenthal</a></li>
+<li class="toctree-l1"><a class="reference internal" href="prof_r_thonny.html">Another Note From Prof. Rosenthal: Using Thonny</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Chapters</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../chap01.html">1. Programming as a way of thinking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chap02.html">2. Variables and Statements</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="chap02_review.html">2b. Review: Variables and Statements</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../chap03.html">3. Functions</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="chap03_additions.html">3b. Additions: The Three Forms of range</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chap03_additions_for.html">3c. Additions: More About for Loops</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chap03_review.html">3d. Review: Functions</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../chap04.html">4. Functions and Interfaces</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="chap04_review.html">4b. Review: Functions and Interfaces</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../chap05.html">5. Conditionals and Recursion</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="chap05_review.html">5b. Review: Conditionals and Recursion</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../chap06.html">6. Return Values</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="chap06_review.html">6b. Review: Return Values</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../chap07.html">7. Iteration and Search</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="chap07_additions_data.html">7b. Additions: How a Computer Stores Data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chap07_additions.html">7c. Additions: File Paths and for Loops</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chap07_review.html">7d. Review: Iteration and Search</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chap07_more_review.html">7e. Review: Loops with Decisions</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../chap08.html">8. Strings and Regular Expressions</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="chap08_additions.html">8b. Additions: String Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chap08_review.html">8c. Review: Strings and Regular Expressions</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../chap09.html">9. Lists</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="chap09_additions_iterables.html">9b. Additions: Iterables, and Changing a List in a Loop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chap09_additions.html">9c. Additions: Nested Loops</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chap09_review.html">9d. Review: Lists</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chap09_more_review.html">9e. Review: Sentences, Nested Loops and Tables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chap09_palindromes.html">9f. Review: Palindromes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chap09_practice.html">9g. Review: Practice Programs</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../chap10.html">10. Dictionaries</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="chap10_additions.html">10b. Additions: More About Dictionaries</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chap10_review.html">10c. Review: Dictionaries</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../chap11.html">11. Tuples</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="chap11_additions.html">11b. Additions: While Loops</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chap11_additions_debugger.html">11c. Additions: The Thonny Debugger</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chap11_additions_tuples.html">11d. Additions: Tuples Are Immutable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chap11_review.html">11e. Review: Tuples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chap11_tictactoe.html">11f. Review: A Tic-Tac-Toe Game</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chap11_othello.html">11g. Review: An Othello Game</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../chap12.html">12. Text Analysis and Generation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chap13.html">13. Files and Databases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chap14.html">14. Classes and Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chap15.html">15. Classes and Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chap16.html">16. Classes and Objects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chap17.html">17. Inheritance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chap18.html">18. Python Extras</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chap19.html">19. Final thoughts</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Additional material</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="extra_exceptions.html">yr-20. Exceptions: try and except</a></li>
+<li class="toctree-l1"><a class="reference internal" href="extra_machine_learning.html">yr-21. Machine Learning</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">yr-22. List Comprehensions</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">End Matter</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../blank.html">Blank Notebooks</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/y-rosenthal/yrThinkPython" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/yr/extra_list_comprehensions.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>yr-22. List Comprehensions</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-loop-that-builds-a-list">A loop that builds a list</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-list-comprehension">The list comprehension</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#any-expression-any-iterable">Any expression, any iterable</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-condition-keep-only-some-elements">A condition: keep only some elements</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#choose-between-two-values-if-and-else-in-the-expression">Choose between two values: if and else in the expression</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-variable-belongs-to-the-comprehension">The variable belongs to the comprehension</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-comprehension-as-an-argument">A comprehension as an argument</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#two-for-parts-nested-loops">Two for parts: nested loops</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dictionary-comprehensions">Dictionary comprehensions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#when-to-use-a-loop">When to use a loop</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#practice-questions">Practice questions</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-1-very-easy-what-is-displayed">Question 1 (very easy): what is displayed?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-2-easy-what-is-displayed">Question 2 (easy): what is displayed?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-3-easy-write-a-comprehension">Question 3 (easy): write a comprehension</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-4-easy-what-is-displayed">Question 4 (easy): what is displayed?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-5-medium-write-the-loop">Question 5 (medium): write the loop</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-6-medium-what-is-displayed">Question 6 (medium): what is displayed?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-7-medium-write-a-function">Question 7 (medium): write a function</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-8-medium-find-the-error">Question 8 (medium): find the error</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-9-medium-what-is-displayed">Question 9 (medium): what is displayed?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-10-hard-write-a-function">Question 10 (hard): write a function</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-11-hard-write-a-function">Question 11 (hard): write a function</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-12-hard-write-a-function">Question 12 (hard): write a function</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#credits">Credits</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="yr-22-list-comprehensions">
+<h1>yr-22. List Comprehensions<a class="headerlink" href="#yr-22-list-comprehensions" title="Link to this heading">#</a></h1>
+<p><em>Additional material by Prof. Rosenthal. This chapter is not in Downey’s book.</em>
+<a class="reference external" href="https://y-rosenthal.github.io/yrThinkPython/chap18.html">Chapter 18</a> of <em>Think Python</em> has a short section on
+list comprehensions. This chapter teaches them one step at a time, with more examples and with practice
+questions.</p>
+<p>The chapter uses lists (Chapter 9) and <code class="docutils literal notranslate"><span class="pre">for</span></code> loops with <code class="docutils literal notranslate"><span class="pre">range</span></code> (“3b. Additions: The Three Forms of range”).
+Some examples use string methods (Chapter 8), nested loops (“9c. Additions: Nested Loops”), dictionaries
+(Chapter 10) and tuples (Chapter 11).
+The practice questions at the end have answers: try each question first, then open its <strong>Answer</strong>.</p>
+<p><a class="reference external" href="https://colab.research.google.com/github/y-rosenthal/yrThinkPython/blob/v3/yr/extra_list_comprehensions.ipynb">Run this page on Colab</a></p>
+<p>Run the setup cell below first. It downloads <code class="docutils literal notranslate"><span class="pre">thinkpython.py</span></code>, which lets this page show the error of one
+example without stopping the page.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">os.path</span><span class="w"> </span><span class="kn">import</span> <span class="n">basename</span><span class="p">,</span> <span class="n">exists</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">download</span><span class="p">(</span><span class="n">url</span><span class="p">):</span>
+    <span class="n">filename</span> <span class="o">=</span> <span class="n">basename</span><span class="p">(</span><span class="n">url</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">exists</span><span class="p">(</span><span class="n">filename</span><span class="p">):</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">urllib.request</span><span class="w"> </span><span class="kn">import</span> <span class="n">urlretrieve</span>
+
+        <span class="n">local</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">urlretrieve</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">filename</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Downloaded "</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">local</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">filename</span>
+
+<span class="n">download</span><span class="p">(</span><span class="s1">'https://github.com/AllenDowney/ThinkPython/raw/v3/thinkpython.py'</span><span class="p">);</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">thinkpython</span>
+</pre></div>
+</div>
+</div>
+</div>
+<section id="a-loop-that-builds-a-list">
+<h2>A loop that builds a list<a class="headerlink" href="#a-loop-that-builds-a-list" title="Link to this heading">#</a></h2>
+<p>Programs often make a new list from the elements of another list. Chapter 9 does this with a loop and the
+<code class="docutils literal notranslate"><span class="pre">append</span></code> method. This code makes a list with each price doubled:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">prices</span> <span class="o">=</span> <span class="p">[</span><span class="mi">20</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">80</span><span class="p">]</span>
+<span class="n">doubled</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">price</span> <span class="ow">in</span> <span class="n">prices</span><span class="p">:</span>
+    <span class="n">doubled</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">price</span> <span class="o">*</span> <span class="mi">2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">doubled</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[40, 100, 160]
+</pre></div>
+</div>
+</div>
+</div>
+<p>The code has three parts: it starts with an empty list, it loops through the elements, and it appends one new
+value for each element. This pattern is very common, so Python has a short way to write it.</p>
+</section>
+<section id="the-list-comprehension">
+<h2>The list comprehension<a class="headerlink" href="#the-list-comprehension" title="Link to this heading">#</a></h2>
+<p>A <strong>list comprehension</strong> is an expression that makes a new list. Its general form is:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="n">EXPRESSION</span> <span class="k">for</span> <span class="n">VARIABLE</span> <span class="ow">in</span> <span class="n">ITERABLE</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>This comprehension makes the same list as the loop above:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">prices</span> <span class="o">=</span> <span class="p">[</span><span class="mi">20</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">80</span><span class="p">]</span>
+<span class="n">doubled</span> <span class="o">=</span> <span class="p">[</span><span class="n">price</span> <span class="o">*</span> <span class="mi">2</span> <span class="k">for</span> <span class="n">price</span> <span class="ow">in</span> <span class="n">prices</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">doubled</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[40, 100, 160]
+</pre></div>
+</div>
+</div>
+</div>
+<p>Read a comprehension from the word <code class="docutils literal notranslate"><span class="pre">for</span></code>:</p>
+<ul class="simple">
+<li><p>The brackets <code class="docutils literal notranslate"><span class="pre">[</span></code> and <code class="docutils literal notranslate"><span class="pre">]</span></code> say that the result is a new list.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">for</span> <span class="pre">price</span> <span class="pre">in</span> <span class="pre">prices</span></code> is the header of the <code class="docutils literal notranslate"><span class="pre">for</span></code> loop, without the colon. <code class="docutils literal notranslate"><span class="pre">VARIABLE</span></code> refers to each element
+of <code class="docutils literal notranslate"><span class="pre">ITERABLE</span></code>, one after the other.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">price</span> <span class="pre">*</span> <span class="pre">2</span></code> is the <code class="docutils literal notranslate"><span class="pre">EXPRESSION</span></code>. Python computes it once for each element, and puts each result in the new
+list. It is the expression that the loop gives to <code class="docutils literal notranslate"><span class="pre">append</span></code>.</p></li>
+</ul>
+<p>In words: “for each price in prices, compute price times 2, and make a list of the results”. In general, these
+two pieces of code make the same list:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">result</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">VARIABLE</span> <span class="ow">in</span> <span class="n">ITERABLE</span><span class="p">:</span>
+    <span class="n">result</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">EXPRESSION</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">result</span> <span class="o">=</span> <span class="p">[</span><span class="n">EXPRESSION</span> <span class="k">for</span> <span class="n">VARIABLE</span> <span class="ow">in</span> <span class="n">ITERABLE</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>A comprehension always makes a new list. It does not change the list that it reads:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">prices</span> <span class="o">=</span> <span class="p">[</span><span class="mi">20</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">80</span><span class="p">]</span>
+<span class="n">doubled</span> <span class="o">=</span> <span class="p">[</span><span class="n">price</span> <span class="o">*</span> <span class="mi">2</span> <span class="k">for</span> <span class="n">price</span> <span class="ow">in</span> <span class="n">prices</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">prices</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">doubled</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[20, 50, 80]
+[40, 100, 160]
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="any-expression-any-iterable">
+<h2>Any expression, any iterable<a class="headerlink" href="#any-expression-any-iterable" title="Link to this heading">#</a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">EXPRESSION</span></code> can be any expression. It usually uses the variable. Here it calls a string method, and then
+the function <code class="docutils literal notranslate"><span class="pre">len</span></code>:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">words</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'apple'</span><span class="p">,</span> <span class="s1">'pear'</span><span class="p">,</span> <span class="s1">'plum'</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">([</span><span class="n">word</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span> <span class="k">for</span> <span class="n">word</span> <span class="ow">in</span> <span class="n">words</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">([</span><span class="nb">len</span><span class="p">(</span><span class="n">word</span><span class="p">)</span> <span class="k">for</span> <span class="n">word</span> <span class="ow">in</span> <span class="n">words</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>['APPLE', 'PEAR', 'PLUM']
+[5, 4, 4]
+</pre></div>
+</div>
+</div>
+</div>
+<p>It can call a function that you wrote:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">fahrenheit</span><span class="p">(</span><span class="n">celsius</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">celsius</span> <span class="o">*</span> <span class="mi">9</span> <span class="o">/</span> <span class="mi">5</span> <span class="o">+</span> <span class="mi">32</span>
+
+<span class="n">temps</span> <span class="o">=</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">([</span><span class="n">fahrenheit</span><span class="p">(</span><span class="n">temp</span><span class="p">)</span> <span class="k">for</span> <span class="n">temp</span> <span class="ow">in</span> <span class="n">temps</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[50.0, 68.0, 86.0]
+</pre></div>
+</div>
+</div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">ITERABLE</span></code> can be anything that a <code class="docutils literal notranslate"><span class="pre">for</span></code> loop can go through: a list, a string, a <code class="docutils literal notranslate"><span class="pre">range</span></code>, a tuple. With a
+string, the variable refers to each character. With a <code class="docutils literal notranslate"><span class="pre">range</span></code>, it refers to each integer:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">([</span><span class="n">letter</span> <span class="o">*</span> <span class="mi">2</span> <span class="k">for</span> <span class="n">letter</span> <span class="ow">in</span> <span class="s1">'cat'</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">([</span><span class="n">n</span> <span class="o">*</span> <span class="n">n</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">)])</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>['cc', 'aa', 'tt']
+[1, 4, 9, 16, 25]
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="a-condition-keep-only-some-elements">
+<h2>A condition: keep only some elements<a class="headerlink" href="#a-condition-keep-only-some-elements" title="Link to this heading">#</a></h2>
+<p>Another common loop keeps only the elements that pass a test. It has an <code class="docutils literal notranslate"><span class="pre">if</span></code> statement in the body of the loop:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">scores</span> <span class="o">=</span> <span class="p">[</span><span class="mi">85</span><span class="p">,</span> <span class="mi">42</span><span class="p">,</span> <span class="mi">97</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">73</span><span class="p">]</span>
+<span class="n">passing</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">score</span> <span class="ow">in</span> <span class="n">scores</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">score</span> <span class="o">&gt;=</span> <span class="mi">60</span><span class="p">:</span>
+        <span class="n">passing</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">score</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">passing</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[85, 97, 60, 73]
+</pre></div>
+</div>
+</div>
+</div>
+<p>A comprehension can have the same condition, after the <code class="docutils literal notranslate"><span class="pre">for</span></code> part. The general form is:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="n">EXPRESSION</span> <span class="k">for</span> <span class="n">VARIABLE</span> <span class="ow">in</span> <span class="n">ITERABLE</span> <span class="k">if</span> <span class="n">CONDITION</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>Python checks <code class="docutils literal notranslate"><span class="pre">CONDITION</span></code> for each element. If it is true, Python computes <code class="docutils literal notranslate"><span class="pre">EXPRESSION</span></code> and puts the result in
+the new list. If it is false, Python skips the element. So the new list can be shorter than the iterable.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">scores</span> <span class="o">=</span> <span class="p">[</span><span class="mi">85</span><span class="p">,</span> <span class="mi">42</span><span class="p">,</span> <span class="mi">97</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">73</span><span class="p">]</span>
+<span class="n">passing</span> <span class="o">=</span> <span class="p">[</span><span class="n">score</span> <span class="k">for</span> <span class="n">score</span> <span class="ow">in</span> <span class="n">scores</span> <span class="k">if</span> <span class="n">score</span> <span class="o">&gt;=</span> <span class="mi">60</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">passing</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[85, 97, 60, 73]
+</pre></div>
+</div>
+</div>
+</div>
+<p>Here the <code class="docutils literal notranslate"><span class="pre">EXPRESSION</span></code> is only the variable <code class="docutils literal notranslate"><span class="pre">score</span></code>: the new list gets the elements themselves. A comprehension
+can also test the elements and compute a new value from those that pass:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">words</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'apple'</span><span class="p">,</span> <span class="s1">'fig'</span><span class="p">,</span> <span class="s1">'banana'</span><span class="p">,</span> <span class="s1">'kiwi'</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">([</span><span class="n">word</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span> <span class="k">for</span> <span class="n">word</span> <span class="ow">in</span> <span class="n">words</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">word</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">4</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>['APPLE', 'BANANA']
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="choose-between-two-values-if-and-else-in-the-expression">
+<h2>Choose between two values: if and else in the expression<a class="headerlink" href="#choose-between-two-values-if-and-else-in-the-expression" title="Link to this heading">#</a></h2>
+<p>Python has an expression that chooses one of two values. It is called a <strong>conditional expression</strong> (Chapter 18
+also teaches it). Its general form is:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">VALUE_1</span> <span class="k">if</span> <span class="n">CONDITION</span> <span class="k">else</span> <span class="n">VALUE_2</span>
+</pre></div>
+</div>
+<p>Its value is <code class="docutils literal notranslate"><span class="pre">VALUE_1</span></code> if <code class="docutils literal notranslate"><span class="pre">CONDITION</span></code> is true, and <code class="docutils literal notranslate"><span class="pre">VALUE_2</span></code> if it is false:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">score</span> <span class="o">=</span> <span class="mi">42</span>
+<span class="n">result</span> <span class="o">=</span> <span class="s1">'pass'</span> <span class="k">if</span> <span class="n">score</span> <span class="o">&gt;=</span> <span class="mi">60</span> <span class="k">else</span> <span class="s1">'fail'</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>fail
+</pre></div>
+</div>
+</div>
+</div>
+<p>A conditional expression is an expression, so it can be the <code class="docutils literal notranslate"><span class="pre">EXPRESSION</span></code> of a comprehension. Then the new list
+has one value for each element, and the condition decides which value:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">scores</span> <span class="o">=</span> <span class="p">[</span><span class="mi">85</span><span class="p">,</span> <span class="mi">42</span><span class="p">,</span> <span class="mi">97</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">73</span><span class="p">]</span>
+<span class="n">results</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'pass'</span> <span class="k">if</span> <span class="n">score</span> <span class="o">&gt;=</span> <span class="mi">60</span> <span class="k">else</span> <span class="s1">'fail'</span> <span class="k">for</span> <span class="n">score</span> <span class="ow">in</span> <span class="n">scores</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">results</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>['pass', 'fail', 'pass', 'pass', 'pass']
+</pre></div>
+</div>
+</div>
+</div>
+<p>The two uses of <code class="docutils literal notranslate"><span class="pre">if</span></code> are different. Do not mix them up:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>Where it is</p></th>
+<th class="head"><p>What it decides</p></th>
+<th class="head"><p>The length of the new list</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">if</span> <span class="pre">CONDITION</span></code></p></td>
+<td><p>after the <code class="docutils literal notranslate"><span class="pre">for</span></code> part</p></td>
+<td><p>whether the element gets a value in the new list</p></td>
+<td><p>can be shorter than the iterable</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">VALUE_1</span> <span class="pre">if</span> <span class="pre">CONDITION</span> <span class="pre">else</span> <span class="pre">VALUE_2</span></code></p></td>
+<td><p>before the <code class="docutils literal notranslate"><span class="pre">for</span></code> part</p></td>
+<td><p>which value the element gets</p></td>
+<td><p>the same as the iterable</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">if</span></code> after the <code class="docutils literal notranslate"><span class="pre">for</span></code> part has no <code class="docutils literal notranslate"><span class="pre">else</span></code>. This line is a syntax error:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">passing</span> <span class="o">=</span> <span class="p">[</span><span class="n">score</span> <span class="k">for</span> <span class="n">score</span> <span class="ow">in</span> <span class="n">scores</span> <span class="k">if</span> <span class="n">score</span> <span class="o">&gt;=</span> <span class="mi">60</span> <span class="k">else</span> <span class="mi">0</span><span class="p">]</span>
+</pre></div>
+</div>
+</section>
+<section id="the-variable-belongs-to-the-comprehension">
+<h2>The variable belongs to the comprehension<a class="headerlink" href="#the-variable-belongs-to-the-comprehension" title="Link to this heading">#</a></h2>
+<p>The variable of a comprehension exists only in the comprehension. After the comprehension, the name has no
+value. (No other cell of this page gives the name <code class="docutils literal notranslate"><span class="pre">weight</span></code> a value.)</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">halves</span> <span class="o">=</span> <span class="p">[</span><span class="n">weight</span> <span class="o">/</span> <span class="mi">2</span> <span class="k">for</span> <span class="n">weight</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">20</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">80</span><span class="p">]]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">halves</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">weight</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[10.0, 25.0, 40.0]
+</pre></div>
+</div>
+<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="ne">NameError</span>: name 'weight' is not defined
+</pre></div>
+</div>
+</div>
+</div>
+<p>If a variable with the same name exists outside the comprehension, the comprehension does not change it:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">price</span> <span class="o">=</span> <span class="mi">999</span>
+<span class="n">doubled</span> <span class="o">=</span> <span class="p">[</span><span class="n">price</span> <span class="o">*</span> <span class="mi">2</span> <span class="k">for</span> <span class="n">price</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">20</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">80</span><span class="p">]]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">doubled</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">price</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[40, 100, 160]
+999
+</pre></div>
+</div>
+</div>
+</div>
+<p>A <code class="docutils literal notranslate"><span class="pre">for</span></code> loop is different: its variable keeps its last value after the loop.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">price</span> <span class="o">=</span> <span class="mi">999</span>
+<span class="k">for</span> <span class="n">price</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">20</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">80</span><span class="p">]:</span>
+    <span class="n">doubled</span> <span class="o">=</span> <span class="n">price</span> <span class="o">*</span> <span class="mi">2</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">price</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>80
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="a-comprehension-as-an-argument">
+<h2>A comprehension as an argument<a class="headerlink" href="#a-comprehension-as-an-argument" title="Link to this heading">#</a></h2>
+<p>A comprehension is an expression, so you can use it where a list is needed, without a variable for the list.
+For example, it can be the argument of <code class="docutils literal notranslate"><span class="pre">sum</span></code>, <code class="docutils literal notranslate"><span class="pre">max</span></code> or the string method <code class="docutils literal notranslate"><span class="pre">join</span></code> (Chapter 9):</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">words</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'apple'</span><span class="p">,</span> <span class="s1">'pear'</span><span class="p">,</span> <span class="s1">'plum'</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">sum</span><span class="p">([</span><span class="nb">len</span><span class="p">(</span><span class="n">word</span><span class="p">)</span> <span class="k">for</span> <span class="n">word</span> <span class="ow">in</span> <span class="n">words</span><span class="p">]))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">max</span><span class="p">([</span><span class="nb">len</span><span class="p">(</span><span class="n">word</span><span class="p">)</span> <span class="k">for</span> <span class="n">word</span> <span class="ow">in</span> <span class="n">words</span><span class="p">]))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="n">word</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span> <span class="k">for</span> <span class="n">word</span> <span class="ow">in</span> <span class="n">words</span><span class="p">]))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>13
+5
+APPLE, PEAR, PLUM
+</pre></div>
+</div>
+</div>
+</div>
+<p>A function can return a comprehension. Then the body of the function is one line:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">first_letters</span><span class="p">(</span><span class="n">words</span><span class="p">):</span>
+    <span class="k">return</span> <span class="p">[</span><span class="n">word</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">word</span> <span class="ow">in</span> <span class="n">words</span><span class="p">]</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">first_letters</span><span class="p">([</span><span class="s1">'apple'</span><span class="p">,</span> <span class="s1">'pear'</span><span class="p">,</span> <span class="s1">'plum'</span><span class="p">]))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>['a', 'p', 'p']
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="two-for-parts-nested-loops">
+<h2>Two for parts: nested loops<a class="headerlink" href="#two-for-parts-nested-loops" title="Link to this heading">#</a></h2>
+<p>A comprehension can have more than one <code class="docutils literal notranslate"><span class="pre">for</span></code> part. It does the work of nested loops (“9c. Additions: Nested
+Loops”). The general form is:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="n">EXPRESSION</span> <span class="k">for</span> <span class="n">VARIABLE_1</span> <span class="ow">in</span> <span class="n">ITERABLE_1</span> <span class="k">for</span> <span class="n">VARIABLE_2</span> <span class="ow">in</span> <span class="n">ITERABLE_2</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">for</span></code> parts are in the same order as the headers of the nested loops: the first <code class="docutils literal notranslate"><span class="pre">for</span></code> part is the outer
+loop, and the second is the inner loop. These nested loops make every pair of a size and a color:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">sizes</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'small'</span><span class="p">,</span> <span class="s1">'large'</span><span class="p">]</span>
+<span class="n">colors</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'red'</span><span class="p">,</span> <span class="s1">'green'</span><span class="p">,</span> <span class="s1">'blue'</span><span class="p">]</span>
+<span class="n">shirts</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">size</span> <span class="ow">in</span> <span class="n">sizes</span><span class="p">:</span>
+    <span class="k">for</span> <span class="n">color</span> <span class="ow">in</span> <span class="n">colors</span><span class="p">:</span>
+        <span class="n">shirts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">size</span> <span class="o">+</span> <span class="s1">' '</span> <span class="o">+</span> <span class="n">color</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">shirts</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>['small red', 'small green', 'small blue', 'large red', 'large green', 'large blue']
+</pre></div>
+</div>
+</div>
+</div>
+<p>This comprehension makes the same list:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">sizes</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'small'</span><span class="p">,</span> <span class="s1">'large'</span><span class="p">]</span>
+<span class="n">colors</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'red'</span><span class="p">,</span> <span class="s1">'green'</span><span class="p">,</span> <span class="s1">'blue'</span><span class="p">]</span>
+<span class="n">shirts</span> <span class="o">=</span> <span class="p">[</span><span class="n">size</span> <span class="o">+</span> <span class="s1">' '</span> <span class="o">+</span> <span class="n">color</span> <span class="k">for</span> <span class="n">size</span> <span class="ow">in</span> <span class="n">sizes</span> <span class="k">for</span> <span class="n">color</span> <span class="ow">in</span> <span class="n">colors</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">shirts</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>['small red', 'small green', 'small blue', 'large red', 'large green', 'large blue']
+</pre></div>
+</div>
+</div>
+</div>
+<p>A comprehension with two <code class="docutils literal notranslate"><span class="pre">for</span></code> parts is harder to read than one with a single <code class="docutils literal notranslate"><span class="pre">for</span></code> part. If you add a
+condition too, the nested loops are often clearer.</p>
+<details>
+<summary>Diving deeper: a list of lists</summary>
+<p>The <code class="docutils literal notranslate"><span class="pre">EXPRESSION</span></code> of a comprehension can be another comprehension. Then each element of the new list is a
+list. This code makes a multiplication table with 3 rows:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">table</span> <span class="o">=</span> <span class="p">[[</span><span class="n">row</span> <span class="o">*</span> <span class="n">col</span> <span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">)]</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">)]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">table</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>It displays <code class="docutils literal notranslate"><span class="pre">[[1,</span> <span class="pre">2,</span> <span class="pre">3],</span> <span class="pre">[2,</span> <span class="pre">4,</span> <span class="pre">6],</span> <span class="pre">[3,</span> <span class="pre">6,</span> <span class="pre">9]]</span></code>.</p>
+<p>This is not the same as two <code class="docutils literal notranslate"><span class="pre">for</span></code> parts in one comprehension. The outer comprehension runs the inner
+comprehension once for each <code class="docutils literal notranslate"><span class="pre">row</span></code>, and each run makes one list. With two <code class="docutils literal notranslate"><span class="pre">for</span></code> parts in one comprehension,
+the result is one list of 9 numbers:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">flat</span> <span class="o">=</span> <span class="p">[</span><span class="n">row</span> <span class="o">*</span> <span class="n">col</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span> <span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">)]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">flat</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>It displays <code class="docutils literal notranslate"><span class="pre">[1,</span> <span class="pre">2,</span> <span class="pre">3,</span> <span class="pre">2,</span> <span class="pre">4,</span> <span class="pre">6,</span> <span class="pre">3,</span> <span class="pre">6,</span> <span class="pre">9]</span></code>.</p>
+</details></section>
+<section id="dictionary-comprehensions">
+<h2>Dictionary comprehensions<a class="headerlink" href="#dictionary-comprehensions" title="Link to this heading">#</a></h2>
+<p>The same idea makes a dictionary (Chapter 10). Use braces in place of brackets, and write a key and a value
+with a colon between them:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="n">KEY_EXPRESSION</span><span class="p">:</span> <span class="n">VALUE_EXPRESSION</span> <span class="k">for</span> <span class="n">VARIABLE</span> <span class="ow">in</span> <span class="n">ITERABLE</span><span class="p">}</span>
+</pre></div>
+</div>
+<p>This is called a <strong>dictionary comprehension</strong>. Python computes one key and one value for each element:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">words</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'apple'</span><span class="p">,</span> <span class="s1">'pear'</span><span class="p">,</span> <span class="s1">'plum'</span><span class="p">]</span>
+<span class="n">lengths</span> <span class="o">=</span> <span class="p">{</span><span class="n">word</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">word</span><span class="p">)</span> <span class="k">for</span> <span class="n">word</span> <span class="ow">in</span> <span class="n">words</span><span class="p">}</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">lengths</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{'apple': 5, 'pear': 4, 'plum': 4}
+</pre></div>
+</div>
+</div>
+</div>
+<p>A dictionary comprehension can have a condition after the <code class="docutils literal notranslate"><span class="pre">for</span></code> part, as a list comprehension can. This
+example loops through the items of another dictionary. Each item is a tuple of a key and a value, and the
+<code class="docutils literal notranslate"><span class="pre">for</span></code> part assigns them to two variables (Chapter 11):</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">prices</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'apple'</span><span class="p">:</span> <span class="mf">0.50</span><span class="p">,</span> <span class="s1">'pear'</span><span class="p">:</span> <span class="mf">0.75</span><span class="p">,</span> <span class="s1">'plum'</span><span class="p">:</span> <span class="mf">0.25</span><span class="p">}</span>
+<span class="n">cheap</span> <span class="o">=</span> <span class="p">{</span><span class="n">item</span><span class="p">:</span> <span class="n">price</span> <span class="k">for</span> <span class="n">item</span><span class="p">,</span> <span class="n">price</span> <span class="ow">in</span> <span class="n">prices</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">price</span> <span class="o">&lt;</span> <span class="mf">0.60</span><span class="p">}</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">cheap</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{'apple': 0.5, 'plum': 0.25}
+</pre></div>
+</div>
+</div>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Diving deeper: sets, and comprehensions without brackets</p>
+<p>Braces without a colon make a set (Chapter 18). A set keeps each value only once:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">words</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'apple'</span><span class="p">,</span> <span class="s1">'pear'</span><span class="p">,</span> <span class="s1">'plum'</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">({</span><span class="nb">len</span><span class="p">(</span><span class="n">word</span><span class="p">)</span> <span class="k">for</span> <span class="n">word</span> <span class="ow">in</span> <span class="n">words</span><span class="p">})</span>
+</pre></div>
+</div>
+<p>It displays <code class="docutils literal notranslate"><span class="pre">{4,</span> <span class="pre">5}</span></code>.</p>
+<p>When a comprehension is the only argument of a function, you can leave out the brackets:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">words</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'apple'</span><span class="p">,</span> <span class="s1">'pear'</span><span class="p">,</span> <span class="s1">'plum'</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">word</span><span class="p">)</span> <span class="k">for</span> <span class="n">word</span> <span class="ow">in</span> <span class="n">words</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>It displays <code class="docutils literal notranslate"><span class="pre">13</span></code>. Without the brackets, the expression is called a <strong>generator expression</strong> (Chapter 18).
+It gives the values to the function one at a time, and it does not make a list.</p>
+<p>Parentheses do not make a tuple comprehension: <code class="docutils literal notranslate"><span class="pre">(len(word)</span> <span class="pre">for</span> <span class="pre">word</span> <span class="pre">in</span> <span class="pre">words)</span></code> is a generator expression
+too. To make a tuple, give a comprehension to <code class="docutils literal notranslate"><span class="pre">tuple</span></code>: <code class="docutils literal notranslate"><span class="pre">tuple([len(word)</span> <span class="pre">for</span> <span class="pre">word</span> <span class="pre">in</span> <span class="pre">words])</span></code>.</p>
+</div>
+</section>
+<section id="when-to-use-a-loop">
+<h2>When to use a loop<a class="headerlink" href="#when-to-use-a-loop" title="Link to this heading">#</a></h2>
+<p>A comprehension is good for one job: to make a new list (or dictionary) from the elements of an iterable, with
+a short expression and at most one condition. For that job, it is shorter than the loop, and a reader sees at
+once that the code builds a list.</p>
+<p>Use a <code class="docutils literal notranslate"><span class="pre">for</span></code> loop in these cases:</p>
+<ul class="simple">
+<li><p>The body does something other than compute one value: it displays text, it changes other variables, or it
+has several statements.</p></li>
+<li><p>The comprehension does not fit on one line that you can read easily.</p></li>
+<li><p>You need to see the steps to find a mistake. You can put a <code class="docutils literal notranslate"><span class="pre">print</span></code> in the body of a loop, but not in a
+comprehension.</p></li>
+</ul>
+<p>Do not use a comprehension only to do something for each element. This line displays the three words, but
+it also builds a list that nobody uses (three times <code class="docutils literal notranslate"><span class="pre">None</span></code>, because <code class="docutils literal notranslate"><span class="pre">print</span></code> returns <code class="docutils literal notranslate"><span class="pre">None</span></code>):</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="nb">print</span><span class="p">(</span><span class="n">word</span><span class="p">)</span> <span class="k">for</span> <span class="n">word</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">'apple'</span><span class="p">,</span> <span class="s1">'pear'</span><span class="p">,</span> <span class="s1">'plum'</span><span class="p">]]</span>
+</pre></div>
+</div>
+<p>The loop says what the code does:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">word</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">'apple'</span><span class="p">,</span> <span class="s1">'pear'</span><span class="p">,</span> <span class="s1">'plum'</span><span class="p">]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>apple
+pear
+plum
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="practice-questions">
+<h2>Practice questions<a class="headerlink" href="#practice-questions" title="Link to this heading">#</a></h2>
+<section id="question-1-very-easy-what-is-displayed">
+<h3>Question 1 (very easy): what is displayed?<a class="headerlink" href="#question-1-very-easy-what-is-displayed" title="Link to this heading">#</a></h3>
+<p>Predict what this code displays. Then run the cell to check (on the website, click <strong>Show code cell output</strong>).</p>
+<div class="cell tag_hide-output docutils container">
+<div class="cell_input above-output-prompt docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">numbers</span> <span class="o">=</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">([</span><span class="n">n</span> <span class="o">+</span> <span class="mi">5</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">numbers</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<details class="admonition hide below-input">
+<summary aria-label="Toggle hidden content">
+<p class="collapsed admonition-title">Show code cell output</p>
+<p class="expanded admonition-title">Hide code cell output</p>
+</summary>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[15, 25, 35]
+</pre></div>
+</div>
+</div>
+</details>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>[15, 25, 35]
+</pre></div>
+</div>
+<p>For each element <code class="docutils literal notranslate"><span class="pre">n</span></code> of <code class="docutils literal notranslate"><span class="pre">numbers</span></code>, Python computes <code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">+</span> <span class="pre">5</span></code>. The results are the elements of the new list, in
+the same order.</p>
+</div>
+</section>
+<section id="question-2-easy-what-is-displayed">
+<h3>Question 2 (easy): what is displayed?<a class="headerlink" href="#question-2-easy-what-is-displayed" title="Link to this heading">#</a></h3>
+<p>Predict what this code displays. Then run the cell to check (on the website, click <strong>Show code cell output</strong>).</p>
+<div class="cell tag_hide-output docutils container">
+<div class="cell_input above-output-prompt docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">words</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'apple'</span><span class="p">,</span> <span class="s1">'pear'</span><span class="p">,</span> <span class="s1">'plum'</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">([</span><span class="n">word</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">word</span> <span class="ow">in</span> <span class="n">words</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">([</span><span class="nb">len</span><span class="p">(</span><span class="n">word</span><span class="p">)</span> <span class="k">for</span> <span class="n">word</span> <span class="ow">in</span> <span class="n">words</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<details class="admonition hide below-input">
+<summary aria-label="Toggle hidden content">
+<p class="collapsed admonition-title">Show code cell output</p>
+<p class="expanded admonition-title">Hide code cell output</p>
+</summary>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>['a', 'p', 'p']
+[5, 4, 4]
+</pre></div>
+</div>
+</div>
+</details>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>['a', 'p', 'p']
+[5, 4, 4]
+</pre></div>
+</div>
+<p>The first comprehension takes the first character of each word. The second takes the length of each word. Each
+new list has three elements, one for each word.</p>
+</div>
+</section>
+<section id="question-3-easy-write-a-comprehension">
+<h3>Question 3 (easy): write a comprehension<a class="headerlink" href="#question-3-easy-write-a-comprehension" title="Link to this heading">#</a></h3>
+<p>This code makes a list with a loop. Write one line with a list comprehension that makes the same list
+<code class="docutils literal notranslate"><span class="pre">greetings</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'Dana'</span><span class="p">,</span> <span class="s1">'Lee'</span><span class="p">,</span> <span class="s1">'Sam'</span><span class="p">]</span>
+<span class="n">greetings</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">names</span><span class="p">:</span>
+    <span class="n">greetings</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s1">'Hello, '</span> <span class="o">+</span> <span class="n">name</span> <span class="o">+</span> <span class="s1">'!'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">greetings</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The code displays <code class="docutils literal notranslate"><span class="pre">['Hello,</span> <span class="pre">Dana!',</span> <span class="pre">'Hello,</span> <span class="pre">Lee!',</span> <span class="pre">'Hello,</span> <span class="pre">Sam!']</span></code>.</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'Dana'</span><span class="p">,</span> <span class="s1">'Lee'</span><span class="p">,</span> <span class="s1">'Sam'</span><span class="p">]</span>
+<span class="n">greetings</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'Hello, '</span> <span class="o">+</span> <span class="n">name</span> <span class="o">+</span> <span class="s1">'!'</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">names</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">greetings</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The expression that the loop gives to <code class="docutils literal notranslate"><span class="pre">append</span></code> goes first. Then comes the header of the loop, without the
+colon. The line <code class="docutils literal notranslate"><span class="pre">greetings</span> <span class="pre">=</span> <span class="pre">[]</span></code> and the call of <code class="docutils literal notranslate"><span class="pre">append</span></code> are not needed.</p>
+</div>
+</section>
+<section id="question-4-easy-what-is-displayed">
+<h3>Question 4 (easy): what is displayed?<a class="headerlink" href="#question-4-easy-what-is-displayed" title="Link to this heading">#</a></h3>
+<p>Predict what this code displays. Then run the cell to check (on the website, click <strong>Show code cell output</strong>).</p>
+<div class="cell tag_hide-output docutils container">
+<div class="cell_input above-output-prompt docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">temps</span> <span class="o">=</span> <span class="p">[</span><span class="mi">68</span><span class="p">,</span> <span class="mi">75</span><span class="p">,</span> <span class="mi">59</span><span class="p">,</span> <span class="mi">82</span><span class="p">,</span> <span class="mi">71</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">([</span><span class="n">temp</span> <span class="k">for</span> <span class="n">temp</span> <span class="ow">in</span> <span class="n">temps</span> <span class="k">if</span> <span class="n">temp</span> <span class="o">&gt;</span> <span class="mi">70</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<details class="admonition hide below-input">
+<summary aria-label="Toggle hidden content">
+<p class="collapsed admonition-title">Show code cell output</p>
+<p class="expanded admonition-title">Hide code cell output</p>
+</summary>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[75, 82, 71]
+</pre></div>
+</div>
+</div>
+</details>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>[75, 82, 71]
+</pre></div>
+</div>
+<p>The condition keeps the elements that are greater than 70, in their order. <code class="docutils literal notranslate"><span class="pre">68</span></code> and <code class="docutils literal notranslate"><span class="pre">59</span></code> are skipped.</p>
+</div>
+</section>
+<section id="question-5-medium-write-the-loop">
+<h3>Question 5 (medium): write the loop<a class="headerlink" href="#question-5-medium-write-the-loop" title="Link to this heading">#</a></h3>
+<p>Write the same code with a <code class="docutils literal notranslate"><span class="pre">for</span></code> loop and <code class="docutils literal notranslate"><span class="pre">append</span></code>, without a comprehension. What does the code display?</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">words</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'apple'</span><span class="p">,</span> <span class="s1">'plum'</span><span class="p">,</span> <span class="s1">'pear'</span><span class="p">,</span> <span class="s1">'fig'</span><span class="p">]</span>
+<span class="n">result</span> <span class="o">=</span> <span class="p">[</span><span class="n">word</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span> <span class="k">for</span> <span class="n">word</span> <span class="ow">in</span> <span class="n">words</span> <span class="k">if</span> <span class="s1">'a'</span> <span class="ow">in</span> <span class="n">word</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">words</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'apple'</span><span class="p">,</span> <span class="s1">'plum'</span><span class="p">,</span> <span class="s1">'pear'</span><span class="p">,</span> <span class="s1">'fig'</span><span class="p">]</span>
+<span class="n">result</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">word</span> <span class="ow">in</span> <span class="n">words</span><span class="p">:</span>
+    <span class="k">if</span> <span class="s1">'a'</span> <span class="ow">in</span> <span class="n">word</span><span class="p">:</span>
+        <span class="n">result</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">word</span><span class="o">.</span><span class="n">upper</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Both versions display <code class="docutils literal notranslate"><span class="pre">['APPLE',</span> <span class="pre">'PEAR']</span></code>. The condition after the <code class="docutils literal notranslate"><span class="pre">for</span></code> part becomes an <code class="docutils literal notranslate"><span class="pre">if</span></code> statement in the
+body of the loop, and the expression becomes the argument of <code class="docutils literal notranslate"><span class="pre">append</span></code>.</p>
+</div>
+</section>
+<section id="question-6-medium-what-is-displayed">
+<h3>Question 6 (medium): what is displayed?<a class="headerlink" href="#question-6-medium-what-is-displayed" title="Link to this heading">#</a></h3>
+<p>Predict what this code displays. Then run the cell to check (on the website, click <strong>Show code cell output</strong>).</p>
+<div class="cell tag_hide-output docutils container">
+<div class="cell_input above-output-prompt docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">scores</span> <span class="o">=</span> <span class="p">[</span><span class="mi">85</span><span class="p">,</span> <span class="mi">42</span><span class="p">,</span> <span class="mi">97</span><span class="p">,</span> <span class="mi">60</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">([</span><span class="n">score</span> <span class="k">for</span> <span class="n">score</span> <span class="ow">in</span> <span class="n">scores</span> <span class="k">if</span> <span class="n">score</span> <span class="o">&gt;=</span> <span class="mi">60</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">([</span><span class="n">score</span> <span class="k">if</span> <span class="n">score</span> <span class="o">&gt;=</span> <span class="mi">60</span> <span class="k">else</span> <span class="mi">0</span> <span class="k">for</span> <span class="n">score</span> <span class="ow">in</span> <span class="n">scores</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">scores</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<details class="admonition hide below-input">
+<summary aria-label="Toggle hidden content">
+<p class="collapsed admonition-title">Show code cell output</p>
+<p class="expanded admonition-title">Hide code cell output</p>
+</summary>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[85, 97, 60]
+[85, 0, 97, 60]
+[85, 42, 97, 60]
+</pre></div>
+</div>
+</div>
+</details>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>[85, 97, 60]
+[85, 0, 97, 60]
+[85, 42, 97, 60]
+</pre></div>
+</div>
+<p>In the first comprehension, the <code class="docutils literal notranslate"><span class="pre">if</span></code> is after the <code class="docutils literal notranslate"><span class="pre">for</span></code> part. It leaves <code class="docutils literal notranslate"><span class="pre">42</span></code> out, so the new list has three
+elements. In the second, <code class="docutils literal notranslate"><span class="pre">score</span> <span class="pre">if</span> <span class="pre">score</span> <span class="pre">&gt;=</span> <span class="pre">60</span> <span class="pre">else</span> <span class="pre">0</span></code> is a conditional expression before the <code class="docutils literal notranslate"><span class="pre">for</span></code> part. It
+gives each element a value, so the new list has four elements, with <code class="docutils literal notranslate"><span class="pre">0</span></code> in place of <code class="docutils literal notranslate"><span class="pre">42</span></code>. The last line shows
+that the comprehensions did not change <code class="docutils literal notranslate"><span class="pre">scores</span></code>.</p>
+</div>
+</section>
+<section id="question-7-medium-write-a-function">
+<h3>Question 7 (medium): write a function<a class="headerlink" href="#question-7-medium-write-a-function" title="Link to this heading">#</a></h3>
+<p>Write a function called <code class="docutils literal notranslate"><span class="pre">long_words</span></code> that takes a list of strings <code class="docutils literal notranslate"><span class="pre">words</span></code> and a whole number <code class="docutils literal notranslate"><span class="pre">n</span></code>. It returns
+a new list with the words that have more than <code class="docutils literal notranslate"><span class="pre">n</span></code> letters, in the same order. Write the body as one <code class="docutils literal notranslate"><span class="pre">return</span></code>
+statement with a list comprehension.</p>
+<p>For example, <code class="docutils literal notranslate"><span class="pre">long_words(['apple',</span> <span class="pre">'fig',</span> <span class="pre">'banana',</span> <span class="pre">'kiwi'],</span> <span class="pre">4)</span></code> returns <code class="docutils literal notranslate"><span class="pre">['apple',</span> <span class="pre">'banana']</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">long_words(['apple',</span> <span class="pre">'fig'],</span> <span class="pre">10)</span></code> returns <code class="docutils literal notranslate"><span class="pre">[]</span></code>.</p>
+<p>Start from this header (replace <code class="docutils literal notranslate"><span class="pre">...</span></code> with the body):</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">long_words</span><span class="p">(</span><span class="n">words</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+    <span class="o">...</span>
+</pre></div>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">long_words</span><span class="p">(</span><span class="n">words</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+    <span class="k">return</span> <span class="p">[</span><span class="n">word</span> <span class="k">for</span> <span class="n">word</span> <span class="ow">in</span> <span class="n">words</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">word</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">n</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>The expression is only <code class="docutils literal notranslate"><span class="pre">word</span></code>, because the new list gets the words themselves. When no word passes the
+condition, the comprehension makes an empty list.</p>
+</div>
+</section>
+<section id="question-8-medium-find-the-error">
+<h3>Question 8 (medium): find the error<a class="headerlink" href="#question-8-medium-find-the-error" title="Link to this heading">#</a></h3>
+<p>This code should make a list in which each score below 60 gets 5 more points, and the other scores stay the
+same. For the scores below, the result should be <code class="docutils literal notranslate"><span class="pre">[85,</span> <span class="pre">47,</span> <span class="pre">97,</span> <span class="pre">60]</span></code>. But Python reports a syntax error.
+Explain why, and fix the line.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">scores</span> <span class="o">=</span> <span class="p">[</span><span class="mi">85</span><span class="p">,</span> <span class="mi">42</span><span class="p">,</span> <span class="mi">97</span><span class="p">,</span> <span class="mi">60</span><span class="p">]</span>
+<span class="n">curved</span> <span class="o">=</span> <span class="p">[</span><span class="n">score</span> <span class="o">+</span> <span class="mi">5</span> <span class="k">for</span> <span class="n">score</span> <span class="ow">in</span> <span class="n">scores</span> <span class="k">if</span> <span class="n">score</span> <span class="o">&lt;</span> <span class="mi">60</span> <span class="k">else</span> <span class="n">score</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">curved</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer</p>
+<p>An <code class="docutils literal notranslate"><span class="pre">if</span></code> after the <code class="docutils literal notranslate"><span class="pre">for</span></code> part only decides which elements get a value in the new list. It cannot have an
+<code class="docutils literal notranslate"><span class="pre">else</span></code>.</p>
+<p>Here, every score needs a value in the new list, and the condition decides which value. That is the work of a
+conditional expression, which goes before the <code class="docutils literal notranslate"><span class="pre">for</span></code> part:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">scores</span> <span class="o">=</span> <span class="p">[</span><span class="mi">85</span><span class="p">,</span> <span class="mi">42</span><span class="p">,</span> <span class="mi">97</span><span class="p">,</span> <span class="mi">60</span><span class="p">]</span>
+<span class="n">curved</span> <span class="o">=</span> <span class="p">[</span><span class="n">score</span> <span class="o">+</span> <span class="mi">5</span> <span class="k">if</span> <span class="n">score</span> <span class="o">&lt;</span> <span class="mi">60</span> <span class="k">else</span> <span class="n">score</span> <span class="k">for</span> <span class="n">score</span> <span class="ow">in</span> <span class="n">scores</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">curved</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>This displays <code class="docutils literal notranslate"><span class="pre">[85,</span> <span class="pre">47,</span> <span class="pre">97,</span> <span class="pre">60]</span></code>. If you only delete <code class="docutils literal notranslate"><span class="pre">else</span> <span class="pre">score</span></code> from the first version, the code runs, but
+the result is <code class="docutils literal notranslate"><span class="pre">[47]</span></code>: the list has only the scores below 60.</p>
+</div>
+</section>
+<section id="question-9-medium-what-is-displayed">
+<h3>Question 9 (medium): what is displayed?<a class="headerlink" href="#question-9-medium-what-is-displayed" title="Link to this heading">#</a></h3>
+<p>Predict what this code displays. Then run the cell to check (on the website, click <strong>Show code cell output</strong>).</p>
+<div class="cell tag_hide-output docutils container">
+<div class="cell_input above-output-prompt docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">rows</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'A'</span><span class="p">,</span> <span class="s1">'B'</span><span class="p">]</span>
+<span class="n">seats</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'10'</span><span class="p">,</span> <span class="s1">'20'</span><span class="p">,</span> <span class="s1">'30'</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">([</span><span class="n">row</span> <span class="o">+</span> <span class="n">seat</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">rows</span> <span class="k">for</span> <span class="n">seat</span> <span class="ow">in</span> <span class="n">seats</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<details class="admonition hide below-input">
+<summary aria-label="Toggle hidden content">
+<p class="collapsed admonition-title">Show code cell output</p>
+<p class="expanded admonition-title">Hide code cell output</p>
+</summary>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>['A10', 'A20', 'A30', 'B10', 'B20', 'B30']
+</pre></div>
+</div>
+</div>
+</details>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>['A10', 'A20', 'A30', 'B10', 'B20', 'B30']
+</pre></div>
+</div>
+<p>The first <code class="docutils literal notranslate"><span class="pre">for</span></code> part is the outer loop, and the second is the inner loop. For the row <code class="docutils literal notranslate"><span class="pre">'A'</span></code>, the inner loop
+goes through all three seats. Then the same happens for the row <code class="docutils literal notranslate"><span class="pre">'B'</span></code>. The new list has 2 times 3 elements.</p>
+</div>
+</section>
+<section id="question-10-hard-write-a-function">
+<h3>Question 10 (hard): write a function<a class="headerlink" href="#question-10-hard-write-a-function" title="Link to this heading">#</a></h3>
+<p>Write a function called <code class="docutils literal notranslate"><span class="pre">initials</span></code> that takes a string with a person’s names, with a space between them. It
+returns the first letter of each name as a capital letter, with a period after each letter. Use a list
+comprehension and the string method <code class="docutils literal notranslate"><span class="pre">join</span></code>.</p>
+<p>For example, <code class="docutils literal notranslate"><span class="pre">initials('ada</span> <span class="pre">lovelace')</span></code> returns <code class="docutils literal notranslate"><span class="pre">'A.L.'</span></code>, and <code class="docutils literal notranslate"><span class="pre">initials('grace</span> <span class="pre">brewster</span> <span class="pre">hopper')</span></code> returns
+<code class="docutils literal notranslate"><span class="pre">'G.B.H.'</span></code>.</p>
+<p>Start from this header (replace <code class="docutils literal notranslate"><span class="pre">...</span></code> with the body):</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">initials</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
+    <span class="o">...</span>
+</pre></div>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">initials</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
+    <span class="k">return</span> <span class="s1">''</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="n">word</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span> <span class="o">+</span> <span class="s1">'.'</span> <span class="k">for</span> <span class="n">word</span> <span class="ow">in</span> <span class="n">name</span><span class="o">.</span><span class="n">split</span><span class="p">()])</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">name.split()</span></code> makes a list of the names. The comprehension makes a list with one string for each name, such
+as <code class="docutils literal notranslate"><span class="pre">'A.'</span></code>. <code class="docutils literal notranslate"><span class="pre">''.join</span></code> puts these strings together, with nothing between them.</p>
+</div>
+</section>
+<section id="question-11-hard-write-a-function">
+<h3>Question 11 (hard): write a function<a class="headerlink" href="#question-11-hard-write-a-function" title="Link to this heading">#</a></h3>
+<p>A table is a list of rows, and each row is a list with the same number of elements. Write a function called
+<code class="docutils literal notranslate"><span class="pre">column</span></code> that takes a table and an index, and returns a new list with the element at that index from each
+row. Write the body as one <code class="docutils literal notranslate"><span class="pre">return</span></code> statement with a list comprehension.</p>
+<p>For example, with <code class="docutils literal notranslate"><span class="pre">table</span> <span class="pre">=</span> <span class="pre">[[10,</span> <span class="pre">20,</span> <span class="pre">30],</span> <span class="pre">[40,</span> <span class="pre">50,</span> <span class="pre">60]]</span></code>, the call <code class="docutils literal notranslate"><span class="pre">column(table,</span> <span class="pre">0)</span></code> returns <code class="docutils literal notranslate"><span class="pre">[10,</span> <span class="pre">40]</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">column(table,</span> <span class="pre">2)</span></code> returns <code class="docutils literal notranslate"><span class="pre">[30,</span> <span class="pre">60]</span></code>.</p>
+<p>Start from this header (replace <code class="docutils literal notranslate"><span class="pre">...</span></code> with the body):</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">column</span><span class="p">(</span><span class="n">table</span><span class="p">,</span> <span class="n">index</span><span class="p">):</span>
+    <span class="o">...</span>
+</pre></div>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">column</span><span class="p">(</span><span class="n">table</span><span class="p">,</span> <span class="n">index</span><span class="p">):</span>
+    <span class="k">return</span> <span class="p">[</span><span class="n">row</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">table</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>The variable <code class="docutils literal notranslate"><span class="pre">row</span></code> refers to each row of the table, and each row is a list. The expression <code class="docutils literal notranslate"><span class="pre">row[index]</span></code> takes
+one element from that row.</p>
+</div>
+</section>
+<section id="question-12-hard-write-a-function">
+<h3>Question 12 (hard): write a function<a class="headerlink" href="#question-12-hard-write-a-function" title="Link to this heading">#</a></h3>
+<p>Write a function called <code class="docutils literal notranslate"><span class="pre">word_lengths</span></code> that takes a string <code class="docutils literal notranslate"><span class="pre">sentence</span></code>. It returns a dictionary that maps each
+word of the sentence to the number of its letters. Write the body as one <code class="docutils literal notranslate"><span class="pre">return</span></code> statement with a dictionary
+comprehension.</p>
+<p>For example, <code class="docutils literal notranslate"><span class="pre">word_lengths('the</span> <span class="pre">quick</span> <span class="pre">brown</span> <span class="pre">fox')</span></code> returns
+<code class="docutils literal notranslate"><span class="pre">{'the':</span> <span class="pre">3,</span> <span class="pre">'quick':</span> <span class="pre">5,</span> <span class="pre">'brown':</span> <span class="pre">5,</span> <span class="pre">'fox':</span> <span class="pre">3}</span></code>, and <code class="docutils literal notranslate"><span class="pre">word_lengths('')</span></code> returns <code class="docutils literal notranslate"><span class="pre">{}</span></code>.</p>
+<p>Start from this header (replace <code class="docutils literal notranslate"><span class="pre">...</span></code> with the body):</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">word_lengths</span><span class="p">(</span><span class="n">sentence</span><span class="p">):</span>
+    <span class="o">...</span>
+</pre></div>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">word_lengths</span><span class="p">(</span><span class="n">sentence</span><span class="p">):</span>
+    <span class="k">return</span> <span class="p">{</span><span class="n">word</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">word</span><span class="p">)</span> <span class="k">for</span> <span class="n">word</span> <span class="ow">in</span> <span class="n">sentence</span><span class="o">.</span><span class="n">split</span><span class="p">()}</span>
+</pre></div>
+</div>
+<p>The braces and the colon make a dictionary. Each word is a key, and its length is the value. For an empty
+string, <code class="docutils literal notranslate"><span class="pre">split</span></code> returns an empty list, so the result is an empty dictionary.</p>
+<p>If a word is in the sentence twice, the dictionary has it once: a dictionary has each key only once.</p>
+</div>
+</section>
+</section>
+<section id="credits">
+<h2>Credits<a class="headerlink" href="#credits" title="Link to this heading">#</a></h2>
+<p><em>Additional material by Prof. Y. Rosenthal, for</em> <a class="reference external" href="https://allendowney.github.io/ThinkPython/index.html">Think Python: 3rd Edition</a> <em>by Allen B. Downey.</em>
+<em>Text license:</em> <a class="reference external" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International</a></p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./yr"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="extra_machine_learning.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">yr-21. Machine Learning</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../blank.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Blank Notebooks</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-loop-that-builds-a-list">A loop that builds a list</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-list-comprehension">The list comprehension</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#any-expression-any-iterable">Any expression, any iterable</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-condition-keep-only-some-elements">A condition: keep only some elements</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#choose-between-two-values-if-and-else-in-the-expression">Choose between two values: if and else in the expression</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-variable-belongs-to-the-comprehension">The variable belongs to the comprehension</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-comprehension-as-an-argument">A comprehension as an argument</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#two-for-parts-nested-loops">Two for parts: nested loops</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dictionary-comprehensions">Dictionary comprehensions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#when-to-use-a-loop">When to use a loop</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#practice-questions">Practice questions</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-1-very-easy-what-is-displayed">Question 1 (very easy): what is displayed?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-2-easy-what-is-displayed">Question 2 (easy): what is displayed?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-3-easy-write-a-comprehension">Question 3 (easy): write a comprehension</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-4-easy-what-is-displayed">Question 4 (easy): what is displayed?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-5-medium-write-the-loop">Question 5 (medium): write the loop</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-6-medium-what-is-displayed">Question 6 (medium): what is displayed?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-7-medium-write-a-function">Question 7 (medium): write a function</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-8-medium-find-the-error">Question 8 (medium): find the error</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-9-medium-what-is-displayed">Question 9 (medium): what is displayed?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-10-hard-write-a-function">Question 10 (hard): write a function</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-11-hard-write-a-function">Question 11 (hard): write a function</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-12-hard-write-a-function">Question 12 (hard): write a function</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#credits">Credits</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Allen B. Downey
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  <div style="text-align: left;">
+  <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+    <img alt="Creative Commons License" style="border-width:0"
+         src="https://i.creativecommons.org/l/by-nc-sa/4.0/88x31.png" />
+  </a>
+  <br />
+  This work is licensed under a
+  <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+    Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License
+  </a>.
+</div>
+
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
