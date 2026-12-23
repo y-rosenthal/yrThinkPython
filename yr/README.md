@@ -19,8 +19,8 @@ yr/
   NAME.md                  a page of the course without code (an introduction, a note)
   extra_NAME.ipynb         a chapter of the course in the part "Additional material", after the last chapter of
   extra_NAME.md            the book: a topic that belongs to no chapter of Downey's book ("Chapters of the course")
-  NAME_SOMETHING.md        a page of a hidden part of the book; the website shows the part only with
-                           ?show=NAME in the address (none now: "A hidden part of the book")
+  NAME_SOMETHING.md        a page of a hidden part of the book (fall2026_midterm.md: the fall 2026 midterm);
+                           the website shows the part only with ?show=NAME in the address
   tiny_book.txt            a small "book" of 4 lines that 9b reads; the website serves it (html_extra_path)
   yrdiagram.py             draws state diagrams (variables and the objects they refer to) for 8b, 9b, 10b, 11d
   plans/                   design notes (runall-collapsible-answers.md: the review-page format)
@@ -195,15 +195,16 @@ these chapters in the part "Additional material", after the last chapter of the 
 
 A part of the book can be on the website before the students know that it exists, for example the pages of one
 semester (a test with its answers). The part is in the book, but the website shows it only when the address of
-a page ends with `?show=NAME`. The first hidden part was `fall2026` (the part "Fall 2026": the midterm of
+a page ends with `?show=NAME`. The first hidden part is `fall2026` (the part "Fall 2026": the midterm of
 fall 2026, one page for each version of the test).
 
-**Not in use now.** On 2026-11-18 Prof. Rosenthal had the part `fall2026` taken out of the website and out of
-the files of this repository. He saw the part on the live website without `?show=fall2026`, and he does not
-trust this way of hiding. The cause was not found on that day. `YR_HIDDEN_PARTS` is empty, and the book has no
-hidden part. Do not make a hidden part, and do not put the midterm pages back, until he decides how to hide a
-part. The script that he keeps with the test writes the pages and their files again, when he wants them.
-The steps below say how the part was made; they stay here for his decision.
+**History of the part `fall2026`.** It was published on 2026-11-16. On 2026-11-18 Prof. Rosenthal saw the part
+on the live website without `?show=fall2026`, and had it taken out of the website and out of the files. The
+cause was not found on that day. On 2026-12-23 he decided to put it back, hidden ("Back on the website,
+hidden"). The script changed on that day: until then it remembered `?show=NAME` in the browser tab
+(`sessionStorage`), so a tab that had opened the part once kept showing it at an address without `?show=NAME`.
+A browser also copies that memory to a duplicate of the tab, and restores it with the tab after a restart. This
+is the probable cause of what he saw; it was not proved. Now the address alone decides.
 
 **Make a hidden part.**
 
@@ -228,7 +229,7 @@ The steps below say how the part was made; they stay here for his decision.
    a file with ``{download}`the words of the link <../_static/NAME/file.pdf>` ``. These files are not hidden: a
    person who knows the address of a file can open it.
 7. Build with `--clean`, and test in a browser with a web server (`python3 -m http.server` in
-   `jb/_build/html`; the script needs `http`, not a file): the three cases below.
+   `jb/_build/html`; the script needs `http`, not a file): the cases below.
 
 **What a reader sees.**
 
@@ -236,9 +237,11 @@ The steps below say how the part was made; they stay here for his decision.
   of the part shows only "This page is not available."
 - With `?show=NAME` at the end of the address of any page of the book (for example
   `https://y-rosenthal.github.io/yrThinkPython/?show=fall2026`): the part is in the menu, and its pages show. A
-  line at the top of each of its pages says that the page is hidden. The browser tab keeps showing the part,
-  and the links of the book carry `?show=NAME` to the next page. Several parts: `?show=NAME1,NAME2`.
-- With `?show=none`: the tab hides the part again.
+  line at the top of each of its pages says that the page is hidden. The links of the book on that page carry
+  `?show=NAME` to the next page. Several parts: `?show=NAME1,NAME2`.
+- The address alone decides. The script does not remember `?show=NAME`: when the reader opens an address
+  without it (types the address, uses a bookmark, or follows a link from a search result), the part does not
+  show, also in a tab that showed it before.
 
 **What hiding does not do.** It does not protect the pages. Their text is in the HTML of the website (and in
 `_sources/` there), the menu entries are in the HTML of every page, and the files are in this public
