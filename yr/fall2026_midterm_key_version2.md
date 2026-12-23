@@ -1,11 +1,6 @@
----
-nosearch: true
-myst:
-  html_meta:
-    robots: noindex, nofollow
----
-
 # Fall 2026 midterm, version 2: answer key
+
+<!-- Meta Muse: visible to everyone (2026-12-23); a script regenerates this page. -->
 
 This is the answer sheet of **version 2** with the right answers filled in, in blue. The questions, and the steps that lead to each answer, are on the page [Fall 2026 midterm, version 2](fall2026_midterm_version2.md). The other version: [Fall 2026 midterm, version 1: answer key](fall2026_midterm_key_version1.md). The page [Fall 2026 midterm](fall2026_midterm.md) tells you how to find your version.
 

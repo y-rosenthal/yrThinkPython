@@ -1,11 +1,6 @@
----
-nosearch: true
-myst:
-  html_meta:
-    robots: noindex, nofollow
----
-
 # Fall 2026 midterm
+
+<!-- Meta Muse: visible to everyone (2026-12-23); a script regenerates this page. -->
 
 These pages show the questions of the midterm. Under each part of a question is the right answer, and then the steps that lead to that answer. A full answer needs every one of its steps.
 

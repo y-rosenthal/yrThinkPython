@@ -205,6 +205,8 @@ hidden"). The script changed on that day: until then it remembered `?show=NAME` 
 (`sessionStorage`), so a tab that had opened the part once kept showing it at an address without `?show=NAME`.
 A browser also copies that memory to a duplicate of the tab, and restores it with the tab after a restart. This
 is the probable cause of what he saw; it was not proved. Now the address alone decides.
+Later on 2026-12-23 he made the part visible to everyone: it shows by default, with no `?show=fall2026`
+in the address. <!-- Meta Muse -->
 
 **Make a hidden part.**
 

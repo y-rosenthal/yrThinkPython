@@ -127,11 +127,12 @@ These rules are for every collaborator and every coding agent (Claude Code, Code
   ("Question numbers between semesters"), and nothing that `review.sh sync` writes is typed by hand ("Adding a
   question"). `review.sh check` and `check_notebooks.py` must print `OK`.
 
-- The fall 2026 midterm is on the website as a hidden part: it shows only with `?show=fall2026` at the end of
-  the address (Prof. Rosenthal, 2026-12-23: "Back on the website, hidden"; he had it taken out on 2026-11-18).
-  Do not make the part visible to everyone, and do not take it out, unless he says so. A script that he keeps
-  with the test writes its pages (`yr/fall2026_*.md`, `jb/_static/fall2026/`): do not change them by hand. The
-  rules are in `yr/README.md`, "A hidden part of the book".
+- The fall 2026 midterm is on the website as a visible part: it shows by default, with no `?show=fall2026`
+  in the address (Prof. Rosenthal, 2026-12-23; earlier that day it was back on the website, hidden).
+  Do not hide the part, and do not take it out, unless he says so. A script that he keeps
+  with the test writes its pages (`yr/fall2026_*.md`, `jb/_static/fall2026/`): do not change them by hand;
+  the next run of the script writes them again. The rules are in `yr/README.md`, "A hidden part of the book".
+  <!-- Meta Muse -->
 
 ## Editorial notes and in-place edits from subjexts
 

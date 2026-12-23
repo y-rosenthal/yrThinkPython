@@ -1,11 +1,6 @@
----
-nosearch: true
-myst:
-  html_meta:
-    robots: noindex, nofollow
----
-
 # Fall 2026 midterm, version 2
+
+<!-- Meta Muse: visible to everyone (2026-12-23); a script regenerates this page. -->
 
 This is **version 2** of the midterm: question 1 starts with `a = 5`. The other version is on the page [Fall 2026 midterm, version 1](fall2026_midterm_version1.md). The page [Fall 2026 midterm](fall2026_midterm.md) tells you how to find your version. All the right answers on one sheet: [Fall 2026 midterm, version 2: answer key](fall2026_midterm_key_version2.md).
 

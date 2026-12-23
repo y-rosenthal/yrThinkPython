@@ -106,8 +106,7 @@ parts:
 - caption: End Matter
   chapters:
   - file: blank
-# A hidden part: the website shows it only when the address has ?show=fall2026 (yr/README.md, "A hidden part
-# of the book"; jb/_static/yr.js, YR_HIDDEN_PARTS). Its pages are yr/fall2026_*.md.
+# Meta Muse: the Fall 2026 part is visible to everyone (2026-12-23).
 - caption: Fall 2026
   chapters:
   - file: yr/fall2026_midterm

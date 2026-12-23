@@ -11,7 +11,7 @@
 // whose address has no ?show=NAME never shows the part. This hides the part from a reader of the website. It
 // does not protect it: the text is in the HTML of the pages and in the repository.
 // To make a part visible to everyone: yr/README.md, "A hidden part of the book".
-const YR_HIDDEN_PARTS = ['fall2026'];
+const YR_HIDDEN_PARTS = [];  // Meta Muse: Fall 2026 is visible to everyone (2026-12-23)
 (() => {
   try { sessionStorage.removeItem('yr-show'); } catch (e) { /* no storage */ }  // what the script stored until 2026-12-23
   const param = new URLSearchParams(location.search).get('show') || '';
