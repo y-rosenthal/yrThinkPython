@@ -5,23 +5,17 @@
 // Hidden parts of the book (yr/README.md, "A hidden part of the book"). A part whose name is in YR_HIDDEN_PARTS
 // is in the book, but a reader does not see it: the menu, the "next" and "previous" links and every other link
 // do not show its pages, and a page of the part shows "This page is not available." The pages of the part NAME
-// are yr/NAME_*.md. The part shows when the address of any page of the book ends with ?show=NAME (several
-// names: ?show=NAME1,NAME2). The browser tab then keeps showing it, and the links of the book carry ?show=NAME
-// to the next page. ?show=none hides the part again. This hides the part from a reader of the website. It does
-// not protect it: the text is in the HTML of the pages and in the repository.
+// are yr/NAME_*.md. The part shows only on a page whose address ends with ?show=NAME (several names:
+// ?show=NAME1,NAME2), and the links of the book on that page carry ?show=NAME to the next page. The address
+// alone decides: the script does not remember ?show=NAME in the browser tab (it did until 2026-12-23), so a page
+// whose address has no ?show=NAME never shows the part. This hides the part from a reader of the website. It
+// does not protect it: the text is in the HTML of the pages and in the repository.
 // To make a part visible to everyone: yr/README.md, "A hidden part of the book".
-// No part is hidden now. Do not add a name here before you read yr/README.md, "A hidden part of the book".
-const YR_HIDDEN_PARTS = [];
+const YR_HIDDEN_PARTS = ['fall2026'];
 (() => {
-  const KEY = 'yr-show';
-  let shown = [];
-  try { shown = (sessionStorage.getItem(KEY) || '').split(',').filter(Boolean); } catch (e) { /* no storage */ }
-  const param = new URLSearchParams(location.search).get('show');
-  if (param !== null) {  // the address decides: ?show=NAME shows, ?show=none (or any other value) hides
-    shown = param.split(',').map((name) => name.trim()).filter((name) => YR_HIDDEN_PARTS.includes(name));
-    try { sessionStorage.setItem(KEY, shown.join(',')); } catch (e) { /* no storage: this page only */ }
-  }
-  shown = shown.filter((name) => YR_HIDDEN_PARTS.includes(name));
+  try { sessionStorage.removeItem('yr-show'); } catch (e) { /* no storage */ }  // what the script stored until 2026-12-23
+  const param = new URLSearchParams(location.search).get('show') || '';
+  const shown = param.split(',').map((name) => name.trim()).filter((name) => YR_HIDDEN_PARTS.includes(name));
   const hidden = YR_HIDDEN_PARTS.filter((name) => !shown.includes(name));
   const partOfPage = YR_HIDDEN_PARTS.find((name) => new RegExp('/' + name + '_[^/]*$').test(location.pathname));
   const blocked = partOfPage !== undefined && hidden.includes(partOfPage);
@@ -86,7 +80,7 @@ const YR_HIDDEN_PARTS = [];
         const note = document.createElement('p');
         note.className = 'yr-hidden-note';
         note.textContent = 'A hidden page: readers of the website do not see it. It shows because the address ' +
-          'had ?show=' + partOfPage + '. To hide it again in this tab, add ?show=none to the address.';
+          'has ?show=' + partOfPage + '. Without that at the end of the address, the page is not available.';
         title.before(note);
       }
     }
