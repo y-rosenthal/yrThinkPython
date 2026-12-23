@@ -1,0 +1,1386 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="Fall 2026 midterm, version 1" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://y-rosenthal.github.io/yrThinkPython/yr/fall2026_midterm_version1.html" />
+<meta property="og:site_name" content="Think Python, 3rd edition" />
+<meta property="og:description" content="This is version 1 of the midterm: question 1 starts with a = 7. The other version is on the page Fall 2026 midterm, version 2. The page Fall 2026 midterm tells you how to find your version. All the..." />
+<meta property="og:image" content="https://raw.githubusercontent.com/AllenDowney/ThinkPython/v3/think_python_3e.jpg" />
+<meta property="og:image:alt" content="Cover of Think Python, 3rd edition, by Allen B. Downey" />
+
+    <title>Fall 2026 midterm, version 1 &#8212; Think Python</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/yr.css?v=5c97bb60" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'yr/fall2026_midterm_version1';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script data-package="y-rosenthal/thinkpython" defer="defer" src="https://subjexts.github.io/overlay/v1/yrS4.js"></script>
+    <script src="../_static/yr.js?v=333a7459"></script>
+    <link rel="canonical" href="https://y-rosenthal.github.io/yrThinkPython/yr/fall2026_midterm_version1.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Fall 2026 midterm, version 2" href="fall2026_midterm_version2.html" />
+    <link rel="prev" title="Fall 2026 midterm" href="fall2026_midterm.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Think Python</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../index.html">
+                    Think Python, 3rd edition
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Table of contents by label</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../subjexts-labels.html">Table of contents by label</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Front Matter</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../chap00.html">Preface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="prof_r_intro.html">A Note From Prof. Rosenthal</a></li>
+<li class="toctree-l1"><a class="reference internal" href="prof_r_thonny.html">Another Note From Prof. Rosenthal: Using Thonny</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Chapters</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../chap01.html">1. Programming as a way of thinking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chap02.html">2. Variables and Statements</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="chap02_review.html">2b. Review: Variables and Statements</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../chap03.html">3. Functions</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="chap03_additions.html">3b. Additions: The Three Forms of range</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chap03_additions_for.html">3c. Additions: More About for Loops</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chap03_review.html">3d. Review: Functions</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../chap04.html">4. Functions and Interfaces</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="chap04_review.html">4b. Review: Functions and Interfaces</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../chap05.html">5. Conditionals and Recursion</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="chap05_review.html">5b. Review: Conditionals and Recursion</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../chap06.html">6. Return Values</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="chap06_review.html">6b. Review: Return Values</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../chap07.html">7. Iteration and Search</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="chap07_additions_data.html">7b. Additions: How a Computer Stores Data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chap07_additions.html">7c. Additions: File Paths and for Loops</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chap07_review.html">7d. Review: Iteration and Search</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chap07_more_review.html">7e. Review: Loops with Decisions</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../chap08.html">8. Strings and Regular Expressions</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="chap08_additions.html">8b. Additions: String Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chap08_review.html">8c. Review: Strings and Regular Expressions</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../chap09.html">9. Lists</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="chap09_additions_iterables.html">9b. Additions: Iterables, and Changing a List in a Loop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chap09_additions.html">9c. Additions: Nested Loops</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chap09_review.html">9d. Review: Lists</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chap09_more_review.html">9e. Review: Sentences, Nested Loops and Tables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chap09_palindromes.html">9f. Review: Palindromes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chap09_practice.html">9g. Review: Practice Programs</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../chap10.html">10. Dictionaries</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="chap10_additions.html">10b. Additions: More About Dictionaries</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chap10_review.html">10c. Review: Dictionaries</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../chap11.html">11. Tuples</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="chap11_additions.html">11b. Additions: While Loops</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chap11_additions_debugger.html">11c. Additions: The Thonny Debugger</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chap11_additions_tuples.html">11d. Additions: Tuples Are Immutable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chap11_review.html">11e. Review: Tuples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chap11_tictactoe.html">11f. Review: A Tic-Tac-Toe Game</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chap11_othello.html">11g. Review: An Othello Game</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../chap12.html">12. Text Analysis and Generation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chap13.html">13. Files and Databases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chap14.html">14. Classes and Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chap15.html">15. Classes and Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chap16.html">16. Classes and Objects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chap17.html">17. Inheritance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chap18.html">18. Python Extras</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chap19.html">19. Final thoughts</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Additional material</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="extra_exceptions.html">yr-20. Exceptions: try and except</a></li>
+<li class="toctree-l1"><a class="reference internal" href="extra_machine_learning.html">yr-21. Machine Learning</a></li>
+<li class="toctree-l1"><a class="reference internal" href="extra_list_comprehensions.html">yr-22. List Comprehensions</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">End Matter</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../blank.html">Blank Notebooks</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Fall 2026</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="fall2026_midterm.html">Fall 2026 midterm</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Fall 2026 midterm, version 1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fall2026_midterm_version2.html">Fall 2026 midterm, version 2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fall2026_midterm_key_version1.html">Fall 2026 midterm, version 1: answer key</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fall2026_midterm_key_version2.html">Fall 2026 midterm, version 2: answer key</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/y-rosenthal/yrThinkPython" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/yr/fall2026_midterm_version1.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Fall 2026 midterm, version 1</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-i-what-does-the-code-display">Part I: what does the code display?</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-1">Question 1</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-2">Question 2</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-3">Question 3</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-4">Question 4</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-5">Question 5</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-6">Question 6</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-7">Question 7</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-8">Question 8</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-9">Question 9</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-10">Question 10</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-11">Question 11</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-12">Question 12</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-13">Question 13</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-14">Question 14</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-15">Question 15</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-16">Question 16</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-ii-write-2-of-these-3-functions">Part II: write 2 of these 3 functions</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-17">Question 17</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-18">Question 18</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-19">Question 19</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="fall-2026-midterm-version-1">
+<h1>Fall 2026 midterm, version 1<a class="headerlink" href="#fall-2026-midterm-version-1" title="Link to this heading">#</a></h1>
+<!-- Meta Muse: visible to everyone (2026-12-23); a script regenerates this page. -->
+<p>This is <strong>version 1</strong> of the midterm: question 1 starts with <code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">=</span> <span class="pre">7</span></code>. The other version is on the page <a class="reference internal" href="fall2026_midterm_version2.html"><span class="std std-doc">Fall 2026 midterm, version 2</span></a>. The page <a class="reference internal" href="fall2026_midterm.html"><span class="std std-doc">Fall 2026 midterm</span></a> tells you how to find your version. All the right answers on one sheet: <a class="reference internal" href="fall2026_midterm_key_version1.html"><span class="std std-doc">Fall 2026 midterm, version 1: answer key</span></a>.</p>
+<p>Under each part is the right answer, and then the steps that lead to it. A full answer needs every one of its steps.</p>
+<section id="part-i-what-does-the-code-display">
+<h2>Part I: what does the code display?<a class="headerlink" href="#part-i-what-does-the-code-display" title="Link to this heading">#</a></h2>
+<p>These were the instructions: write all answers on the answer sheet. If a part displays nothing, write the word <code class="docutils literal notranslate"><span class="pre">nothing</span></code>.</p>
+<section id="question-1">
+<h3>Question 1<a class="headerlink" href="#question-1" title="Link to this heading">#</a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">a</span> <span class="o">=</span> <span class="mi">7</span>
+<span class="n">b</span> <span class="o">=</span> <span class="mi">2</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">a</span> <span class="o">/</span> <span class="n">b</span><span class="p">)</span>              <span class="c1"># part a</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">a</span> <span class="o">//</span> <span class="n">b</span><span class="p">,</span> <span class="n">a</span> <span class="o">%</span> <span class="n">b</span><span class="p">)</span>      <span class="c1"># part b</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">a</span> <span class="o">+</span> <span class="n">b</span> <span class="o">*</span> <span class="mi">3</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>     <span class="c1"># part c</span>
+<span class="n">s</span> <span class="o">=</span> <span class="s1">'12'</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">s</span> <span class="o">*</span> <span class="n">b</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="o">*</span> <span class="n">b</span><span class="p">)</span>  <span class="c1"># part d</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">s</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">b</span><span class="p">))</span>         <span class="c1"># part e</span>
+</pre></div>
+</div>
+<p><strong>Part a.</strong> Answer: <code class="docutils literal notranslate"><span class="pre">3.5</span></code></p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">/</span></code> is true division and keeps the fraction: <code class="docutils literal notranslate"><span class="pre">7</span> <span class="pre">/</span> <span class="pre">2</span> <span class="pre">=</span> <span class="pre">3.5</span></code> (a float)</p></li>
+</ol>
+<p><strong>Part b.</strong> Answer: <code class="docutils literal notranslate"><span class="pre">3</span> <span class="pre">1</span></code></p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">//</span></code> is floor division: <code class="docutils literal notranslate"><span class="pre">7</span> <span class="pre">//</span> <span class="pre">2</span> <span class="pre">=</span> <span class="pre">3</span></code>, a whole number (the fraction is dropped, not rounded up; displayed 3, not 3.0)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">%</span></code> is the remainder: <code class="docutils literal notranslate"><span class="pre">7</span> <span class="pre">%</span> <span class="pre">2</span> <span class="pre">=</span> <span class="pre">1</span></code></p></li>
+</ol>
+<p><strong>Part c.</strong> Answer: <code class="docutils literal notranslate"><span class="pre">25</span></code></p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">**</span></code> is a power: <code class="docutils literal notranslate"><span class="pre">3</span> <span class="pre">**</span> <span class="pre">2</span> <span class="pre">=</span> <span class="pre">9</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">**</span></code> is done before <code class="docutils literal notranslate"><span class="pre">*</span></code>: <code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">*</span> <span class="pre">9</span> <span class="pre">=</span> <span class="pre">18</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">*</span></code> is done before <code class="docutils literal notranslate"><span class="pre">+</span></code>: <code class="docutils literal notranslate"><span class="pre">7</span> <span class="pre">+</span> <span class="pre">18</span> <span class="pre">=</span> <span class="pre">25</span></code></p></li>
+</ol>
+<p><strong>Part d.</strong> Answer: <code class="docutils literal notranslate"><span class="pre">1212</span> <span class="pre">24</span></code></p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">s</span></code> is a string, so <code class="docutils literal notranslate"><span class="pre">s</span> <span class="pre">*</span> <span class="pre">b</span></code> repeats it; it is not arithmetic</p></li>
+<li><p>The result is one string, <code class="docutils literal notranslate"><span class="pre">'12'</span></code> twice with nothing between: 1212</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">int(s)</span></code> is the number 12, so <code class="docutils literal notranslate"><span class="pre">int(s)</span> <span class="pre">*</span> <span class="pre">b</span></code> is arithmetic: 24</p></li>
+</ol>
+<p><strong>Part e.</strong> Answer: <code class="docutils literal notranslate"><span class="pre">122</span></code></p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">str(b)</span></code> turns the number 2 into the string <code class="docutils literal notranslate"><span class="pre">'2'</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">+</span></code> between two strings joins them; it does not add</p></li>
+<li><p>The result is one string with nothing between the pieces: 122</p></li>
+</ol>
+</section>
+<section id="question-2">
+<h3>Question 2<a class="headerlink" href="#question-2" title="Link to this heading">#</a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">g</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">h</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">g</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">*</span> <span class="mi">2</span>
+
+<span class="n">a</span> <span class="o">=</span> <span class="n">f</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>        <span class="c1"># part a</span>
+<span class="n">b</span> <span class="o">=</span> <span class="n">g</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>        <span class="c1"># part b</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>        <span class="c1"># part c</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">b</span><span class="p">)</span>        <span class="c1"># part d</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">h</span><span class="p">(</span><span class="n">g</span><span class="p">(</span><span class="n">b</span><span class="p">)))</span>  <span class="c1"># part e</span>
+</pre></div>
+</div>
+<p><strong>Part a.</strong> Answer: <code class="docutils literal notranslate"><span class="pre">6</span></code></p>
+<ol class="arabic simple">
+<li><p>The call <code class="docutils literal notranslate"><span class="pre">f(5)</span></code> runs when the line <code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">=</span> <span class="pre">f(5)</span></code> runs, although it is on the right of <code class="docutils literal notranslate"><span class="pre">=</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">f</span></code> displays <code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">+</span> <span class="pre">1</span></code> with print: 6</p></li>
+</ol>
+<p><strong>Part b.</strong> Answer: <code class="docutils literal notranslate"><span class="pre">nothing</span></code> (this line displays nothing, so the answer is the word <code class="docutils literal notranslate"><span class="pre">nothing</span></code>)</p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">g(5)</span></code> computes <code class="docutils literal notranslate"><span class="pre">5</span> <span class="pre">+</span> <span class="pre">1</span> <span class="pre">=</span> <span class="pre">6</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">g</span></code> returns it and does not print: the line displays nothing</p></li>
+</ol>
+<p><strong>Part c.</strong> Answer: <code class="docutils literal notranslate"><span class="pre">None</span></code></p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">f</span></code> has no return, so the call gave <code class="docutils literal notranslate"><span class="pre">None</span></code> and a is <code class="docutils literal notranslate"><span class="pre">None</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">print(a)</span></code> displays the value of a: <code class="docutils literal notranslate"><span class="pre">None</span></code></p></li>
+</ol>
+<p><strong>Part d.</strong> Answer: <code class="docutils literal notranslate"><span class="pre">6</span></code></p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">g(5)</span></code> returned 6, and b holds it</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">print(b)</span></code> displays the value: 6</p></li>
+</ol>
+<p><strong>Part e.</strong> Answer: <code class="docutils literal notranslate"><span class="pre">16</span></code></p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">b</span></code> is 6</p></li>
+<li><p>The inner call first: <code class="docutils literal notranslate"><span class="pre">g(6)</span> <span class="pre">=</span> <span class="pre">7</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">h(7)</span></code> calls g again: <code class="docutils literal notranslate"><span class="pre">g(7)</span> <span class="pre">=</span> <span class="pre">8</span></code></p></li>
+<li><p>And doubles it: 16</p></li>
+</ol>
+</section>
+<section id="question-3">
+<h3>Question 3<a class="headerlink" href="#question-3" title="Link to this heading">#</a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">x</span> <span class="o">+</span> <span class="n">y</span>
+    <span class="n">y</span> <span class="o">=</span> <span class="n">x</span> <span class="o">*</span> <span class="mi">2</span>
+    <span class="k">return</span> <span class="n">y</span>
+
+<span class="n">x</span> <span class="o">=</span> <span class="mi">3</span>
+<span class="n">y</span> <span class="o">=</span> <span class="mi">4</span>
+<span class="n">z</span> <span class="o">=</span> <span class="n">f</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">)</span>  <span class="c1"># part a</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">f</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>        <span class="c1"># part b</span>
+</pre></div>
+</div>
+<p><strong>Part a.</strong> Answer: <code class="docutils literal notranslate"><span class="pre">3</span> <span class="pre">4</span> <span class="pre">14</span></code></p>
+<ol class="arabic simple">
+<li><p>The x inside f is local: the x outside is still 3</p></li>
+<li><p>The same for y: still 4</p></li>
+<li><p>Inside f, <code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">=</span> <span class="pre">x</span> <span class="pre">+</span> <span class="pre">y</span> <span class="pre">=</span> <span class="pre">7</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">y</span> <span class="pre">=</span> <span class="pre">x</span> <span class="pre">*</span> <span class="pre">2</span></code> uses the new x: 14, which f returns to z</p></li>
+</ol>
+<p><strong>Part b.</strong> Answer: <code class="docutils literal notranslate"><span class="pre">12</span></code></p>
+<ol class="arabic simple">
+<li><p>Both parameters get the outer x, 3 (by position: the y inside f is 3, not the outer 4)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">=</span> <span class="pre">x</span> <span class="pre">+</span> <span class="pre">y</span> <span class="pre">=</span> <span class="pre">6</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">y</span> <span class="pre">=</span> <span class="pre">x</span> <span class="pre">*</span> <span class="pre">2</span> <span class="pre">=</span> <span class="pre">12</span></code> is returned</p></li>
+<li><p>The returned value is assigned to the outer x and displayed</p></li>
+</ol>
+</section>
+<section id="question-4">
+<h3>Question 4<a class="headerlink" href="#question-4" title="Link to this heading">#</a></h3>
+<p>Draw what the turtle draws. Write the length next to each line.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">jupyturtle</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+
+<span class="n">make_turtle</span><span class="p">()</span>
+<span class="n">forward</span><span class="p">(</span><span class="mi">40</span><span class="p">)</span>
+<span class="n">left</span><span class="p">(</span><span class="mi">90</span><span class="p">)</span>
+<span class="n">forward</span><span class="p">(</span><span class="mi">20</span><span class="p">)</span>
+<span class="n">penup</span><span class="p">()</span>
+<span class="n">forward</span><span class="p">(</span><span class="mi">20</span><span class="p">)</span>
+<span class="n">pendown</span><span class="p">()</span>
+<span class="n">right</span><span class="p">(</span><span class="mi">90</span><span class="p">)</span>
+<span class="n">forward</span><span class="p">(</span><span class="mi">40</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Answer:</strong></p>
+<div class="yr-turtle-answer">
+<svg xmlns="http://www.w3.org/2000/svg" width="308" height="188" viewBox="0 0 308 188" role="img" aria-label="The drawing of the turtle" style="max-width: 100%; color: inherit">
+<line x1="34" y1="154" x2="154" y2="154" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+<text x="94" y="174" text-anchor="middle" font-size="15" fill="currentColor">40</text>
+<line x1="154" y1="154" x2="154" y2="94" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+<text x="162" y="129" text-anchor="start" font-size="15" fill="currentColor">20</text>
+<line x1="154" y1="94" x2="154" y2="34" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 5" opacity="0.6" stroke-linecap="round"/>
+<text x="162" y="69" text-anchor="start" font-size="15" fill="currentColor" opacity="0.6">20</text>
+<line x1="154" y1="34" x2="274" y2="34" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+<text x="214" y="26" text-anchor="middle" font-size="15" fill="currentColor">40</text>
+<path d="M 20 148 L 32 154 L 20 160 Z" fill="currentColor"/>
+</svg>
+</div>
+<p>The turtle starts at the arrow and faces right. It draws a line of 40 to the right, then a line of 20 up, then a gap of 20 (the pen is up, so no line is drawn), still going up, then a line of 40 to the right. The dotted piece is the gap.</p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">forward(40)</span></code>: a line of 40 to the right (a new turtle faces right)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">left(90)</span></code>, <code class="docutils literal notranslate"><span class="pre">forward(20)</span></code>: a line of 20 up</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">penup</span></code>, <code class="docutils literal notranslate"><span class="pre">forward(20)</span></code>: a gap of 20, still going up</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pendown</span></code>, <code class="docutils literal notranslate"><span class="pre">right(90)</span></code>, <code class="docutils literal notranslate"><span class="pre">forward(40)</span></code>: a line of 40 to the right</p></li>
+</ol>
+</section>
+<section id="question-5">
+<h3>Question 5<a class="headerlink" href="#question-5" title="Link to this heading">#</a></h3>
+<p>Write everything that the code displays.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">n</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span>
+
+<span class="n">n</span> <span class="o">=</span> <span class="mi">15</span>
+<span class="k">if</span> <span class="n">n</span> <span class="o">&gt;</span> <span class="mi">10</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'one'</span><span class="p">)</span>
+<span class="k">if</span> <span class="n">n</span> <span class="o">&gt;</span> <span class="mi">5</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'two'</span><span class="p">)</span>
+<span class="k">elif</span> <span class="n">n</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'three'</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'four'</span><span class="p">)</span>
+<span class="k">if</span> <span class="n">f</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'five'</span><span class="p">)</span>
+<span class="k">elif</span> <span class="n">n</span> <span class="o">%</span> <span class="mi">10</span> <span class="o">==</span> <span class="mi">5</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'six'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'seven'</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Answer:</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>one
+two
+six
+seven
+</pre></div>
+</div>
+<ol class="arabic simple">
+<li><p>First if: <code class="docutils literal notranslate"><span class="pre">15</span> <span class="pre">&gt;</span> <span class="pre">10</span></code>, so one</p></li>
+<li><p>The second if starts a new chain; its first true branch only: <code class="docutils literal notranslate"><span class="pre">15</span> <span class="pre">&gt;</span> <span class="pre">5</span></code>, so two (not three)</p></li>
+<li><p>Third chain: <code class="docutils literal notranslate"><span class="pre">f(15)</span></code> is <code class="docutils literal notranslate"><span class="pre">False</span></code> (15 is odd), so the <code class="docutils literal notranslate"><span class="pre">elif</span></code> is tested: <code class="docutils literal notranslate"><span class="pre">15</span> <span class="pre">%</span> <span class="pre">10</span> <span class="pre">==</span> <span class="pre">5</span></code>, so six</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">print('seven')</span></code> is outside every if: always displayed</p></li>
+</ol>
+</section>
+<section id="question-6">
+<h3>Question 6<a class="headerlink" href="#question-6" title="Link to this heading">#</a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">a</span> <span class="o">&gt;</span> <span class="n">b</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">a</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s1">'P'</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s1">' '</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s1">'Q'</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s1">' '</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'R'</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s1">' '</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">b</span> <span class="o">&gt;</span> <span class="mi">10</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s1">'S'</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s1">' '</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">a</span> <span class="o">==</span> <span class="n">b</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s1">'T'</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s1">' '</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'U'</span><span class="p">)</span>
+
+<span class="n">f</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>    <span class="c1"># part a</span>
+<span class="n">f</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>    <span class="c1"># part b</span>
+<span class="n">f</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>    <span class="c1"># part c</span>
+<span class="n">f</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">12</span><span class="p">)</span>  <span class="c1"># part d</span>
+</pre></div>
+</div>
+<p><strong>Part a.</strong> Answer: <code class="docutils literal notranslate"><span class="pre">P</span> <span class="pre">R</span> <span class="pre">U</span></code></p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">6</span> <span class="pre">&gt;</span> <span class="pre">3</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code>: the if branch</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">6</span> <span class="pre">%</span> <span class="pre">2</span> <span class="pre">==</span> <span class="pre">0</span></code>: P (not Q)</p></li>
+<li><p>R is printed after the inner if/else, in the same branch</p></li>
+<li><p>U is outside every branch: printed on every call</p></li>
+</ol>
+<p><strong>Part b.</strong> Answer: <code class="docutils literal notranslate"><span class="pre">T</span> <span class="pre">U</span></code></p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">3</span> <span class="pre">&gt;</span> <span class="pre">3</span></code> is <code class="docutils literal notranslate"><span class="pre">False</span></code>: the else branch</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">3</span> <span class="pre">&gt;</span> <span class="pre">10</span></code> is <code class="docutils literal notranslate"><span class="pre">False</span></code>: no S</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">==</span> <span class="pre">b</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code>: T</p></li>
+<li><p>U is outside every branch: printed on every call</p></li>
+</ol>
+<p><strong>Part c.</strong> Answer: <code class="docutils literal notranslate"><span class="pre">U</span></code></p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">&gt;</span> <span class="pre">5</span></code> is <code class="docutils literal notranslate"><span class="pre">False</span></code>: the else branch</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">5</span> <span class="pre">&gt;</span> <span class="pre">10</span></code> is <code class="docutils literal notranslate"><span class="pre">False</span></code>: no S</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">==</span> <span class="pre">5</span></code> is <code class="docutils literal notranslate"><span class="pre">False</span></code>, and the chain has no else: nothing</p></li>
+<li><p>U is outside every branch: printed on every call</p></li>
+</ol>
+<p><strong>Part d.</strong> Answer: <code class="docutils literal notranslate"><span class="pre">S</span> <span class="pre">U</span></code></p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">12</span> <span class="pre">&gt;</span> <span class="pre">12</span></code> is <code class="docutils literal notranslate"><span class="pre">False</span></code>: the else branch</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">12</span> <span class="pre">&gt;</span> <span class="pre">10</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code>: S</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">elif</span></code> after a true if is skipped: no T</p></li>
+<li><p>U is outside every branch: printed on every call</p></li>
+</ol>
+</section>
+<section id="question-7">
+<h3>Question 7<a class="headerlink" href="#question-7" title="Link to this heading">#</a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">x</span> <span class="o">=</span> <span class="mi">4</span>
+<span class="n">y</span> <span class="o">=</span> <span class="mi">9</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">x</span> <span class="o">&gt;</span> <span class="mi">3</span> <span class="ow">and</span> <span class="n">y</span> <span class="o">&gt;</span> <span class="mi">3</span><span class="p">)</span>             <span class="c1"># part a</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">x</span> <span class="o">&lt;</span> <span class="mi">5</span> <span class="ow">and</span> <span class="p">(</span><span class="n">y</span> <span class="o">&lt;</span> <span class="mi">5</span> <span class="ow">or</span> <span class="n">x</span> <span class="o">&gt;</span> <span class="mi">8</span><span class="p">))</span>  <span class="c1"># part b</span>
+<span class="nb">print</span><span class="p">(</span><span class="ow">not</span> <span class="p">(</span><span class="n">x</span> <span class="o">&lt;</span> <span class="mi">5</span> <span class="ow">or</span> <span class="n">y</span> <span class="o">&gt;</span> <span class="mi">5</span><span class="p">))</span>        <span class="c1"># part c</span>
+<span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">x</span> <span class="o">==</span> <span class="mi">4</span> <span class="ow">and</span> <span class="n">y</span> <span class="o">==</span> <span class="mi">4</span><span class="p">):</span>        <span class="c1"># part d</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'yes'</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'no'</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Part a.</strong> Answer: <code class="docutils literal notranslate"><span class="pre">True</span></code></p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">4</span> <span class="pre">&gt;</span> <span class="pre">3</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">9</span> <span class="pre">&gt;</span> <span class="pre">3</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">True</span></code> and <code class="docutils literal notranslate"><span class="pre">True</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code></p></li>
+</ol>
+<p><strong>Part b.</strong> Answer: <code class="docutils literal notranslate"><span class="pre">False</span></code></p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">4</span> <span class="pre">&lt;</span> <span class="pre">5</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code></p></li>
+<li><p>The parentheses: <code class="docutils literal notranslate"><span class="pre">9</span> <span class="pre">&lt;</span> <span class="pre">5</span></code> or <code class="docutils literal notranslate"><span class="pre">4</span> <span class="pre">&gt;</span> <span class="pre">8</span></code> is <code class="docutils literal notranslate"><span class="pre">False</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">True</span></code> and <code class="docutils literal notranslate"><span class="pre">False</span></code> is <code class="docutils literal notranslate"><span class="pre">False</span></code></p></li>
+</ol>
+<p><strong>Part c.</strong> Answer: <code class="docutils literal notranslate"><span class="pre">False</span></code></p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">4</span> <span class="pre">&lt;</span> <span class="pre">5</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code>, <code class="docutils literal notranslate"><span class="pre">9</span> <span class="pre">&gt;</span> <span class="pre">5</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">True</span></code> or <code class="docutils literal notranslate"><span class="pre">True</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code></p></li>
+<li><p>Not <code class="docutils literal notranslate"><span class="pre">True</span></code> is <code class="docutils literal notranslate"><span class="pre">False</span></code></p></li>
+</ol>
+<p><strong>Part d.</strong> Answer: <code class="docutils literal notranslate"><span class="pre">yes</span></code></p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">==</span> <span class="pre">4</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code>, <code class="docutils literal notranslate"><span class="pre">y</span> <span class="pre">==</span> <span class="pre">4</span></code> is <code class="docutils literal notranslate"><span class="pre">False</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">True</span></code> and <code class="docutils literal notranslate"><span class="pre">False</span></code> is <code class="docutils literal notranslate"><span class="pre">False</span></code></p></li>
+<li><p>Not <code class="docutils literal notranslate"><span class="pre">False</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code>: the if branch displays yes</p></li>
+</ol>
+</section>
+<section id="question-8">
+<h3>Question 8<a class="headerlink" href="#question-8" title="Link to this heading">#</a></h3>
+<p>Write everything that the code displays.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">3</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s1">'-'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s1">' '</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s1">' '</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Answer:</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>2-5-8-
+5 3 1
+</pre></div>
+</div>
+<ol class="arabic simple">
+<li><p>The first loop’s values: <code class="docutils literal notranslate"><span class="pre">range(2,</span> <span class="pre">11,</span> <span class="pre">3)</span></code> is 2, 5, 8</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">end='-'</span></code> puts a <code class="docutils literal notranslate"><span class="pre">-</span></code> after every value, also the last one</p></li>
+<li><p>The values of a loop stay on one line (<code class="docutils literal notranslate"><span class="pre">end=</span></code> replaces the line break)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">print()</span></code> ends the line: the second loop is on a new line</p></li>
+<li><p>The second loop’s values: <code class="docutils literal notranslate"><span class="pre">range(5,</span> <span class="pre">0,</span> <span class="pre">-2)</span></code> is 5, 3, 1, with a space after each</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">range(3,</span> <span class="pre">3)</span></code> is empty: the third loop displays nothing</p></li>
+</ol>
+</section>
+<section id="question-9">
+<h3>Question 9<a class="headerlink" href="#question-9" title="Link to this heading">#</a></h3>
+<p>The file nums.txt has four lines: 1, 2, 3, 4 (one number on each line).</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">total</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="nb">open</span><span class="p">(</span><span class="s1">'nums.txt'</span><span class="p">):</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>
+    <span class="k">if</span> <span class="n">n</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">total</span> <span class="o">+=</span> <span class="n">n</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">total</span> <span class="o">-=</span> <span class="mi">1</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">total</span><span class="p">)</span>  <span class="c1"># parts a, b, c, d</span>
+</pre></div>
+</div>
+<p><strong>Part a.</strong> Answer: <code class="docutils literal notranslate"><span class="pre">-1</span></code></p>
+<ol class="arabic simple">
+<li><p>The loop takes the lines one at a time, and <code class="docutils literal notranslate"><span class="pre">print(total)</span></code> is inside it, so each pass displays one value. This is the first pass: <code class="docutils literal notranslate"><span class="pre">n</span></code> is <code class="docutils literal notranslate"><span class="pre">1</span></code>.</p></li>
+<li><p>The test picks the branch for this <code class="docutils literal notranslate"><span class="pre">n</span></code>: <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">%</span> <span class="pre">2</span> <span class="pre">==</span> <span class="pre">0</span></code> is <code class="docutils literal notranslate"><span class="pre">False</span></code>, so the <code class="docutils literal notranslate"><span class="pre">else</span></code> branch runs.</p></li>
+<li><p>The update of that branch: <code class="docutils literal notranslate"><span class="pre">total</span> <span class="pre">-=</span> <span class="pre">1</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">total</span></code> starts at <code class="docutils literal notranslate"><span class="pre">0</span></code>: <code class="docutils literal notranslate"><span class="pre">0</span> <span class="pre">-</span> <span class="pre">1</span></code> is <code class="docutils literal notranslate"><span class="pre">-1</span></code>.</p></li>
+</ol>
+<p><strong>Part b.</strong> Answer: <code class="docutils literal notranslate"><span class="pre">1</span></code></p>
+<ol class="arabic simple">
+<li><p>The loop takes the lines one at a time, and <code class="docutils literal notranslate"><span class="pre">print(total)</span></code> is inside it, so each pass displays one value. This is the second pass: <code class="docutils literal notranslate"><span class="pre">n</span></code> is <code class="docutils literal notranslate"><span class="pre">2</span></code>.</p></li>
+<li><p>The test picks the branch for this <code class="docutils literal notranslate"><span class="pre">n</span></code>: <code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">%</span> <span class="pre">2</span> <span class="pre">==</span> <span class="pre">0</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code>, so the <code class="docutils literal notranslate"><span class="pre">if</span></code> branch runs.</p></li>
+<li><p>The update of that branch: <code class="docutils literal notranslate"><span class="pre">total</span> <span class="pre">+=</span> <span class="pre">n</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">total</span></code> keeps its value from the pass before, <code class="docutils literal notranslate"><span class="pre">-1</span></code>: <code class="docutils literal notranslate"><span class="pre">-1</span> <span class="pre">+</span> <span class="pre">2</span></code> is <code class="docutils literal notranslate"><span class="pre">1</span></code>.</p></li>
+</ol>
+<p><strong>Part c.</strong> Answer: <code class="docutils literal notranslate"><span class="pre">0</span></code></p>
+<ol class="arabic simple">
+<li><p>The loop takes the lines one at a time, and <code class="docutils literal notranslate"><span class="pre">print(total)</span></code> is inside it, so each pass displays one value. This is the third pass: <code class="docutils literal notranslate"><span class="pre">n</span></code> is <code class="docutils literal notranslate"><span class="pre">3</span></code>.</p></li>
+<li><p>The test picks the branch for this <code class="docutils literal notranslate"><span class="pre">n</span></code>: <code class="docutils literal notranslate"><span class="pre">3</span> <span class="pre">%</span> <span class="pre">2</span> <span class="pre">==</span> <span class="pre">0</span></code> is <code class="docutils literal notranslate"><span class="pre">False</span></code>, so the <code class="docutils literal notranslate"><span class="pre">else</span></code> branch runs.</p></li>
+<li><p>The update of that branch: <code class="docutils literal notranslate"><span class="pre">total</span> <span class="pre">-=</span> <span class="pre">1</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">total</span></code> keeps its value from the pass before, <code class="docutils literal notranslate"><span class="pre">1</span></code>: <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">-</span> <span class="pre">1</span></code> is <code class="docutils literal notranslate"><span class="pre">0</span></code>.</p></li>
+</ol>
+<p><strong>Part d.</strong> Answer: <code class="docutils literal notranslate"><span class="pre">4</span></code></p>
+<ol class="arabic simple">
+<li><p>The loop takes the lines one at a time, and <code class="docutils literal notranslate"><span class="pre">print(total)</span></code> is inside it, so each pass displays one value. This is the fourth pass: <code class="docutils literal notranslate"><span class="pre">n</span></code> is <code class="docutils literal notranslate"><span class="pre">4</span></code>.</p></li>
+<li><p>The test picks the branch for this <code class="docutils literal notranslate"><span class="pre">n</span></code>: <code class="docutils literal notranslate"><span class="pre">4</span> <span class="pre">%</span> <span class="pre">2</span> <span class="pre">==</span> <span class="pre">0</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code>, so the <code class="docutils literal notranslate"><span class="pre">if</span></code> branch runs.</p></li>
+<li><p>The update of that branch: <code class="docutils literal notranslate"><span class="pre">total</span> <span class="pre">+=</span> <span class="pre">n</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">total</span></code> keeps its value from the pass before, <code class="docutils literal notranslate"><span class="pre">0</span></code>: <code class="docutils literal notranslate"><span class="pre">0</span> <span class="pre">+</span> <span class="pre">4</span></code> is <code class="docutils literal notranslate"><span class="pre">4</span></code>.</p></li>
+</ol>
+</section>
+<section id="question-10">
+<h3>Question 10<a class="headerlink" href="#question-10" title="Link to this heading">#</a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">s</span> <span class="o">=</span> <span class="s1">'Python'</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">s</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">s</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="o">-</span> <span class="mi">2</span><span class="p">])</span>  <span class="c1"># part a</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="mi">2</span><span class="p">:</span><span class="mi">4</span><span class="p">])</span>                      <span class="c1"># part b</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">s</span><span class="p">[:</span><span class="mi">2</span><span class="p">]</span> <span class="o">+</span> <span class="n">s</span><span class="p">[</span><span class="mi">4</span><span class="p">:])</span>               <span class="c1"># part c</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="mi">3</span><span class="p">:</span><span class="mi">3</span><span class="p">]</span> <span class="o">==</span> <span class="s1">''</span><span class="p">,</span> <span class="n">s</span> <span class="o">&gt;</span> <span class="s1">'apple'</span><span class="p">)</span>   <span class="c1"># part d</span>
+<span class="n">t</span> <span class="o">=</span> <span class="n">s</span>
+<span class="n">t</span> <span class="o">=</span> <span class="n">t</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span>                        <span class="c1"># part e</span>
+</pre></div>
+</div>
+<p><strong>Part a.</strong> Answer: <code class="docutils literal notranslate"><span class="pre">y</span> <span class="pre">n</span> <span class="pre">o</span></code></p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">s[1]</span></code> is the second character (indexes start at 0): y</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">s[-1]</span></code> is the last character: n</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">len(s)</span> <span class="pre">-</span> <span class="pre">2</span></code> is 4, and <code class="docutils literal notranslate"><span class="pre">s[4]</span></code> is o</p></li>
+</ol>
+<p><strong>Part b.</strong> Answer: <code class="docutils literal notranslate"><span class="pre">th</span></code></p>
+<ol class="arabic simple">
+<li><p>The slice starts at index 2 (the third character)</p></li>
+<li><p>And stops before index 4: two characters</p></li>
+</ol>
+<p><strong>Part c.</strong> Answer: <code class="docutils literal notranslate"><span class="pre">Pyon</span></code></p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">s[:2]</span></code> is the first two characters: Py</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">s[4:]</span></code> is from index 4 to the end: on</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">+</span></code> joins the two pieces</p></li>
+</ol>
+<p><strong>Part d.</strong> Answer: <code class="docutils literal notranslate"><span class="pre">True</span> <span class="pre">False</span></code></p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">s[3:3]</span></code> is an empty slice, so <code class="docutils literal notranslate"><span class="pre">==</span> <span class="pre">''</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code></p></li>
+<li><p>Strings are compared by character codes, and capitals come before small letters: <code class="docutils literal notranslate"><span class="pre">'Python'</span> <span class="pre">&gt;</span> <span class="pre">'apple'</span></code> is <code class="docutils literal notranslate"><span class="pre">False</span></code></p></li>
+</ol>
+<p><strong>Part e.</strong> Answer: <code class="docutils literal notranslate"><span class="pre">Python</span> <span class="pre">PYTHON</span></code></p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">t.upper()</span></code> makes a new string, and <code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">=</span> <span class="pre">t.upper()</span></code> gives it to <code class="docutils literal notranslate"><span class="pre">t</span></code>: <code class="docutils literal notranslate"><span class="pre">PYTHON</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">s</span></code> is not changed (a string never changes): Python, displayed first</p></li>
+</ol>
+</section>
+<section id="question-11">
+<h3>Question 11<a class="headerlink" href="#question-11" title="Link to this heading">#</a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">s</span> <span class="o">=</span> <span class="s1">'  Banana Bread  '</span>
+<span class="n">t</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">t</span><span class="p">))</span>                <span class="c1"># part a</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="s1">'b'</span><span class="p">))</span>          <span class="c1"># part b</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">'a'</span><span class="p">,</span> <span class="s1">'o'</span><span class="p">))</span>           <span class="c1"># part c</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s1">'Bread'</span><span class="p">),</span> <span class="n">t</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s1">'x'</span><span class="p">))</span>  <span class="c1"># part d</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">'Ban'</span><span class="p">))</span>           <span class="c1"># part e</span>
+</pre></div>
+</div>
+<p><strong>Part a.</strong> Answer: <code class="docutils literal notranslate"><span class="pre">16</span> <span class="pre">12</span></code></p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">len(s)</span></code> counts every character, also the spaces at the ends and inside: 16</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">strip</span></code> removes the spaces at the two ends only</p></li>
+<li><p>The space inside stays and is counted: <code class="docutils literal notranslate"><span class="pre">len(t)</span></code> is 12</p></li>
+</ol>
+<p><code class="docutils literal notranslate"><span class="pre">14</span> <span class="pre">12</span></code> is also right: during the test the class was told that several spaces in a row inside a string may be read as one space.</p>
+<p><strong>Part b.</strong> Answer: <code class="docutils literal notranslate"><span class="pre">2</span></code></p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">lower()</span></code> makes every letter small, so the capital B counts too</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">count</span></code> gives the number of b: 2, and only that number is displayed</p></li>
+</ol>
+<p><strong>Part c.</strong> Answer: <code class="docutils literal notranslate"><span class="pre">Bonono</span> <span class="pre">Breod</span></code></p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">replace</span></code> changes every a, not only the first</p></li>
+<li><p>The result is one string (displayed without brackets)</p></li>
+<li><p>Everything else stays: the capitals, the space</p></li>
+</ol>
+<p><strong>Part d.</strong> Answer: <code class="docutils literal notranslate"><span class="pre">7</span> <span class="pre">-1</span></code></p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">find</span></code> gives the index where the match starts, counting from 0 and counting the space: 7</p></li>
+<li><p>It gives -1 when there is no match</p></li>
+</ol>
+<p><strong>Part e.</strong> Answer: <code class="docutils literal notranslate"><span class="pre">True</span></code></p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">startswith</span></code> tests the beginning of t</p></li>
+<li><p>The comparison is case-sensitive: <code class="docutils literal notranslate"><span class="pre">'Ban'</span></code> matches, <code class="docutils literal notranslate"><span class="pre">True</span></code></p></li>
+</ol>
+</section>
+<section id="question-12">
+<h3>Question 12<a class="headerlink" href="#question-12" title="Link to this heading">#</a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">t</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">ch</span> <span class="ow">in</span> <span class="n">s</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">ch</span> <span class="ow">in</span> <span class="n">t</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">ch</span>
+    <span class="k">return</span> <span class="s1">'?'</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">g</span><span class="p">(</span><span class="n">s</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">ch</span> <span class="ow">in</span> <span class="n">s</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">ch</span> <span class="o">==</span> <span class="s1">'a'</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">True</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">False</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="p">(</span><span class="s1">'hello'</span><span class="p">,</span> <span class="s1">'lo'</span><span class="p">))</span>                <span class="c1"># part a</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="p">(</span><span class="s1">'Hello'</span><span class="p">,</span> <span class="s1">'h'</span><span class="p">))</span>                 <span class="c1"># part b</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">g</span><span class="p">(</span><span class="s1">'banana'</span><span class="p">),</span> <span class="n">g</span><span class="p">(</span><span class="s1">'apple'</span><span class="p">),</span> <span class="n">g</span><span class="p">(</span><span class="s1">''</span><span class="p">))</span>  <span class="c1"># part c</span>
+<span class="k">for</span> <span class="n">ch</span> <span class="ow">in</span> <span class="s1">'abcdef'</span><span class="p">:</span>                    <span class="c1"># part d</span>
+    <span class="k">if</span> <span class="n">ch</span> <span class="o">==</span> <span class="s1">'d'</span><span class="p">:</span>
+        <span class="k">break</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">ch</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s1">''</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">ch</span><span class="p">)</span>                              <span class="c1"># part e</span>
+</pre></div>
+</div>
+<p><strong>Part a.</strong> Answer: <code class="docutils literal notranslate"><span class="pre">l</span></code></p>
+<ol class="arabic simple">
+<li><p>The loop goes through s, <code class="docutils literal notranslate"><span class="pre">'hello'</span></code>, one character at a time</p></li>
+<li><p>Ch in t tests whether that character is in <code class="docutils literal notranslate"><span class="pre">'lo'</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">return</span></code> ends the function at the first match: one character, l</p></li>
+</ol>
+<p><strong>Part b.</strong> Answer: <code class="docutils literal notranslate"><span class="pre">?</span></code></p>
+<ol class="arabic simple">
+<li><p>The test is case-sensitive: <code class="docutils literal notranslate"><span class="pre">'H'</span></code> is not <code class="docutils literal notranslate"><span class="pre">'h'</span></code>, so no character of s matches</p></li>
+<li><p>The loop ends, and the line after it returns <code class="docutils literal notranslate"><span class="pre">'?'</span></code></p></li>
+</ol>
+<p><strong>Part c.</strong> Answer: <code class="docutils literal notranslate"><span class="pre">False</span> <span class="pre">True</span> <span class="pre">None</span></code></p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">g</span></code> returns in the first pass, so only the first character counts: <code class="docutils literal notranslate"><span class="pre">g('banana')</span></code> is <code class="docutils literal notranslate"><span class="pre">False</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">g('apple')</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">g('')</span></code>: the loop body never runs, there is no return: <code class="docutils literal notranslate"><span class="pre">None</span></code></p></li>
+</ol>
+<p><strong>Part d.</strong> Answer: <code class="docutils literal notranslate"><span class="pre">abc</span></code></p>
+<ol class="arabic simple">
+<li><p>The loop displays the characters before d</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">break</span></code> ends the loop when ch is d, before d is displayed</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">end=''</span></code> keeps them together on one line: abc</p></li>
+</ol>
+<p><strong>Part e.</strong> Answer: <code class="docutils literal notranslate"><span class="pre">d</span></code></p>
+<ol class="arabic simple">
+<li><p>The loop variable still exists after the loop</p></li>
+<li><p>It holds the character where break happened: d</p></li>
+</ol>
+</section>
+<section id="question-13">
+<h3>Question 13<a class="headerlink" href="#question-13" title="Link to this heading">#</a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="n">t</span><span class="p">):</span>
+    <span class="n">t</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+
+<span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>
+<span class="n">b</span> <span class="o">=</span> <span class="n">a</span>
+<span class="n">c</span> <span class="o">=</span> <span class="n">a</span><span class="p">[:]</span>
+<span class="n">b</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mi">9</span>
+<span class="n">c</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">])</span>
+<span class="n">c</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>               <span class="c1"># part a</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">c</span><span class="p">)</span>               <span class="c1"># part b</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">a</span> <span class="ow">is</span> <span class="n">b</span><span class="p">,</span> <span class="n">a</span> <span class="o">==</span> <span class="n">c</span><span class="p">)</span>  <span class="c1"># part c</span>
+<span class="n">f</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">b</span><span class="p">)</span>               <span class="c1"># part d</span>
+<span class="n">d</span> <span class="o">=</span> <span class="n">a</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">a</span><span class="p">)</span>            <span class="c1"># part e</span>
+</pre></div>
+</div>
+<p><strong>Part a.</strong> Answer: <code class="docutils literal notranslate"><span class="pre">[9,</span> <span class="pre">2,</span> <span class="pre">3]</span></code></p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">b</span> <span class="pre">=</span> <span class="pre">a</span></code> gives the same list a second name, so <code class="docutils literal notranslate"><span class="pre">b[0]</span> <span class="pre">=</span> <span class="pre">9</span></code> changes a</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">c</span></code> is a copy: what is done to c does not change a</p></li>
+</ol>
+<p><strong>Part b.</strong> Answer: <code class="docutils literal notranslate"><span class="pre">[1,</span> <span class="pre">3,</span> <span class="pre">4,</span> <span class="pre">5]</span></code></p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">c</span></code> is a copy made before <code class="docutils literal notranslate"><span class="pre">b[0]</span> <span class="pre">=</span> <span class="pre">9</span></code>: it starts as <code class="docutils literal notranslate"><span class="pre">[1,</span> <span class="pre">2,</span> <span class="pre">3]</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">extend</span></code> adds 4 and 5 as two elements (not as a list inside)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">remove(2)</span></code> takes out the value 2 (not the element at index 2)</p></li>
+</ol>
+<p><strong>Part c.</strong> Answer: <code class="docutils literal notranslate"><span class="pre">True</span> <span class="pre">False</span></code></p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">is</span> <span class="pre">b</span></code>: the two names are one list, <code class="docutils literal notranslate"><span class="pre">True</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">==</span> <span class="pre">c</span></code>: the contents differ now, <code class="docutils literal notranslate"><span class="pre">False</span></code></p></li>
+</ol>
+<p><strong>Part d.</strong> Answer: <code class="docutils literal notranslate"><span class="pre">[9,</span> <span class="pre">2,</span> <span class="pre">3,</span> <span class="pre">0]</span></code></p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">f</span></code>’s parameter is the caller’s own list, so <code class="docutils literal notranslate"><span class="pre">append(0)</span></code> changes it</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">a</span></code> and b are one list, so b shows the 0</p></li>
+<li><p>The 9 from before is still in it</p></li>
+</ol>
+<p><strong>Part e.</strong> Answer: <code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">[9,</span> <span class="pre">3,</span> <span class="pre">0]</span></code></p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">pop(1)</span></code> returns the element at index 1: d is 2</p></li>
+<li><p>That element is gone from a</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">a</span></code> still has the 9</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">a</span></code> still has the 0 that f appended</p></li>
+</ol>
+</section>
+<section id="question-14">
+<h3>Question 14<a class="headerlink" href="#question-14" title="Link to this heading">#</a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">words</span> <span class="o">=</span> <span class="s1">'the quick brown fox'</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">words</span><span class="p">),</span> <span class="n">words</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">])</span>     <span class="c1"># part a</span>
+<span class="n">u</span> <span class="o">=</span> <span class="s1">'-'</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">words</span><span class="p">[</span><span class="mi">2</span><span class="p">:])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">u</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'-'</span><span class="p">)[</span><span class="mi">1</span><span class="p">])</span>          <span class="c1"># part b</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">words</span><span class="p">)[</span><span class="mi">0</span><span class="p">],</span> <span class="n">words</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>  <span class="c1"># part c</span>
+<span class="n">t</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'a'</span><span class="p">,</span> <span class="p">[</span><span class="s1">'b'</span><span class="p">,</span> <span class="s1">'c'</span><span class="p">],</span> <span class="s1">'d'</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">t</span><span class="p">),</span> <span class="s1">'b'</span> <span class="ow">in</span> <span class="n">t</span><span class="p">,</span> <span class="s1">'d'</span> <span class="ow">in</span> <span class="n">t</span><span class="p">)</span>  <span class="c1"># part d</span>
+</pre></div>
+</div>
+<p><strong>Part a.</strong> Answer: <code class="docutils literal notranslate"><span class="pre">4</span> <span class="pre">q</span></code></p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">split()</span></code> gives a list of the four words: <code class="docutils literal notranslate"><span class="pre">len</span></code> is 4</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">words[1]</span></code> is the second word, quick</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">[0]</span></code> is its first letter: q</p></li>
+</ol>
+<p><strong>Part b.</strong> Answer: <code class="docutils literal notranslate"><span class="pre">brown-fox</span> <span class="pre">fox</span></code></p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">words[2:]</span></code> is the list of the last two words</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">join</span></code> puts <code class="docutils literal notranslate"><span class="pre">-</span></code> between them: one string, brown-fox</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">u.split('-')</span></code> gives the two words back, and <code class="docutils literal notranslate"><span class="pre">[1]</span></code> is the second: fox</p></li>
+</ol>
+<p><strong>Part c.</strong> Answer: <code class="docutils literal notranslate"><span class="pre">brown</span> <span class="pre">the</span></code></p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">sorted</span></code> gives a new list in alphabetical order; its <code class="docutils literal notranslate"><span class="pre">[0]</span></code> is brown</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">words</span></code> itself is not changed: <code class="docutils literal notranslate"><span class="pre">words[0]</span></code> is still the</p></li>
+</ol>
+<p><strong>Part d.</strong> Answer: <code class="docutils literal notranslate"><span class="pre">3</span> <span class="pre">False</span> <span class="pre">True</span></code></p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">len</span></code> counts the top-level elements; the list inside is one element: 3</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">in</span></code> does not look inside the nested list: <code class="docutils literal notranslate"><span class="pre">'b'</span></code> in t is <code class="docutils literal notranslate"><span class="pre">False</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">'d'</span></code> is an element of t: <code class="docutils literal notranslate"><span class="pre">True</span></code></p></li>
+</ol>
+</section>
+<section id="question-15">
+<h3>Question 15<a class="headerlink" href="#question-15" title="Link to this heading">#</a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">count</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">):</span>
+    <span class="n">row</span> <span class="o">=</span> <span class="s1">''</span>
+    <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">i</span><span class="p">):</span>
+        <span class="n">row</span> <span class="o">=</span> <span class="n">row</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">i</span> <span class="o">*</span> <span class="n">j</span><span class="p">)</span>
+        <span class="n">count</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="n">count</span><span class="p">)</span>  <span class="c1"># parts a, b</span>
+</pre></div>
+</div>
+<p><strong>Part a.</strong> Answer: <code class="docutils literal notranslate"><span class="pre">0</span> <span class="pre">1</span></code></p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">range(1,</span> <span class="pre">3)</span></code> starts at 1: the first pass has <code class="docutils literal notranslate"><span class="pre">i</span> <span class="pre">=</span> <span class="pre">1</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">range(1)</span></code> is only 0: one inner pass, <code class="docutils literal notranslate"><span class="pre">j</span> <span class="pre">=</span> <span class="pre">0</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">row</span></code> is a string: <code class="docutils literal notranslate"><span class="pre">''</span> <span class="pre">+</span> <span class="pre">str(1</span> <span class="pre">*</span> <span class="pre">0)</span></code> is <code class="docutils literal notranslate"><span class="pre">'0'</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">count</span></code> is 1</p></li>
+</ol>
+<p><strong>Part b.</strong> Answer: <code class="docutils literal notranslate"><span class="pre">02</span> <span class="pre">3</span></code></p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">i</span> <span class="pre">=</span> <span class="pre">2</span></code>: <code class="docutils literal notranslate"><span class="pre">range(2)</span></code> is 0, 1: two inner passes</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">row</span></code> starts again as <code class="docutils literal notranslate"><span class="pre">''</span></code> for each i</p></li>
+<li><p>The pieces are joined as strings: <code class="docutils literal notranslate"><span class="pre">'0'</span> <span class="pre">+</span> <span class="pre">'2'</span></code> is 02</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">count</span></code> is not started again: <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">+</span> <span class="pre">2</span> <span class="pre">=</span> <span class="pre">3</span></code></p></li>
+</ol>
+</section>
+<section id="question-16">
+<h3>Question 16<a class="headerlink" href="#question-16" title="Link to this heading">#</a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">n</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mi">1</span>
+    <span class="k">return</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">f</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>  <span class="c1"># part a</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>  <span class="c1"># part b</span>
+</pre></div>
+</div>
+<p><strong>Part a.</strong> Answer: <code class="docutils literal notranslate"><span class="pre">1</span></code></p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">==</span> <span class="pre">0</span></code> is the base case: <code class="docutils literal notranslate"><span class="pre">f(0)</span></code> returns 1</p></li>
+</ol>
+<p><strong>Part b.</strong> Answer: <code class="docutils literal notranslate"><span class="pre">8</span></code></p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">f(3)</span></code> calls <code class="docutils literal notranslate"><span class="pre">f(2)</span></code>, which calls <code class="docutils literal notranslate"><span class="pre">f(1)</span></code>, which calls <code class="docutils literal notranslate"><span class="pre">f(0)</span></code>: three calls deep</p></li>
+<li><p>The base case gives 1</p></li>
+<li><p>Each call doubles what comes back: 2, 4, 8</p></li>
+</ol>
+</section>
+</section>
+<section id="part-ii-write-2-of-these-3-functions">
+<h2>Part II: write 2 of these 3 functions<a class="headerlink" href="#part-ii-write-2-of-these-3-functions" title="Link to this heading">#</a></h2>
+<p>These were the instructions: answer only 2 of these 3 questions. The function must return the result, not display it.</p>
+<section id="question-17">
+<h3>Question 17<a class="headerlink" href="#question-17" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">sum_multiples(n,</span> <span class="pre">limit)</span></code>: <code class="docutils literal notranslate"><span class="pre">n</span></code> and <code class="docutils literal notranslate"><span class="pre">limit</span></code> are positive integers. Return the sum of all the multiples of <code class="docutils literal notranslate"><span class="pre">n</span></code> (<code class="docutils literal notranslate"><span class="pre">n</span></code>, <code class="docutils literal notranslate"><span class="pre">2*n</span></code>, <code class="docutils literal notranslate"><span class="pre">3*n</span></code>, …) that are less than or equal to <code class="docutils literal notranslate"><span class="pre">limit</span></code>. If there are none, return <code class="docutils literal notranslate"><span class="pre">0</span></code>.</p>
+<p>Examples:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&gt;&gt;&gt; sum_multiples(3, 10)
+18
+
+&gt;&gt;&gt; sum_multiples(5, 4)
+0
+</pre></div>
+</div>
+<p><strong>Answer</strong> (one correct function):</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">sum_multiples</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">limit</span><span class="p">):</span>
+    <span class="n">total</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">limit</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+        <span class="n">total</span> <span class="o">+=</span> <span class="n">i</span>
+    <span class="k">return</span> <span class="n">total</span>
+</pre></div>
+</div>
+<p>A correct function has all of these:</p>
+<ol class="arabic simple">
+<li><p>The header: <code class="docutils literal notranslate"><span class="pre">def</span> <span class="pre">sum_multiples(n,</span> <span class="pre">limit):</span></code> (the name and the two parameters).</p></li>
+<li><p>A total that is set to <code class="docutils literal notranslate"><span class="pre">0</span></code> before the loop.</p></li>
+<li><p>A <code class="docutils literal notranslate"><span class="pre">for</span></code> loop that goes through the multiples of <code class="docutils literal notranslate"><span class="pre">n</span></code> (a <code class="docutils literal notranslate"><span class="pre">range</span></code> with the step <code class="docutils literal notranslate"><span class="pre">n</span></code>), or through all the whole numbers up to <code class="docutils literal notranslate"><span class="pre">limit</span></code>.</p></li>
+<li><p>The loop includes <code class="docutils literal notranslate"><span class="pre">limit</span></code> itself (the stop of the <code class="docutils literal notranslate"><span class="pre">range</span></code> is <code class="docutils literal notranslate"><span class="pre">limit</span> <span class="pre">+</span> <span class="pre">1</span></code>).</p></li>
+<li><p>Only multiples of <code class="docutils literal notranslate"><span class="pre">n</span></code> are added to the total (the step <code class="docutils literal notranslate"><span class="pre">n</span></code>, or the test <code class="docutils literal notranslate"><span class="pre">i</span> <span class="pre">%</span> <span class="pre">n</span> <span class="pre">==</span> <span class="pre">0</span></code>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">return</span></code> of the total, and its place after the loop and not inside it.</p></li>
+</ol>
+<p>Also correct: loop over <code class="docutils literal notranslate"><span class="pre">range(1,</span> <span class="pre">limit</span> <span class="pre">+</span> <span class="pre">1)</span></code> and add <code class="docutils literal notranslate"><span class="pre">i</span></code> when <code class="docutils literal notranslate"><span class="pre">i</span> <span class="pre">%</span> <span class="pre">n</span> <span class="pre">==</span> <span class="pre">0</span></code>.</p>
+</section>
+<section id="question-18">
+<h3>Question 18<a class="headerlink" href="#question-18" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">hide_letters(text,</span> <span class="pre">letters)</span></code>: <code class="docutils literal notranslate"><span class="pre">text</span></code> and <code class="docutils literal notranslate"><span class="pre">letters</span></code> are strings. Return a new string that is the same as <code class="docutils literal notranslate"><span class="pre">text</span></code>, but with <code class="docutils literal notranslate"><span class="pre">'*'</span></code> in place of each character that is in <code class="docutils literal notranslate"><span class="pre">letters</span></code>. Uppercase and lowercase count as the same letter.</p>
+<p>Examples:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&gt;&gt;&gt; hide_letters('Banana', 'ab')
+'**n*n*'
+
+&gt;&gt;&gt; hide_letters('Hello', 'xyz')
+'Hello'
+</pre></div>
+</div>
+<p><strong>Answer</strong> (one correct function):</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">hide_letters</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">letters</span><span class="p">):</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="s1">''</span>
+    <span class="k">for</span> <span class="n">ch</span> <span class="ow">in</span> <span class="n">text</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">ch</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">in</span> <span class="n">letters</span><span class="o">.</span><span class="n">lower</span><span class="p">():</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="n">result</span> <span class="o">+</span> <span class="s1">'*'</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="n">result</span> <span class="o">+</span> <span class="n">ch</span>
+    <span class="k">return</span> <span class="n">result</span>
+</pre></div>
+</div>
+<p>A correct function has all of these:</p>
+<ol class="arabic simple">
+<li><p>The header: <code class="docutils literal notranslate"><span class="pre">def</span> <span class="pre">hide_letters(text,</span> <span class="pre">letters):</span></code> (the name and the two parameters).</p></li>
+<li><p>A new string (or list) that is empty before the loop.</p></li>
+<li><p>A <code class="docutils literal notranslate"><span class="pre">for</span></code> loop over the characters of <code class="docutils literal notranslate"><span class="pre">text</span></code>.</p></li>
+<li><p>A test with <code class="docutils literal notranslate"><span class="pre">in</span></code> that the character is in <code class="docutils literal notranslate"><span class="pre">letters</span></code>.</p></li>
+<li><p>Uppercase and lowercase count as the same letter (<code class="docutils literal notranslate"><span class="pre">lower</span></code> or <code class="docutils literal notranslate"><span class="pre">upper</span></code> on the character and on <code class="docutils literal notranslate"><span class="pre">letters</span></code>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">'*'</span></code> is added for a character that is in <code class="docutils literal notranslate"><span class="pre">letters</span></code>, and the character itself for every other one.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">return</span></code> of the new string, after the loop.</p></li>
+</ol>
+<p>Also correct: build a list of characters and return <code class="docutils literal notranslate"><span class="pre">''.join(...)</span></code> of it.</p>
+</section>
+<section id="question-19">
+<h3>Question 19<a class="headerlink" href="#question-19" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">big_rows(table,</span> <span class="pre">limit)</span></code>: <code class="docutils literal notranslate"><span class="pre">table</span></code> is a list of rows; each row is a list of numbers. Return a new list with the total of each row whose total is greater than <code class="docutils literal notranslate"><span class="pre">limit</span></code>, in the order of the rows. Do not change <code class="docutils literal notranslate"><span class="pre">table</span></code>.</p>
+<p>Examples:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&gt;&gt;&gt; big_rows([[1, 2, 3], [9, 9], [4]], 5)
+[6, 18]
+
+&gt;&gt;&gt; big_rows([[1, 1], [2]], 9)
+[]
+</pre></div>
+</div>
+<p><strong>Answer</strong> (one correct function):</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">big_rows</span><span class="p">(</span><span class="n">table</span><span class="p">,</span> <span class="n">limit</span><span class="p">):</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">table</span><span class="p">:</span>
+        <span class="n">total</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">for</span> <span class="n">number</span> <span class="ow">in</span> <span class="n">row</span><span class="p">:</span>
+            <span class="n">total</span> <span class="o">+=</span> <span class="n">number</span>
+        <span class="k">if</span> <span class="n">total</span> <span class="o">&gt;</span> <span class="n">limit</span><span class="p">:</span>
+            <span class="n">result</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">total</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">result</span>
+</pre></div>
+</div>
+<p>A correct function has all of these:</p>
+<ol class="arabic simple">
+<li><p>The header: <code class="docutils literal notranslate"><span class="pre">def</span> <span class="pre">big_rows(table,</span> <span class="pre">limit):</span></code> (the name and the two parameters).</p></li>
+<li><p>A new list that is empty before the loops.</p></li>
+<li><p>A <code class="docutils literal notranslate"><span class="pre">for</span></code> loop over the rows of <code class="docutils literal notranslate"><span class="pre">table</span></code>.</p></li>
+<li><p>The total of one row: it starts at <code class="docutils literal notranslate"><span class="pre">0</span></code> for each row and each number of the row is added to it (an inner loop), or <code class="docutils literal notranslate"><span class="pre">sum(row)</span></code>.</p></li>
+<li><p>The total is compared with <code class="docutils literal notranslate"><span class="pre">limit</span></code> with <code class="docutils literal notranslate"><span class="pre">&gt;</span></code>.</p></li>
+<li><p>The total (not the row) is added to the new list with <code class="docutils literal notranslate"><span class="pre">append</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">return</span></code> of the new list, after the loops; <code class="docutils literal notranslate"><span class="pre">table</span></code> is not changed.</p></li>
+</ol>
+<p>Also correct: <code class="docutils literal notranslate"><span class="pre">sum(row)</span></code> in place of the inner loop.</p>
+</section>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./yr"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="fall2026_midterm.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Fall 2026 midterm</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="fall2026_midterm_version2.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Fall 2026 midterm, version 2</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-i-what-does-the-code-display">Part I: what does the code display?</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-1">Question 1</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-2">Question 2</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-3">Question 3</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-4">Question 4</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-5">Question 5</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-6">Question 6</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-7">Question 7</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-8">Question 8</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-9">Question 9</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-10">Question 10</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-11">Question 11</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-12">Question 12</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-13">Question 13</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-14">Question 14</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-15">Question 15</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-16">Question 16</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-ii-write-2-of-these-3-functions">Part II: write 2 of these 3 functions</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-17">Question 17</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-18">Question 18</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-19">Question 19</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Allen B. Downey
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  <div style="text-align: left;">
+  <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+    <img alt="Creative Commons License" style="border-width:0"
+         src="https://i.creativecommons.org/l/by-nc-sa/4.0/88x31.png" />
+  </a>
+  <br />
+  This work is licensed under a
+  <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+    Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License
+  </a>.
+</div>
+
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
